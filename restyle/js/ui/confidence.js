@@ -3,9 +3,10 @@
 
 import { h, announce } from '../dom.js';
 import { SURE, THINK } from '../config.js';
+import { chip } from './icons.js';
 
 export function createConfidenceView() {
-  const face = h('div', { class: 'face', 'aria-hidden': 'true' }, '🤖');
+  const face = h('div', { class: 'face', 'aria-hidden': 'true' }, chip('robot'));
   const say = h('div', { class: 'say' }, 'Hold up a card to see what I think.');
   const sub = h('div', { class: 'sub' });
   const bars = h('div', { class: 'bars', 'aria-hidden': 'true' });
@@ -41,15 +42,16 @@ export function createConfidenceView() {
     rows.forEach((r, i) => {
       r.fill.style.width = `${Math.round(conf[i] * 100)}%`;
       if (explorer) r.pct.textContent = `${Math.round(conf[i] * 100)}%`;
-      r.row.classList.toggle('top', i === top);
+      r.row.classList.toggle('best', i === top);
     });
 
     const p = conf[top];
-    let emoji, text;
-    if (p >= SURE) { emoji = '😀'; text = `I’m sure! It’s ${names[top]}.`; }
-    else if (p >= THINK) { emoji = '🙂'; text = `I think it’s ${names[top]}.`; }
-    else { emoji = '🤔'; text = 'I’m not sure…'; }
-    face.textContent = emoji;
+    let mood, state, text;
+    if (p >= SURE) { mood = 'mood-happy'; state = 'sure'; text = `I’m sure! It’s ${names[top]}.`; }
+    else if (p >= THINK) { mood = 'mood-smile'; state = 'think'; text = `I think it’s ${names[top]}.`; }
+    else { mood = 'mood-puzzled'; state = 'unsure'; text = 'I’m not sure…'; }
+    face.replaceChildren(chip(mood));
+    el.className = `glass ${state}`; // green = sure, blue = thinks so, yellow = not sure
     say.textContent = explorer ? `Best guess: ${names[top]}` : text;
     sub.textContent = explorer ? `${Math.round(p * 100)}% sure` : '';
 

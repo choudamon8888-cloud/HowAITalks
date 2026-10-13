@@ -36,16 +36,16 @@ export function friendlyCameraError(err) {
   switch (err?.name) {
     case 'NotAllowedError':
     case 'SecurityError':
-      return '🚫 The browser blocked the camera. Click the camera icon next to the web address, choose “Allow”, then press Try again.';
+      return 'The browser blocked the camera. Click the camera icon next to the web address, choose “Allow”, then press Try again.';
     case 'NotFoundError':
     case 'OverconstrainedError':
-      return '🔌 I can’t find that camera. Plug in your USB webcam, pick it from the list, then press Try again.';
+      return 'I can’t find that camera. Plug in your USB webcam, pick it from the list, then press Try again.';
     case 'NotReadableError':
     case 'AbortError':
-      return '📵 Another app may be using the camera. Close it, then press Try again.';
+      return 'Another app may be using the camera. Close it, then press Try again.';
     case 'InsecureContext':
-      return '🔒 Cameras only work on a secure web address (https). Ask your educator for help.';
+      return 'Cameras only work on a secure web address (https). Ask your educator for help.';
     default:
-      return '😕 Something went wrong with the camera. Press Try again.';
+      return 'Something went wrong with the camera. Press Try again.';
   }
 }

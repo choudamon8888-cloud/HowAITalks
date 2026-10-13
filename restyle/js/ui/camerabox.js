@@ -2,6 +2,7 @@
 // Put things on top of the video (like the confidence panel) with box.stage.append(...).
 
 import { h } from '../dom.js';
+import { icon } from './icons.js';
 import { openCamera, listCameras, stopStream, friendlyCameraError } from '../camera.js';
 
 let uid = 0;
@@ -13,10 +14,10 @@ export function createCameraBox() {
   const select = h('select', { id: selectId, onChange: () => start() });
   const stage = h('div', { class: 'cam' }, video);
   const msg = h('p', { class: 'notice cam-msg', role: 'status', hidden: true });
-  const retry = h('button', { class: 'btn btn-small', type: 'button', hidden: true, onClick: () => start() }, '🔄 Try again');
+  const retry = h('button', { class: 'btn btn-small', type: 'button', hidden: true, onClick: () => start() }, [icon('refresh'), ' Try again']);
 
   const el = h('div', { class: 'cam-wrap' },
-    h('label', { class: 'field-label', for: selectId }, '📷 Webcam'),
+    h('label', { class: 'field-label', for: selectId }, [icon('camera'), ' Webcam']),
     select,
     stage,
     msg,
@@ -41,7 +42,7 @@ export function createCameraBox() {
   }
 
   async function start() {
-    say('📷 Starting the camera…', false);
+    say('Starting the camera…', false);
     try {
       const activeId = await openCamera(video, select.value || null);
       await fillList(activeId);

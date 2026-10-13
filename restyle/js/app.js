@@ -3,6 +3,7 @@
 import { h, announce } from './dom.js';
 import { renderProgress } from './ui/progress.js';
 import { askConfirm } from './ui/confirm.js';
+import { icon, hydrateIcons } from './ui/icons.js';
 import { isUnlocked, currentStep, steps } from './flow.js';
 import { getMode, setMode, resetAll, setClassCounts } from './state.js';
 import * as ai from './classifier.js';
@@ -28,9 +29,9 @@ function lockedPage(stepKey) {
   const want = steps().find((s) => s.key === stepKey);
   const go = currentStep();
   main.append(h('div', { class: 'page' },
-    h('h1', { tabindex: '-1' }, '🔒 Not yet!'),
+    h('h1', { tabindex: '-1' }, 'Not yet!'),
     h('p', { class: 'lead' }, `${want?.label ?? 'This step'} opens after you finish the step before it.`),
-    h('p', null, h('a', { class: 'btn', href: go.href }, `${go.icon} Go to ${go.label}`)),
+    h('p', null, h('a', { class: 'btn', href: go.href }, [icon(go.icon), ` Go to ${go.label}`])),
   ));
   return { title: 'Locked', focus: 'h1' };
 }
@@ -75,7 +76,7 @@ modeButtons.forEach((b) => b.addEventListener('click', () => {
 }));
 
 async function startOver() {
-  const yes = await askConfirm('Start over? This erases your journal and the computer’s training on this computer.', '🔄 Yes, start over');
+  const yes = await askConfirm('Start over? This erases your journal and the computer’s training on this computer.', [icon('refresh'), ' Yes, start over']);
   if (!yes) return;
   if (cleanup) { cleanup(); cleanup = null; }
   resetAll();
@@ -88,5 +89,6 @@ document.getElementById('start-over').addEventListener('click', startOver);
 
 document.addEventListener('progress-changed', () => renderProgress(nav, parseRoute().arg || parseRoute().page));
 window.addEventListener('hashchange', show);
+hydrateIcons();
 applyMode();
 show();

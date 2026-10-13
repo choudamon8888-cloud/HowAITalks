@@ -1,6 +1,7 @@
 // The progress steps in the top bar: Teach → Lighting → Angles → Clutter → Never Seen → Reflect
 
 import { h } from '../dom.js';
+import { icon } from './icons.js';
 import { steps, isUnlocked } from '../flow.js';
 
 export function renderProgress(nav, currentKey) {
@@ -9,9 +10,9 @@ export function renderProgress(nav, currentKey) {
     const done = s.isDone();
     const current = s.key === currentKey;
     const cls = ['step', current && 'current', !unlocked && 'locked'].filter(Boolean).join(' ');
-    const icon = !unlocked ? '🔒' : done && !current ? '✓' : null;
+    const mark = !unlocked ? 'lock' : done && !current ? 'check' : null;
     const status = !unlocked ? ' (locked)' : done ? ' (finished)' : '';
-    const kids = [icon && h('span', { 'aria-hidden': 'true' }, icon), h('span', null, s.label), h('span', { class: 'sr-only' }, status)];
+    const kids = [mark && icon(mark, '1em'), h('span', null, s.label), h('span', { class: 'sr-only' }, status)];
     const el = unlocked
       ? h('a', { class: cls, href: s.href, 'aria-current': current ? 'step' : null }, kids)
       : h('span', { class: cls, 'aria-disabled': 'true' }, kids);

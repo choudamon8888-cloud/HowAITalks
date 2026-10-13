@@ -2,6 +2,7 @@
 // It reads the picture COUNTS saved by the Teach station and tells learners if their data was balanced.
 
 import { h } from '../dom.js';
+import { icon, chip } from './icons.js';
 import { getClassCounts, getClassNames, getMode, isLevelDone } from '../state.js';
 import { LEVELS } from '../levels.js';
 import { BALANCE_RATIO, CLASSES_BEGINNER, CLASSES_EXPLORER } from '../config.js';
@@ -26,12 +27,12 @@ export function buildModelCard() {
 
   let badge;
   if (result.state === 'empty') {
-    badge = h('p', { class: 'badge ok' }, 'ℹ️ No training pictures yet. Go to the Teach Station and train the computer first.');
+    badge = h('p', { class: 'badge ok' }, icon('info-circle'), ' No training pictures yet. Go to the Teach Station and train the computer first.');
   } else if (result.state === 'uneven') {
     badge = h('p', { class: 'badge warn', role: 'status' },
-      `⚠️ Uneven Data! ${names[result.big]} has way more pictures than ${names[result.small]}. This can make the computer biased.`);
+      icon('alert-triangle'), ` Uneven Data! ${names[result.big]} has way more pictures than ${names[result.small]}. This can make the computer biased.`);
   } else {
-    badge = h('p', { class: 'badge ok', role: 'status' }, '✅ Balanced Training Set!');
+    badge = h('p', { class: 'badge ok', role: 'status' }, icon('circle-check'), ' Balanced Training Set!');
   }
 
   const rows = names.map((name, i) => h('div', { class: 'mc-row' },
@@ -43,7 +44,7 @@ export function buildModelCard() {
   const tested = LEVELS.filter((l) => isLevelDone(l.id)).map((l) => l.short).join(', ') || 'nothing yet';
 
   return h('section', { class: 'model-card', id: 'model-card', 'aria-labelledby': 'model-card-h' },
-    h('header', null, h('h2', { id: 'model-card-h' }, '🪪 Model Card'), h('span', { class: 'small', style: { color: '#d1d1d6' } }, 'About the computer you taught')),
+    h('header', null, h('h2', { id: 'model-card-h', class: 'hd' }, chip('id-badge-2'), 'Model Card'), h('span', { class: 'small', style: { color: '#d1d1d6' } }, 'About the computer you taught')),
     h('div', { class: 'body' },
       badge,
       h('p', { style: { 'font-weight': '600', 'margin-bottom': '10px' } }, 'What it learned from:'),

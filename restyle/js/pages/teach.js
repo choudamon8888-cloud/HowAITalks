@@ -1,6 +1,7 @@
 // Teach station: record pictures for each class, then press Train.
 
 import { h, announce } from '../dom.js';
+import { icon } from '../ui/icons.js';
 import * as ai from '../classifier.js';
 import { createCameraBox } from '../ui/camerabox.js';
 import { createConfidenceView } from '../ui/confidence.js';
@@ -18,10 +19,10 @@ export function render(root) {
   let active = 0;
   const recorders = [];
 
-  const status = h('p', { class: 'notice', role: 'status' }, '🧠 Loading the computer’s brain… (only the first time)');
+  const status = h('p', { class: 'notice', role: 'status' }, [icon('brain'), ' Loading the computer’s brain… (only the first time)']);
   const trainHint = h('p', { class: 'small center', id: 'train-hint', style: { 'margin-top': '10px' } }, `Take at least ${MIN_EXAMPLES} pictures of every card first.`);
-  const trainBtn = h('button', { class: 'btn btn-big', type: 'button', style: { width: '100%' }, 'aria-describedby': 'train-hint', onClick: train }, '🧠 Train');
-  const nextLink = h('a', { class: 'btn', href: `#/level/${LEVELS[0].id}`, hidden: !ai.isTrained() }, `➡️ Go to ${LEVELS[0].short}`);
+  const trainBtn = h('button', { class: 'btn btn-big', type: 'button', style: { width: '100%' }, 'aria-describedby': 'train-hint', onClick: train }, [icon('brain'), ' Train']);
+  const nextLink = h('a', { class: 'btn', href: `#/level/${LEVELS[0].id}`, hidden: !ai.isTrained() }, [`Go to ${LEVELS[0].short} `, icon('arrow-right')]);
 
   const classes = Array.from({ length: n }, (_, i) => buildClass(i));
 
@@ -34,13 +35,13 @@ export function render(root) {
     const fill = h('i');
     const info = h('span', { class: 'cnt' });
     const rec = h('button', { class: 'btn dark rec record-btn', type: 'button', style: { 'touch-action': 'none' } }, h('span', { class: 'dot' }), 'Hold to record');
-    const clear = h('button', { class: 'btn btn-ghost btn-small', type: 'button', 'aria-label': `Clear all ${getClassNames()[i]} pictures`, onClick: () => { ai.clearClass(i); saveCounts(); refreshCounts(); announce(`${getClassNames()[i]} pictures cleared.`); } }, '🗑️');
+    const clear = h('button', { class: 'btn btn-ghost btn-small', type: 'button', 'aria-label': `Clear all ${getClassNames()[i]} pictures`, onClick: () => { ai.clearClass(i); saveCounts(); refreshCounts(); announce(`${getClassNames()[i]} pictures cleared.`); } }, [icon('trash')]);
     const recorder = makeRecorder(rec, i);
     recorders.push(recorder);
     const el = h('section', { class: 'cls', 'aria-labelledby': `h-class-${i}` },
       h('div', { class: 'row' },
         h('div', { class: 'name-wrap' },
-          h('label', { class: 'field-label', id: `h-class-${i}`, for: inputId }, `🃏 Card ${i + 1} name`),
+          h('label', { class: 'field-label', id: `h-class-${i}`, for: inputId }, `Card ${i + 1} name`),
           input),
         info),
       h('div', { class: 'meter', 'aria-hidden': 'true' }, fill),
@@ -106,14 +107,14 @@ export function render(root) {
     const names = getClassNames();
     classes.forEach((c, i) => {
       c.fill.style.width = `${Math.min(100, (counts[i] / GOAL_EXAMPLES) * 100)}%`;
-      const mood = counts[i] >= GOAL_EXAMPLES ? '🌟 Great!' : counts[i] >= MIN_EXAMPLES ? '🙂 Good!' : '🌱 Need more';
-      c.info.textContent = mode === 'explorer' ? `📸 ${counts[i]} pictures` : mood;
+      const [moodIcon, moodText] = counts[i] >= GOAL_EXAMPLES ? ['star', 'Great!'] : counts[i] >= MIN_EXAMPLES ? ['mood-smile', 'Good!'] : ['plant', 'Need more'];
+      c.info.replaceChildren(...(mode === 'explorer' ? [icon('photo'), ` ${counts[i]} pictures`] : [icon(moodIcon), ` ${moodText}`]));
       c.rec.setAttribute('aria-label', `Hold to record ${names[i]}. ${counts[i]} pictures so far.`);
       c.rec.setAttribute('aria-disabled', ai.isLoaded() ? 'false' : 'true');
     });
     const ready = ai.isLoaded() && counts.every((c) => c >= MIN_EXAMPLES);
     trainBtn.setAttribute('aria-disabled', ready ? 'false' : 'true');
-    trainBtn.textContent = ai.isTrained() ? '🧠 Train again' : '🧠 Train';
+    trainBtn.replaceChildren(icon('brain'), ai.isTrained() ? ' Train again' : ' Train');
   }
 
   function train() {
@@ -146,7 +147,7 @@ export function render(root) {
       h('div', { class: 'panel' }, cam.el),
       h('div', null,
         h('div', { class: 'kbd-hint' },
-          h('b', null, '⌨️ No mouse? No problem.'),
+          h('b', null, icon('keyboard'), ' No mouse? No problem.'),
           'Press ', h('kbd', null, '1'), ' ', h('kbd', null, '2'), n > 2 ? [' ', h('kbd', null, '3')] : null,
           ' to pick a card. Then hold ', h('kbd', null, 'Space'), ' or ', h('kbd', null, 'Enter'), ' to take pictures.'),
         classes.map((c) => c.el),
@@ -164,7 +165,7 @@ export function render(root) {
     refreshCounts();
     if (ai.isTrained()) beginPredicting();
   }).catch(() => {
-    status.textContent = '😕 I could not load the AI files. Please reload the page.';
+    status.textContent = 'I could not load the AI files. Please reload the page.';
   });
 
   return {

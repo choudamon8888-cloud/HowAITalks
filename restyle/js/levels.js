@@ -6,7 +6,7 @@
 //
 //   id        short lowercase word, used in the web address (#/level/<id>)
 //   short     label shown in the progress bar
-//   icon      one emoji
+//   icon      the name of an icon in js/ui/icons.js (for example 'bulb')
 //   title     big heading on the level page
 //   mission   one sentence challenge (grade 3–5 reading level)
 //   steps     what to try, in order
@@ -20,7 +20,7 @@ export const LEVELS = [
   {
     id: 'lighting',
     short: 'Lighting',
-    icon: '💡',
+    icon: 'bulb',
     title: 'Lighting',
     mission: 'Can you fool the computer by changing the light?',
     steps: [
@@ -40,7 +40,7 @@ export const LEVELS = [
   {
     id: 'angles',
     short: 'Angles',
-    icon: '🔄',
+    icon: 'rotate-2',
     title: 'Angles',
     mission: 'Can you fool the computer by turning the card?',
     steps: [
@@ -61,7 +61,7 @@ export const LEVELS = [
   {
     id: 'clutter',
     short: 'Clutter',
-    icon: '🧸',
+    icon: 'blocks',
     title: 'Clutter',
     mission: 'Can you fool the computer with a messy background?',
     steps: [
@@ -81,7 +81,7 @@ export const LEVELS = [
   {
     id: 'neverseen',
     short: 'Never Seen',
-    icon: '🚀',
+    icon: 'rocket',
     title: 'Never Seen It',
     mission: 'Show the camera a brand new object you never trained. What does the AI guess?',
     steps: [

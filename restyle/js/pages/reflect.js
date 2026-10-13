@@ -1,6 +1,7 @@
 // Reflect: Model Card + every journal answer + the big questions. Prints on one Letter page.
 
 import { h } from '../dom.js';
+import { icon, chip } from '../ui/icons.js';
 import { LEVELS } from '../levels.js';
 import { getAnswer, getReflect, setReflect } from '../state.js';
 import { buildModelCard } from '../ui/balance.js';
@@ -14,7 +15,7 @@ const BIG_QUESTIONS = [
 export function render(root, { onStartOver }) {
   const levelCards = LEVELS.map((level) =>
     h('section', { class: 'panel white', 'aria-labelledby': `r-${level.id}` },
-      h('h2', { id: `r-${level.id}` }, `${level.icon} ${level.title}`),
+      h('h2', { id: `r-${level.id}`, class: 'hd' }, chip(level.icon), level.title),
       level.prompts.map((p) => {
         const text = getAnswer(level.id, p.id).trim();
         return h('div', { class: 'answer' },
@@ -39,13 +40,13 @@ export function render(root, { onStartOver }) {
     h('p', { class: 'print-only' }, 'Name: ', h('span', { class: 'name-line' })),
     h('p', { class: 'lead' }, 'Here is everything you found out. Read it. What do you notice?'),
     h('div', { class: 'cta-row no-print' },
-      h('button', { class: 'btn btn-big', type: 'button', onClick: () => window.print() }, '🖨️ Print'),
-      h('button', { class: 'btn btn-ghost', type: 'button', onClick: onStartOver }, '🔄 Start over'),
+      h('button', { class: 'btn btn-big', type: 'button', onClick: () => window.print() }, [icon('printer'), ' Print']),
+      h('button', { class: 'btn btn-ghost', type: 'button', onClick: onStartOver }, [icon('refresh'), ' Start over']),
     ),
     buildModelCard(),
     h('div', { class: 'journal-grid' }, levelCards),
     h('section', { class: 'panel', style: { 'margin-top': '20px' }, 'aria-labelledby': 'big-h' },
-      h('h2', { id: 'big-h' }, '💡 The big ideas'),
+      h('h2', { id: 'big-h', class: 'hd' }, chip('bulb'), 'The big ideas'),
       questions,
     ),
   ));
