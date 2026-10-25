@@ -13,24 +13,27 @@ This plan replaces the early build plan in [PLAN.md](PLAN.md). That plan covered
 | Fri Dec 4 | Content freeze: no new features or wording changes after this |
 | Mon Dec 7 to Wed Dec 9 | Dry run on a real library laptop, then fix only |
 | Mon Dec 14 | Print everything, prepare feedback cards and forms |
-| **Thu Dec 17, 2026** | **Project due. Pilot workshop (1 hour, in the library).** The before and after questions, the class charter and the promise cards all happen this day |
-| Early 2027 | Series A: six sessions |
-| Spring 2027 | Series B: six sessions |
-| **Fri Jan 8, 2027** | **Retrospective due (judging submission and evaluation)** |
+| **Thu Dec 17, 2026** | Pilot workshop (1 hour, in the library). The before and after questions, the class charter and the promise cards all happen this day |
+| Late Dec 2026 to early Jan 2027 | 20/200 low-vision accessibility test with one young tester (see section 3A) |
+| **Fri Jan 8, 2027** | **National award consideration deadline.** Submit the completed Challenge project (pilot + retrospective) by this date |
+| Spring 2027 | Full program: run all 12 workshops at the library (after the award submission) |
+| **Tue Mar 31, 2027** | **Final project completion deadline** (per the GLOCAL guidelines) |
+
+Funding is on a rolling basis, so the grant application itself has no fixed due date; receiving funding is not required to qualify for a national award.
 
 ## 2. The program in brief
 
 **Format (the same every workshop, 1 hour):** welcome and plan for the day (5 min), hands-on activity or game (25 to 30 min), a responsible AI question (5 to 10 min), wrap-up (5 min). Kids work in pairs. A librarian or volunteer leads from a printed guide.
 
-**Structure (decided Oct 24): one pilot, then two six-session series.**
+**Structure: one pilot, then the full program.**
 
-| Part | Sessions | When | Content (see Q2 to confirm the mapping) |
-| --- | --- | --- | --- |
-| **Pilot** | 1 | **Thu Dec 17, 2026** | A one-hour preview of the program. Includes How AI Sees and one responsible AI question |
-| **Series A** | 6 | Early 2027 | Unit 1 and Unit 2: Is It AI?; How AI Sees; Who's Missing?; Sure but Wrong; My Data, My Choice; The AI Builder's Promise |
-| **Series B** | 6 | Spring 2027 | Unit 3, how machines learn: Teach by Example; What Does It Notice?; The 20 Questions Machine; Learning or Memorising?; How Sure Is It?; Why Did It Pick That? |
+| Part | Sessions | When |
+| --- | --- | --- |
+| **Pilot** | 1 | **Thu Dec 17, 2026** — a one-hour preview, a preliminary test of the program |
+| **Award submission** | — | **Jan 8, 2027** — submit the pilot plus the retrospective for national award consideration |
+| **Full program** | 12 | **Spring 2027** — run all 12 workshops (the full catalogue in section 4), completing by the March 31, 2027 final deadline |
 
-**The pilot is one session.** It is a preliminary test, not a workshop series. Only the pilot, the proposal and the retrospective fall inside this plan's deadlines. The two series are planned here so the proposal can describe them.
+**The pilot is one session.** It is a preliminary test, not the full series. The pilot, the proposal and the retrospective are what get submitted by Jan 8. The full 12-workshop program runs in spring 2027, after the award submission, and finishes by March 31, 2027.
 
 **The library provides:** a program room, laptops with Chrome (webcams for How AI Sees, tested and working), promotion to families, consent forms, anonymous feedback cards.
 
@@ -49,6 +52,16 @@ This plan replaces the early build plan in [PLAN.md](PLAN.md). That plan covered
 | One facilitator guide (written for 60 to 75 minutes) | A guide per workshop in the fixed 1-hour format |
 | Privacy by design: runs in the browser, no accounts, nothing saved except journal text and picture counts | Consent form, guardian note, feedback cards, pre and post question sheet, large-print and tactile materials |
 | Live on GitHub Pages | A single canonical repo and a formal release process (section 5) |
+
+## 3A. Accessibility validation with a low-vision tester
+
+A real test of the access features, not just a checklist. We will test with **one young tester who has about 20/200 vision** (low vision / legally blind) to confirm a low-vision child can take part independently.
+
+- **When:** after the pilot build is frozen, in the window late Dec 2026 to early Jan 2027, so the result can go in the retrospective.
+- **What we check:** large-print and high-contrast handouts are readable; the tactile tiles and puffy-paint cards convey the pictures by touch; calm mode and no-camera mode work; the website is usable with the keyboard and a screen reader at a large zoom.
+- **How:** the tester tries the materials and one activity. We write down what worked, what was too small or low-contrast, and what to change. We make the changes and note them.
+- **Consent and privacy:** the tester's parent or guardian gives consent first. No name, photo or personal detail is recorded, only notes about the materials. This mirrors the no-data rule for the workshops.
+- **Why it matters:** the impact plan counts which access options kids use. Testing with a real low-vision tester is stronger evidence than a self-check, and it fits GLOCAL's focus on real impact.
 
 ## 4. Game catalogue (implementable)
 
@@ -204,6 +217,7 @@ The deadline is today, so this phase runs as a single sprint. **First drafts of 
 | R2 | Dry run | Writes a test script for a real library laptop (camera, keyboard-only run, print, calm and no-camera modes) | You run it on the actual hardware and write down every problem |
 | R3 | Fixes only | Fixes the problems from R2 | You re-run the failing steps |
 | R4 | Promotion and consent pack | Flyer for families, consent forms, guardian note, ready to print | The library approves the flyer |
+| R6 | Low-vision test (20/200) | Writes the test script and the notes template for the session in section 3A | You run it with the tester (guardian consent first); we apply the fixes |
 | R5 | Day-of checklist | One page: setup, who does what, what to do if the camera, network or print fails | You walk through it once |
 
 ### Phase 5: Workshop day, Thursday Dec 17
@@ -249,6 +263,7 @@ We measure whether kids' understanding changed, not just how many came.
 | Understanding of AI and ethics | Three anonymous questions before and after: "Can AI be wrong if it sounds sure?", "Why might AI work for some people and not others?", "What makes AI better?" | Dec 17, 2026 |
 | Kids' own ideas about responsible AI | Class charter and promise cards (no names) | Dec 17, 2026 |
 | Inclusion | Which access options kids used (no-camera, large print, calm mode, quiet corner) and any barriers seen | Each workshop |
+| Low-vision accessibility | One-on-one test with a 20/200 tester: what was readable or usable, what was fixed (no personal data) | Late Dec 2026 to early Jan 2027 |
 | Partner view | Short feedback form from the librarians | After each workshop |
 | Reach and effort | Number of kids, workshops run, Damon's service hours | Ongoing |
 | Spread | Libraries or schools that agree to try the program | By Jan 8, 2027 |
@@ -289,7 +304,7 @@ Figures supplied by Damon on Oct 24, 2026. Totals below are calculated from thos
 | Was | Answer |
 | --- | --- |
 | Proposal deadline | Today, Oct 24, 2026 |
-| How the pilot and series fit together | One pilot, then two six-session series |
+| How the pilot and full run fit together | One pilot (Dec 17), then the full 12-workshop program in spring 2027 |
 | Date of the class charter and promise cards | Dec 17, 2026 (same day as the pilot) |
 | Budget lines | Supplied. See section 10 |
 | Request amount | Exact total, $216.67 |
@@ -301,7 +316,7 @@ Figures supplied by Damon on Oct 24, 2026. Totals below are calculated from thos
 | # | Question | Recommended answer |
 | --- | --- | --- |
 | Q1 | What exactly runs in the one-hour pilot? | A preview of the program: How AI Sees as the 25 to 30 minute activity, one responsible AI question (Sure but Wrong or Who's Missing?), and the three before and after questions |
-| Q2 | Does Series A cover Units 1 and 2 (six workshops) and Series B cover Unit 3 (six workshops)? | Yes. It matches the 12 workshops already listed, and "six sessions" each |
+| Q2 | In the pilot hour, which responsible-AI game runs — Sure but Wrong or Who's Missing? | Pick one; both are specified in section 4 |
 | Q3 | Which repo is canonical, and what is the final name? | Keep `theniceversion` as canonical until the name is final, then rename once, before anything with the web address is printed |
 | Q4 | How many kids and pairs, and how many laptops, in the pilot? | Confirm with the library |
 

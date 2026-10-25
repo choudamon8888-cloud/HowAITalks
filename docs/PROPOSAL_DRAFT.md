@@ -1,130 +1,127 @@
-# Proposal draft: How Does AI Work? (working title)
+# Proposal draft — mapped to the GLOCAL application form
 
-DRAFT for Damon to review. Written Oct 24, 2026 from [PROJECT_PLAN.md](PROJECT_PLAN.md). Anything in [square brackets] is a fact I do not have. Fill it in or delete the sentence before submitting. Nothing here is signed or submitted.
+DRAFT for Damon. Written Oct 24, 2026 (updated to the real application form). Each heading matches a field in the GLOCAL National Youth AI Literacy Challenge 2026–27 form, so you can copy-paste. Anything in [square brackets] is a fact I do not have — fill it in or delete it. I never submit or sign for you.
 
-## 1. Project summary (about 150 words)
+> Note from the form: funding is **rolling** (no fixed deadline), **up to $500**, and **not required** to win a national award. National award submission is **Jan 8, 2027**; final project completion is **March 31, 2027**.
 
-This project brings hands-on AI literacy to children aged 9 to 12 through free, one-hour workshops in public libraries. In pairs, kids teach a computer to recognize picture cards with a laptop webcam, then try to fool it, discovering that AI only knows what it has been shown and that narrow examples produce unfair results. Off-screen games, such as a floor decision tree, show how computers follow rules, and short responsible-AI questions explore bias, privacy and who should make decisions. A one-hour pilot on December 17, 2026 will be followed by two six-session series in 2027. Every activity will have large-print, high-contrast and tactile versions, plus no-camera and calm modes, so low-vision learners can participate independently. The website and facilitator guides are free, run entirely in the browser with no accounts, and need no AI background, so any library can run the program without us. We are requesting $216.67 in project support.
+---
 
-## 2. Project description
+## Section 2 — Applicant fields (you fill these in)
 
-### The need
+- **Application type:** New application *(or "Resubmission/Submit Revisions" if you've applied before)*
+- **Phone:** [your 10-digit phone]
+- **Email:** [the email you check]
+- **Legal last name / first name:** [ ] / [ ]
+- **Group project members:** [N/A, or list name + email + 12–30? + citizen/PR/refugee?]
+- **Preferred name:** [optional]
+- **Age group:** [your age group]
+- **Province/territory:** British Columbia
+- **City (optional):** [e.g. your city]
+- **Status in Canada:** [citizen / permanent resident / refugee]
+- **Project Title:** How Does AI Work? — AI Explorers at the Library *(working title, can change later)*
 
-AI is already part of children's lives: in the videos they watch, the games they play and the tools they use for school. Most of them never see how it works, or how it fails. Children who understand that AI learns from examples, and that those examples can leave people out, are better prepared to ask good questions about the technology around them. Libraries are trusted, free and open to every family, which makes them a good place to teach this.
+---
 
-### What we will do
+## Project Proposal and/or Description (the main box — answer all five)
 
-Each workshop is one hour and follows the same format, so any volunteer can lead it from a printed guide:
+### 1. Project description and proposal (about 150–200 words)
 
-| Part | Time |
-| --- | --- |
-| Welcome and the plan for the day | 5 min |
-| Hands-on activity or game | 25 to 30 min |
-| A responsible AI question | 5 to 10 min |
-| Wrap-up | 5 min |
+AI is already part of children's lives, in the videos they watch, the games they play, and the tools they use for school, yet most never see how it works or how it fails. This project brings free, hands-on AI literacy to children aged 9 to 12 through one-hour workshops at the public library. Working in pairs, kids teach a computer to recognize picture cards with a laptop webcam, then try to fool it, discovering that AI only learns from the examples it is given and that narrow examples produce unfair, biased results. Off-screen games, like a floor decision tree made with tape, show how computers follow rules, and short responsible-AI discussions cover bias, privacy, and when a human should check an AI. The website runs entirely in the browser with no accounts and saves no personal data, works with a keyboard alone, and ships large-print and tactile materials so low-vision children can take part independently. This builds AI literacy and responsible-AI judgement through community service, and every resource is free and openly licensed so any library can run it.
 
-Kids work in pairs. A librarian or volunteer leads. In the main activity, "How AI Sees", pairs hold picture cards up to a laptop webcam and teach a simple image classifier, then try to make it fail with changes in lighting, angle, clutter and objects it has never seen. They write down why it got confused. The lesson is that AI only learns from the examples it is given, and that narrow examples cause errors and bias.
+### 2. Financial creativity and efficiency
 
-Off-screen activities teach the same ideas without a computer. For example, a floor decision tree made with masking tape shows how a computer follows rules.
+The project is deliberately low-cost. The website is hosted free on GitHub Pages, so there is **no hosting cost**, no servers and no software licences to renew. The AI runs inside the learner's browser, so there are no per-use AI fees. Most supplies are reusable: laminated cards, cardstock, tactile tiles and chart materials serve the pilot and all later sessions. The library provides the room and the laptops, so no hardware is purchased. The materials are openly licensed (CC BY 4.0), so other libraries reuse them at no cost, multiplying the impact of a small budget. The one software line (an AI assistant subscription) is what lets a single student design, build and test the whole program.
 
-### Program structure
+### 3. Budget information and expected expenses
 
-- **Pilot, December 17, 2026:** one one-hour session, a preliminary test of the program in the library.
-- **Series A, early 2027:** six sessions on how AI learns and how to use it responsibly (Is It AI?; How AI Sees; Who's Missing?; Sure but Wrong; My Data, My Choice; The AI Builder's Promise).
-- **Series B, spring 2027:** six sessions on how machines learn (Teach by Example; What Does It Notice?; The 20 Questions Machine; Learning or Memorising?; How Sure Is It?; Why Did It Pick That?).
+Total requested: **$216.67 CAD** (well under the $500 cap). Full line items are in the budget table below. There is no hosting or hardware cost. The largest line is a 3-month AI assistant subscription used to build the website, write the facilitator guides, and create the accessibility materials; the rest is printing, accessibility supplies (large print, tactile tiles, puffy paint, cardstock) and reusable workshop materials, plus BC tax.
 
-### Ethics, built into every session
+### 4. Project plan and timeline
 
-Each session ends with a responsible AI question. Kids look at who is missing from an AI's examples, why an AI can sound sure and still be wrong, what happens to their data, and why a human should check an AI's decisions before action is taken. They finish with a class charter and promise cards, written in their own words.
+**Plan:** Finalize the free website on GitHub Pages, build the accessibility modes (no-camera, large-print, calm) and the pilot games, write a one-hour facilitator guide any volunteer can follow, and prepare printed and tactile materials. Run a one-hour pilot at the library, measuring understanding with three anonymous before-and-after questions. Test accessibility one-on-one with a low-vision (20/200) tester. Submit the pilot and a written retrospective for national award consideration, then run the full 12-workshop program at the library in spring 2027.
 
-### Accessibility and inclusion
+**Timeline:**
+- Oct–Nov 2026: finalize website and hosting; build accessibility modes and pilot games.
+- Nov–early Dec 2026: facilitator guide, printed and tactile materials; content freeze Dec 4; dry run on library laptops.
+- **Dec 17, 2026:** pilot workshop.
+- Late Dec 2026 – early Jan 2027: 20/200 accessibility test; analyze results.
+- **Jan 8, 2027:** submit completed project (pilot + retrospective) for national award consideration.
+- **Spring 2027:** run the full 12-workshop program at the library, completing by the **March 31, 2027** final deadline.
 
-- Large-print, high-contrast colour handouts.
-- 3D-printed tactile tiles and thick cardstock tactile cards, with puffy paint for texture, so kids who cannot see the screen can feel pictures and diagrams.
-- Bold markers on chart paper for low-vision readers.
-- A no-camera mode, a calm mode and a large-print mode in the website, and a quiet corner in the room.
-- The website works with a keyboard alone, with strong contrast and screen-reader support.
+### 5. Other resource requirements (community partners, etc.)
 
-### Privacy
+See the Resource Requirements field below.
 
-The website runs entirely in the browser. There are no accounts, no tracking and no uploads. Camera pictures are never saved or sent anywhere. We collect no names, photos or personal details.
+---
 
-### How it spreads
+## Financial creativity and efficiency (separate field)
 
-The website and guides are free and need no AI background to use. The website is hosted on GitHub Pages at no cost, and the materials are openly licensed (CC BY 4.0). Any library can run the workshops without us.
+*Use the same text as answer 2 above.*
 
-## 3. Impact and evaluation
+---
 
-We measure whether kids' understanding changed, not just how many came. GLOCAL says impact "is not measured only by the number of people reached".
+## Budget table (Item · Description · Quantity · Price CAD · Total CAD — must total ≤ $500)
 
-| What we measure | How | When |
-| --- | --- | --- |
-| Understanding of AI and ethics | Three anonymous questions before and after each workshop: "Can AI be wrong if it sounds sure?", "Why might AI work for some people and not others?", "What makes AI better?" | December 17, 2026 |
-| Kids' own ideas about responsible AI | Class charter and promise cards (no names) | December 17, 2026 |
-| Inclusion | Which access options kids used (no-camera, large print, calm mode, quiet corner) and any barriers seen | Each workshop |
-| Partner view | Short feedback form from the librarians | After each workshop |
-| Reach and effort | Number of kids, workshops run, Damon's service hours | Ongoing |
-| Spread | Libraries or schools that agree to try the program | By January 8, 2027 |
+| Item | Description | Quantity | Price | Total |
+| --- | --- | --- | --- | --- |
+| AI assistant subscription | Used to design activities, build and test the website and guides, and create accessibility materials (3 months) | 3 | 28.00 | 84.00 |
+| Large-print colour handouts | High-contrast large-print handouts for low-vision learners | 32 | 0.40 | 12.80 |
+| 3D-printed tactile tiles | Textured tiles (RPL Launch Pad) so kids who can't see the screen feel the pictures | 1 | 16.00 | 16.00 |
+| Cardstock (250 sheets) | Thick cards for tactile aids, sorting cards and promise cards | 1 | 19.99 | 19.99 |
+| Masking tape | Floor decision-tree game (how a computer follows rules) | 2 | 4.99 | 9.98 |
+| Chart paper | Class charter | 1 | 21.49 | 21.49 |
+| Markers (8-pack) | Class rules, drawing on cards; bold markers aid low-vision readers | 1 | 14.29 | 14.29 |
+| Lamination | Protects printable cards for reuse across sessions | 1 | 12.99 | 12.99 |
+| Puffy paint | Dries hard to make tactile aids | 1 | 14.00 | 14.00 |
+| BC tax (12%) | Provincial sales tax | 1 | 11.13 | 11.13 |
+| **TOTAL** | | | | **216.67** |
 
-The December 17 session is a preliminary test, so its results will be read as early evidence, not as proof. We will report what worked, what did not, and what we changed in a retrospective due January 8, 2027.
+*Hosting = $0 (GitHub Pages, free). Confirm each unit price against a receipt before submitting.*
 
-## 4. Timeline
+---
 
-| Date | Milestone |
-| --- | --- |
-| Oct 24, 2026 | Proposal submitted |
-| Oct 26 to Nov 8 | Website and hosting finalized on GitHub Pages |
-| Nov 9 to Dec 4 | Guides, access modes and printed materials finished; content freeze Dec 4 |
-| Dec 7 to 9 | Dry run on library laptops |
-| **Dec 17, 2026** | **Pilot workshop and project due** |
-| **Jan 8, 2027** | **Retrospective due** |
-| Early 2027 | Series A (six sessions) |
-| Spring 2027 | Series B (six sessions) |
+## Project Plan (separate field)
 
-## 5. Who does what
+*Use the plan + timeline from answer 4 above, or expand it.*
 
-**The library provides:** a program room, laptops with Chrome (the webcams have been tested and work), promotion to families, consent forms and anonymous feedback cards.
+## Timeline (separate field)
 
-**We provide:** the website and games, a facilitator guide for each workshop, large-print and tactile materials, a guardian note, and the feedback tools.
+- **Start:** October 2026. **Pilot:** December 17, 2026. **Award submission:** January 8, 2027. **Full program:** spring 2027. **Final completion:** by March 31, 2027.
 
-[Applicant background: one or two sentences about Damon and any library or partner contact. I do not have this.]
+## Resource Requirements (separate field)
 
-[Library name, contact and expected number of children per session. I do not have this.]
+- **Human:** the Project Lead (me); a librarian or volunteer to co-lead from the printed guide; a parent/guardian-approved low-vision (20/200) tester for the accessibility check.
+- **Community partner:** [library name — confirm], providing the room, Chrome laptops with tested webcams, family promotion and consent forms.
+- **Material:** printing, cardstock, lamination, tactile tiles, chart paper, markers, masking tape, puffy paint (see budget).
+- **Academic/technical:** the open AI libraries (TensorFlow.js, MobileNet) bundled in the free website; RPL Launch Pad for 3D printing.
+- **Financial:** the $216.67 requested; all other resources are free or in-kind.
 
-## 6. Budget and justification
+---
 
-**Request: $216.67 (the exact total of the costs below).** Hosting cost: **$0**, because the website runs on GitHub Pages, which is free.
+## Other form fields (you answer)
 
-| Item | Cost | Why we need it |
-| --- | --- | --- |
-| Claude Pro subscription (3 months at $28) | $84.00 | An AI assistant used to design the activities, write and test the website code and guides, organize the project, and check that ideas are realistic. This is what lets one person build a free, ready-to-use program. |
-| Large-print colour handouts (32 pages at $0.40) | $12.80 | High-contrast, large-print versions so low-vision kids can take part independently. |
-| 3D-printed tactile tiles (RPL Launch Pad) | $16.00 | Textured tiles so kids who cannot see the screen can feel pictures and diagrams. |
-| Cardstock, 250 sheets | $19.99 | Thick cards for tactile aids, sorting cards and promise cards, reused across all the sessions. |
-| Masking tape, 2 rolls | $9.98 | Floor decision tree: an off-screen game that shows how a computer follows rules. |
-| Chart paper | $21.49 | Class charter, where kids write their own responsible-AI rules. |
-| Markers, 8-pack | $14.29 | Class rules, drawing on cards and confidence guessing games. Bold markers help low-vision kids read what is written. |
-| Lamination | $12.99 | Protects the printable cards so they can be reused over time. |
-| Puffy paint | $14.00 | Dries hard, which makes tactile aids. |
-| Subtotal | $205.54 | |
-| BC tax (12%) | $11.13 | |
-| **Total** | **$216.67** | |
+- **Mentorship support (NYSN):** [Yes / No]
+- **Can you complete the output by the deadline?** Yes — pilot Dec 17, 2026; submission Jan 8, 2027; full program by March 31, 2027.
+- **Goals / skills you want to develop:** [e.g. teaching and public speaking, building accessible web apps, project management, responsible-AI knowledge, community service]
+- **How did you find out about this program?** [name the person or source — required]
+- **Confirmations:** read Research Guidelines; agree to Privacy Policy; agree to Terms of Use — [tick each after reading]
+- **Signature:** [your legal name]
+- **Are you a minor in your province?** [Yes / No — BC: a minor is under 19]
 
-Most items are reusable, so the same materials serve the pilot and all twelve sessions that follow. The largest line, the subscription, is the tool that produces the website, the guides and the access modes. Those are the free resources other libraries will use.
+## Section 3 — Guardian consent (only if you are a minor)
 
-## 7. Risks
+- **Parent/guardian name:** [ ]  · **Parent/guardian email:** [ ]
+- They type their name to e-sign the Youth Parental/Guardian Consent. *(If you are not a minor, write N/A in all three.)*
 
-| Risk | What we do |
-| --- | --- |
-| Library network fails | An offline copy of the website on a USB stick |
-| Camera blocked on a laptop | Allow the camera during setup; no-camera mode is the fallback |
-| Low attendance | The pilot is a preliminary test, so small numbers are acceptable |
-| Kids miss the "after" questions | They are asked in the last minutes of the same session |
-| Volunteer is new to AI | Guides are written for a first-time reader, and a librarian will test them |
+## Section 4 — Contacting your MP
+
+- Use **YouCount.ca** → Find Your Representatives.
+- **MP name:** [ ] · **Riding:** [ ] · **MP party:** [ ] · **Senator(s)/others (optional):** [ ]
+
+---
 
 ## Before you submit
-
-1. Fill in or delete every [bracket].
-2. The summary and accessibility section promise **no-camera mode, calm mode and large-print mode** and large-print and tactile materials. They are not built yet. Only keep what you will have ready by December 17.
-3. Check every number against a receipt or quote.
-4. Submit it yourself. I cannot log in to the portal or sign for you.
+1. Fill in or delete every [bracket] — especially name, phone, email, library name, how you heard, MP, and guardian consent if you're a minor.
+2. Only promise access features you'll actually have by Dec 17: no-camera, calm, large-print modes, and the large-print/tactile materials.
+3. Check every budget number against a receipt or quote.
+4. Submit and sign it yourself — I can't log in or sign.
