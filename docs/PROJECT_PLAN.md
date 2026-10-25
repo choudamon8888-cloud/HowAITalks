@@ -8,7 +8,7 @@ This plan replaces the early build plan in [PLAN.md](PLAN.md). That plan covered
 
 | Date | What |
 | --- | --- |
-| **Today, Sat Oct 24, 2026** | **Proposal submission deadline.** The proposal tasks in section 5 (Phase 2) are a same-day sprint |
+| **Today, Sat Oct 24, 2026** | **Proposal submission deadline.** The proposal tasks in section 6 (Phase 2) are a same-day sprint |
 | Mon Oct 26 to Sun Nov 8 | Tech infrastructure (Phase 1), after the proposal is in |
 | Fri Dec 4 | Content freeze: no new features or wording changes after this |
 | Mon Dec 7 to Wed Dec 9 | Dry run on a real library laptop, then fix only |
@@ -36,7 +36,7 @@ This plan replaces the early build plan in [PLAN.md](PLAN.md). That plan covered
 
 **We provide:** the AI Explorers website and games, a facilitator guide per workshop, large-print and tactile materials, a guardian note, and the feedback tools.
 
-**How it spreads:** the website and guides are free and need no AI background, so any library can run the workshops without Damon there. This is a design requirement, and section 5 tests it.
+**How it spreads:** the website and guides are free and need no AI background, so any library can run the workshops without Damon there. This is a design requirement, and section 6 tests it.
 
 ## 3. What exists today, and what does not
 
@@ -48,9 +48,89 @@ This plan replaces the early build plan in [PLAN.md](PLAN.md). That plan covered
 | Printable picture cards and challenge cards | **No-camera mode, large-print mode, calm mode** (the measurement plan counts kids using these) |
 | One facilitator guide (written for 60 to 75 minutes) | A guide per workshop in the fixed 1-hour format |
 | Privacy by design: runs in the browser, no accounts, nothing saved except journal text and picture counts | Consent form, guardian note, feedback cards, pre and post question sheet, large-print and tactile materials |
-| Live on GitHub Pages | A single canonical repo and a formal release process (section 4) |
+| Live on GitHub Pages | A single canonical repo and a formal release process (section 5) |
 
-## 4. Hard constraint: formalize the tech infrastructure
+## 4. Game catalogue (implementable)
+
+The twelve games. **How AI Sees is built.** The rest are specified so they can be built one at a time, each as a small module like adding a level.
+
+**Shared engine (so each game is small to build):**
+- Same stack as How AI Sees: plain HTML/CSS/JS, the already-bundled MobileNet + KNN, no server, no build step.
+- Each on-screen game is a folder with one `game.js` and a small `data.json` (its items, answers and explanations). Adding a game is adding a folder plus one line in the hub list.
+- Same rules for all: runs in the browser, no accounts, nothing uploaded, keyboard-only playable, high contrast, works offline once loaded. On-screen games must also run in **no-camera, large-print and calm** modes.
+- Because webcam frames are never stored, any game that shows "example images" uses a small **prepared picture set** shipped with the game (this also makes it work with no camera).
+
+### Unit 1 — How AI learns
+
+**1. Is It AI?** · on-screen quiz · *pilot welcome*
+- Show everyday things one at a time (toaster, spam filter, calculator, voice assistant, light switch, photo face-tagging, vending machine, video recommendations). Kid taps **AI** or **Not AI**, then sees a one-line "why".
+- Build: a tap-two-buttons quiz reading ~15 items from `data.json` (each: name, icon, answer, one-line reason); running score; no timer (calm-friendly).
+- Point: AI is a system that **learns from examples**; not every machine is AI.
+
+**2. How AI Sees** · on-screen, webcam · **BUILT** · *pilot main activity*
+- Teach a webcam classifier with picture cards, then try to fool it (lighting, angles, clutter, never-seen). Already done, including no-camera fallback to add.
+
+### Unit 2 — Using AI responsibly
+
+**3. Who's Missing?** · on-screen demo · *pilot ethics option*
+- A classifier is pre-trained on a **narrow** set (shown as thumbnails, e.g. only red shapes). Kid tests new items; things unlike the training set fail. Reveal what was left out.
+- Build: a fixed biased sample set + a "test these" tray; no webcam needed. Reuses the How AI Sees engine with a baked dataset.
+- Point: sampling bias — who gets left out of the examples gets the worst results.
+
+**4. Sure but Wrong** · on-screen · *pilot ethics option*
+- Show an AI's **confident** answer that is wrong (a made-up animal at "99% cat", a blurry photo). Kid votes "right or wrong?", then sees the truth and the confidence side by side.
+- Build: a slideshow of ~8 prepared cases from `data.json`, a confidence meter, a vote button, a reveal.
+- Point: sounding sure is not the same as being correct.
+
+**5. My Data, My Choice** · unplugged + on-screen
+- "Free app" cards ask for permissions (camera, location, contacts, voice). Kids sort each into **needed / nice / no way**, then a twist card says the company keeps the data to train its AI.
+- Build: printable app cards and permission cards, plus an on-screen version that taps permissions into three bins and shows the twist.
+- Point: privacy, consent, and the data "trade".
+
+**6. The AI Builder's Promise** · unplugged + on-screen
+- Kids write a **class charter** and personal **promise cards** ("I will check if an AI could be unfair to someone").
+- Build: printable promise-card and charter-poster templates, plus a small on-screen "pick your promises" page that prints.
+- Point: being a responsible builder and user.
+
+### Unit 3 — How machines learn
+
+**7. Teach by Example** · on-screen, webcam or no-camera
+- A simpler teach-and-guess: show two classes, watch it learn from only a few examples, add more and watch it improve.
+- Build: a stripped-down teach step reusing the How AI Sees classifier; works with the prepared picture set when there is no camera.
+- Point: more and more varied examples make it better.
+
+**8. What Does It Notice?** · on-screen
+- Show two near-identical cards that differ in one thing (same shape, different colour, or object vs background). Kid predicts what the AI keys on, then tests.
+- Build: prepared card pairs + a predict-then-reveal flow.
+- Point: models latch onto features, sometimes the wrong one (the background, not the object).
+
+**9. The 20 Questions Machine** · on-screen + unplugged
+- Kid thinks of an animal from a shown list; the machine asks yes/no questions and narrows it down, then shows the question tree it used.
+- Build: a hardcoded **decision tree** over ~15 animals in `data.json`; reveal the tree at the end. The **masking-tape floor decision tree** is the unplugged twin.
+- Point: how rules split things step by step (decision trees).
+
+**10. Learning or Memorising?** · on-screen
+- Train on a few cards, then test on (a) a card it already saw and (b) a brand-new one. If it only aces the seen ones, it memorised instead of learned.
+- Build: a demo that shows "seen" accuracy vs "new" accuracy with the prepared set.
+- Point: memorising vs truly learning (overfitting).
+
+**11. How Sure Is It?** · on-screen
+- Show inputs from very clear to very fuzzy; kid predicts the confidence bar, then sees the real one.
+- Build: prepared inputs ordered by clarity + a predict-the-bar then reveal; reuses the How AI Sees confidence bars.
+- Point: confidence and uncertainty.
+
+**12. Why Did It Pick That?** · on-screen, no-camera
+- The machine guesses, then shows the **closest examples it matched** ("I picked Cat because it looked like these"). Natural with KNN, which matches nearest neighbours.
+- Build: extend the engine to show the nearest prepared example thumbnails. Uses the prepared set, **not** webcam frames, because we never store webcam images.
+- Point: explainability — why an AI made its choice.
+
+### Build order (fits the weekly plan)
+1. How AI Sees no-camera fallback (needed for Week 3 access modes).
+2. Is It AI?, Who's Missing?, Sure but Wrong — the pilot games (Weeks 3–4).
+3. My Data My Choice + The AI Builder's Promise — mostly printables (Week 5).
+4. The six Unit 3 games — after the pilot, for the later sessions.
+
+## 5. Hard constraint: formalize the tech infrastructure
 
 **Decision: GitHub Pages is the only hosting.** Wherever any document, proposal or budget would say "website hosting", it says **GitHub Pages (free static hosting)** instead. That means no hosting fee, no server, no accounts, no CDN, no analytics. The $210 request carries no hosting cost.
 
@@ -66,7 +146,7 @@ This plan replaces the early build plan in [PLAN.md](PLAN.md). That plan covered
 | Browser | Chrome on the library laptops. Built-in webcams tested and working |
 | Documentation | `README.md` (how to run it), `PRIVACY.md` (what is and is not stored), a one-page "Run it at your library" guide, `LICENSE` and `THIRD_PARTY_NOTICES.md` |
 
-## 5. Task breakdown: what the agent does, what you verify
+## 6. Task breakdown: what the agent does, what you verify
 
 **How to use this.** Give the agent one task at a time, in order. Each task ends with the agent's work on a branch or in a document, never straight onto `main`. You run the check in the last column, then say "approved" or send fixes. Do not start the next task until the current one is approved. Dates are targets, counted back from Dec 17.
 
@@ -74,7 +154,7 @@ This plan replaces the early build plan in [PLAN.md](PLAN.md). That plan covered
 
 | ID | Task | Agent does | You verify |
 | --- | --- | --- | --- |
-| D1 | Close the remaining open questions | Lists what is left in section 10 and a recommended answer for each | You answer each question in one line |
+| D1 | Close the remaining open questions | Lists what is left in section 11 and a recommended answer for each | You answer each question in one line |
 | D2 | Pick the canonical repo and the final site name | Compares the three repos, recommends one, drafts the plan to point the others at it. Working title is **How Does AI Work?** | You approve the name and the final URL. **Do not print the web address on anything until this is final.** Renaming a repo changes its GitHub Pages address, and the old address stops working |
 
 ### Phase 1: Tech infrastructure (Oct 26 to Nov 8)
@@ -83,7 +163,7 @@ This plan replaces the early build plan in [PLAN.md](PLAN.md). That plan covered
 | --- | --- | --- | --- |
 | T1 | Consolidate to one repo on GitHub Pages | Moves content, adds pointer READMEs to the other copies, confirms Pages is on | The final URL loads in Chrome on a library laptop |
 | T2 | Repo structure and docs | Writes `README.md`, `PRIVACY.md`, "Run it at your library" one-pager, updates licence notices | A person who has never seen it can follow the README to open the site |
-| T3 | Automated checks | Writes the GitHub Actions workflow from section 4 | You add a broken link on a test branch and the check fails |
+| T3 | Automated checks | Writes the GitHub Actions workflow from section 5 | You add a broken link on a test branch and the check fails |
 | T4 | Privacy verification | Writes a short test script and report: no external requests, nothing stored but journal text and counts | You open DevTools, Network tab, and see only the site's own files |
 | T5 | Release and rollback | Adds the tag and release steps and a one-page rollback guide | You practise a rollback once |
 | T6 | Offline fallback | Rebuilds the single-file version, adds a USB-stick instruction sheet | It opens and trains on a laptop with the Wi-Fi off |
@@ -96,8 +176,8 @@ The deadline is today, so this phase runs as a single sprint. **First drafts of 
 | --- | --- | --- | --- |
 | P1 | Project summary (150 words, grade 10) | Adapts the program paragraph already written | Every claim is true and matches what you will run |
 | P2 | Full proposal narrative | Problem, audience, program model, workshop format, units and timeline, how it spreads | Names, dates, partner details and the library's role are correct |
-| P3 | Budget and justification | Builds the table from section 9 (your real figures) and states no hosting cost because the site is on GitHub Pages | Every figure matches a receipt or quote. The request is the exact total, **$216.67** (decided Oct 24) |
-| P4 | Impact measurement plan | Turns the table in section 8 into proposal wording, with the GLOCAL idea that impact "is not measured only by the number of people reached" | It matches what you will really collect |
+| P3 | Budget and justification | Builds the table from section 10 (your real figures) and states no hosting cost because the site is on GitHub Pages | Every figure matches a receipt or quote. The request is the exact total, **$216.67** (decided Oct 24) |
+| P4 | Impact measurement plan | Turns the table in section 9 into proposal wording, with the GLOCAL idea that impact "is not measured only by the number of people reached" | It matches what you will really collect |
 | P5 | Inclusion and accessibility statement | Describes the access options (no-camera, large print, calm mode, quiet corner) | Each option really exists by Dec 17 |
 | P6 | Privacy and consent documents | Drafts the consent form, guardian note and data statement: no names, photos or personal details | A librarian or guardian reads them and finds nothing confusing |
 | P7 | Risks and mitigation | Network failure, camera permission, low attendance, kids absent for the post-test | You add any risk you know about |
@@ -112,7 +192,7 @@ The deadline is today, so this phase runs as a single sprint. **First drafts of 
 | W3 | Access options in the app | Builds **no-camera mode** (built-in sample pictures instead of the webcam), **large-print mode** and **calm mode** (no motion, softer colours) | You test each one by keyboard and with a screen reader, and they never need the webcam |
 | W4 | Ethics activities for the pilot | Writes the printable cards and prompts for the responsible AI question (from Who's Missing?, Sure but Wrong, My Data My Choice, The AI Builder's Promise) | You try one with a friend. It takes 5 to 10 minutes |
 | W5 | Large-print and tactile materials | Produces large-print versions of every handout and a spec for tactile cards (raised outlines, textured shapes) | You print one set and check legibility. Tactile cards are made by hand |
-| W6 | Pre and post question sheet | Prints the three anonymous questions, before and after (see section 8) | Reading level is fine for 9 to 12 |
+| W6 | Pre and post question sheet | Prints the three anonymous questions, before and after (see section 9) | Reading level is fine for 9 to 12 |
 | W7 | Feedback cards and librarian form | Anonymous kid feedback card and a short librarian form | No question collects a name or a personal detail |
 | W8 | Tally tool | A simple spreadsheet or page where you type in the paper answers and it totals them | You enter 5 fake sheets and the totals are right |
 
@@ -140,16 +220,16 @@ The agent has no role in the room. You (and the librarian) run the session from 
 | X4 | Spread outreach | Drafts a short email and one-pager for other libraries and schools who might try it | You send the emails |
 | X5 | Final submission | Packages the retrospective | **You submit it by Jan 8** |
 
-## 6. Rules for working with the agent
+## 7. Rules for working with the agent
 
 1. One task at a time, in order. Nothing starts until the last task is approved.
 2. The agent proposes; you decide. It never merges to `main`, submits a form, signs anything, or contacts anyone for you.
 3. It never invents facts. If it does not have a price, a name, a date or a number, it writes "TBC" and asks.
 4. It never collects real data. All testing uses fake data, with no photos, names or personal details.
-5. Every change keeps the privacy rules in section 4.
+5. Every change keeps the privacy rules in section 5.
 6. Every task ends with a short report: what changed, how it was tested, and what still needs your eyes.
 
-## 7. What only you can do
+## 8. What only you can do
 
 - Submit the proposal and the retrospective.
 - Confirm the library's role, dates and room, and who the librarian or volunteer is.
@@ -160,7 +240,7 @@ The agent has no role in the room. You (and the librarian) run the session from 
 - Handle consent forms and guardians.
 - Type in the paper results.
 
-## 8. Impact measurement
+## 9. Impact measurement
 
 We measure whether kids' understanding changed, not just how many came.
 
@@ -175,7 +255,7 @@ We measure whether kids' understanding changed, not just how many came.
 
 No names, photos or personal details are collected.
 
-## 9. Budget
+## 10. Budget
 
 Figures supplied by Damon on Oct 24, 2026. Totals below are calculated from those figures.
 
@@ -202,7 +282,7 @@ Figures supplied by Damon on Oct 24, 2026. Totals below are calculated from thos
 - **The Claude Pro subscription is the biggest line (about 39%).** A reviewer may ask why. The proposal should tie it to concrete deliverables: the website, the guides, the access modes and the retrospective analysis.
 - **Do not describe any cost as "website hosting".** If a reviewer asks about hosting, the answer is GitHub Pages at no cost.
 
-## 10. Open questions
+## 11. Open questions
 
 **Answered on Oct 24:**
 
@@ -211,7 +291,7 @@ Figures supplied by Damon on Oct 24, 2026. Totals below are calculated from thos
 | Proposal deadline | Today, Oct 24, 2026 |
 | How the pilot and series fit together | One pilot, then two six-session series |
 | Date of the class charter and promise cards | Dec 17, 2026 (same day as the pilot) |
-| Budget lines | Supplied. See section 9 |
+| Budget lines | Supplied. See section 10 |
 | Request amount | Exact total, $216.67 |
 | Which items were taxed | Does not matter; the calculated figure stands |
 | Site name | Working title **How Does AI Work?**, may change |
@@ -225,7 +305,7 @@ Figures supplied by Damon on Oct 24, 2026. Totals below are calculated from thos
 | Q3 | Which repo is canonical, and what is the final name? | Keep `theniceversion` as canonical until the name is final, then rename once, before anything with the web address is printed |
 | Q4 | How many kids and pairs, and how many laptops, in the pilot? | Confirm with the library |
 
-## 11. Risks
+## 12. Risks
 
 | Risk | What we do |
 | --- | --- |
