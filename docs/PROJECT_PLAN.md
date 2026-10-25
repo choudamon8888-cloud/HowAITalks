@@ -8,26 +8,29 @@ This plan replaces the early build plan in [PLAN.md](PLAN.md). That plan covered
 
 | Date | What |
 | --- | --- |
-| Sat Oct 24, 2026 | This plan written |
-| **TBC** | **Proposal submission deadline. Confirm with GLOCAL and put it here. Everything in section 5 works back from it.** |
+| **Today, Sat Oct 24, 2026** | **Proposal submission deadline.** The proposal tasks in section 5 (Phase 2) are a same-day sprint |
+| Mon Oct 26 to Sun Nov 8 | Tech infrastructure (Phase 1), after the proposal is in |
 | Fri Dec 4 | Content freeze: no new features or wording changes after this |
 | Mon Dec 7 to Wed Dec 9 | Dry run on a real library laptop, then fix only |
-| Fri Dec 11 | Class charter and promise cards (from the measurement plan; see open question Q4) |
 | Mon Dec 14 | Print everything, prepare feedback cards and forms |
-| **Thu Dec 17, 2026** | **Project due. Pilot workshop (1 hour, in the library)** |
+| **Thu Dec 17, 2026** | **Project due. Pilot workshop (1 hour, in the library).** The before and after questions, the class charter and the promise cards all happen this day |
+| Early 2027 | Series A: six sessions |
+| Spring 2027 | Series B: six sessions |
 | **Fri Jan 8, 2027** | **Retrospective due (judging submission and evaluation)** |
 
 ## 2. The program in brief
 
 **Format (the same every workshop, 1 hour):** welcome and plan for the day (5 min), hands-on activity or game (25 to 30 min), a responsible AI question (5 to 10 min), wrap-up (5 min). Kids work in pairs. A librarian or volunteer leads from a printed guide.
 
-| Unit | Workshops | When |
-| --- | --- | --- |
-| 1. How AI learns | Is It AI?; How AI Sees | Pilot: Dec 17, 2026 |
-| 2. Using AI responsibly | Who's Missing?; Sure but Wrong; My Data, My Choice; The AI Builder's Promise | Ethics activities run inside the pilot; full unit from early 2027 |
-| 3. How machines learn | Teach by Example; What Does It Notice?; The 20 Questions Machine; Learning or Memorising?; How Sure Is It?; Why Did It Pick That? | Spring 2027 |
+**Structure (decided Oct 24): one pilot, then two six-session series.**
 
-**The pilot is one session.** It is a preliminary test, not a workshop series. See Q1 for how to fit Unit 1 and the ethics activities into one hour.
+| Part | Sessions | When | Content (see Q2 to confirm the mapping) |
+| --- | --- | --- | --- |
+| **Pilot** | 1 | **Thu Dec 17, 2026** | A one-hour preview of the program. Includes How AI Sees and one responsible AI question |
+| **Series A** | 6 | Early 2027 | Unit 1 and Unit 2: Is It AI?; How AI Sees; Who's Missing?; Sure but Wrong; My Data, My Choice; The AI Builder's Promise |
+| **Series B** | 6 | Spring 2027 | Unit 3, how machines learn: Teach by Example; What Does It Notice?; The 20 Questions Machine; Learning or Memorising?; How Sure Is It?; Why Did It Pick That? |
+
+**The pilot is one session.** It is a preliminary test, not a workshop series. Only the pilot, the proposal and the retrospective fall inside this plan's deadlines. The two series are planned here so the proposal can describe them.
 
 **The library provides:** a program room, laptops with Chrome (webcams for How AI Sees, tested and working), promotion to families, consent forms, anonymous feedback cards.
 
@@ -71,8 +74,8 @@ This plan replaces the early build plan in [PLAN.md](PLAN.md). That plan covered
 
 | ID | Task | Agent does | You verify |
 | --- | --- | --- | --- |
-| D1 | Confirm the facts the plan depends on | Lists every open question in section 9 and a recommended answer for each | You answer each question in one line |
-| D2 | Pick the canonical repo and site name | Compares the three repos, recommends one, drafts the plan to point the others at it | You approve the name and the final URL |
+| D1 | Close the remaining open questions | Lists what is left in section 10 and a recommended answer for each | You answer each question in one line |
+| D2 | Pick the canonical repo and the final site name | Compares the three repos, recommends one, drafts the plan to point the others at it. Working title is **How Does AI Work?** | You approve the name and the final URL. **Do not print the web address on anything until this is final.** Renaming a repo changes its GitHub Pages address, and the old address stops working |
 
 ### Phase 1: Tech infrastructure (Oct 26 to Nov 8)
 
@@ -85,15 +88,15 @@ This plan replaces the early build plan in [PLAN.md](PLAN.md). That plan covered
 | T5 | Release and rollback | Adds the tag and release steps and a one-page rollback guide | You practise a rollback once |
 | T6 | Offline fallback | Rebuilds the single-file version, adds a USB-stick instruction sheet | It opens and trains on a laptop with the Wi-Fi off |
 
-### Phase 2: Proposal submission package (Nov 2 to Nov 20; adjust to the real deadline)
+### Phase 2: Proposal submission package (TODAY, Sat Oct 24)
 
-The agent can draft everything below from this document. It cannot log in to the submission portal, sign, or make commitments for you.
+The deadline is today, so this phase runs as a single sprint. Suggested order: P1, P3, P2, P4, P5, P6, P7, then P8. The agent can draft everything below from this document. It cannot log in to the submission portal, sign, or make commitments for you.
 
 | ID | Task | Agent does | You verify |
 | --- | --- | --- | --- |
 | P1 | Project summary (150 words, grade 10) | Adapts the program paragraph already written | Every claim is true and matches what you will run |
 | P2 | Full proposal narrative | Problem, audience, program model, workshop format, units and timeline, how it spreads | Names, dates, partner details and the library's role are correct |
-| P3 | Budget and justification for $210 | Builds the table from your real quotes. Marks every number it does not have as "TBC" and states no hosting cost because it is on GitHub Pages | Every figure matches a real price. Mention that GLOCAL offers need-based support up to $500 only if it helps |
+| P3 | Budget and justification | Builds the table from section 9 (your real figures) and states no hosting cost because the site is on GitHub Pages | Every figure matches a receipt or quote. **Decide the request amount: $216.67 total vs $210 requested (Q4)** |
 | P4 | Impact measurement plan | Turns the table in section 8 into proposal wording, with the GLOCAL idea that impact "is not measured only by the number of people reached" | It matches what you will really collect |
 | P5 | Inclusion and accessibility statement | Describes the access options (no-camera, large print, calm mode, quiet corner) | Each option really exists by Dec 17 |
 | P6 | Privacy and consent documents | Drafts the consent form, guardian note and data statement: no names, photos or personal details | A librarian or guardian reads them and finds nothing confusing |
@@ -164,7 +167,7 @@ We measure whether kids' understanding changed, not just how many came.
 | What we measure | How | When |
 | --- | --- | --- |
 | Understanding of AI and ethics | Three anonymous questions before and after: "Can AI be wrong if it sounds sure?", "Why might AI work for some people and not others?", "What makes AI better?" | Dec 17, 2026 |
-| Kids' own ideas about responsible AI | Class charter and promise cards (no names) | Dec 11, 2026 (see Q4) |
+| Kids' own ideas about responsible AI | Class charter and promise cards (no names) | Dec 17, 2026 |
 | Inclusion | Which access options kids used (no-camera, large print, calm mode, quiet corner) and any barriers seen | Each workshop |
 | Partner view | Short feedback form from the librarians | After each workshop |
 | Reach and effort | Number of kids, workshops run, Damon's service hours | Ongoing |
@@ -172,18 +175,56 @@ We measure whether kids' understanding changed, not just how many came.
 
 No names, photos or personal details are collected.
 
-## 9. Open questions
+## 9. Budget
+
+Figures supplied by Damon on Oct 24, 2026. Totals below are calculated from those figures.
+
+| Item | Cost | Purpose |
+| --- | --- | --- |
+| Claude Pro subscription | $84.00 ($28 per month, 3 months) | Bounce ideas, code the website, organize thoughts, and test ideas to make them more realistic |
+| Large-print colour handouts | $12.80 (32 pages at $0.40) | Large-print, high-contrast handouts so low-vision kids can take part independently |
+| 3D-printed tactile tiles, RPL Launch Pad | $16.00 | Texture tiles so kids who cannot see the screen can feel pictures and diagrams. *Inferred breakdown, please confirm: 100 g at $0.10 per gram = $10, 4 hours at $1 per hour = $4, plus a $2 fee* |
+| Cardstock, 250 sheets | $19.99 | Thick cards for tactile aids, sorting cards and promise cards, used across the workshops |
+| Masking tape, 2 rolls | $9.98 | Floor decision tree: teaches how a computer follows rules |
+| Chart paper | $21.49 | Class charter |
+| Markers, 8-pack | $14.29 | Class rules, drawing on cards, confidence guessing games. Bold markers help low-vision kids read |
+| Lamination | $12.99 | Protects the cards so they last across sessions |
+| Puffy paint | $14.00 | Dries hard, so it makes tactile aids |
+| **Subtotal** | **$205.54** | |
+| BC tax (12%) | $11.13 | Equals 12% of $92.74 (tape, cardstock and the workshop supplies). The subscription, printing and 3D tiles appear not to be taxed. Please confirm |
+| **Total** | **$216.67** | |
+
+**Hosting: $0.** The site runs on GitHub Pages (free static hosting), so there is no hosting line.
+
+**Things to settle before submitting:**
+- **The request is $210 but the total is $216.67.** The gap is $6.67. Either request $216.67, or say you will cover the difference. Per the brief, GLOCAL offers need-based support up to $500, and funding is not required to win an award.
+- **The Claude Pro subscription is the biggest line (about 39%).** A reviewer may ask why. The proposal should tie it to concrete deliverables: the website, the guides, the access modes and the retrospective analysis.
+- **Do not describe any cost as "website hosting".** If a reviewer asks about hosting, the answer is GitHub Pages at no cost.
+
+## 10. Open questions
+
+**Answered on Oct 24:**
+
+| Was | Answer |
+| --- | --- |
+| Proposal deadline | Today, Oct 24, 2026 |
+| How the pilot and series fit together | One pilot, then two six-session series |
+| Date of the class charter and promise cards | Dec 17, 2026 (same day as the pilot) |
+| Budget lines | Supplied. See section 9 |
+| Site name | Working title **How Does AI Work?**, may change |
+
+**Still open:**
 
 | # | Question | Recommended answer |
 | --- | --- | --- |
-| Q1 | The pilot is one hour but lists two workshops (Is It AI?, How AI Sees) plus ethics activities. What runs? | Run **How AI Sees** as the 25 to 30 minute activity. Use a short "Is It AI?" quiz as the 5-minute welcome. Use one ethics prompt (Sure but Wrong or Who's Missing?) for the responsible AI question |
-| Q2 | Which repo is the canonical one, and what is the site called? The brief says "AI Explorers"; the app says "How AI Sees" | One repo, one hub called AI Explorers, with How AI Sees as the first game |
-| Q3 | What is the proposal submission deadline? | Fill in the table in section 1 |
-| Q4 | Class charter and promise cards are dated Dec 11, before the Dec 17 workshop. Is that a separate session? | Confirm whether it happens in a school or club session, or move it into the pilot |
-| Q5 | Which budget lines make up the $210? | Printing, large-print and tactile materials, feedback cards. Confirm the real amounts. There is no hosting cost |
-| Q6 | How many kids and pairs, and how many laptops? | Confirm with the library |
+| Q1 | What exactly runs in the one-hour pilot? | A preview of the program: How AI Sees as the 25 to 30 minute activity, one responsible AI question (Sure but Wrong or Who's Missing?), and the three before and after questions |
+| Q2 | Does Series A cover Units 1 and 2 (six workshops) and Series B cover Unit 3 (six workshops)? | Yes. It matches the 12 workshops already listed, and "six sessions" each |
+| Q3 | Which repo is canonical, and what is the final name? | Keep `theniceversion` as canonical until the name is final, then rename once, before anything with the web address is printed |
+| Q4 | The costs total $216.67 but the request is $210. Which amount do you submit? | Request the real total, $216.67 |
+| Q5 | Which items were taxed? | Confirm the tax base ($92.74) and the 3D tile breakdown ($10 + $4 + $2) |
+| Q6 | How many kids and pairs, and how many laptops, in the pilot? | Confirm with the library |
 
-## 10. Risks
+## 11. Risks
 
 | Risk | What we do |
 | --- | --- |
@@ -194,3 +235,5 @@ No names, photos or personal details are collected.
 | Volunteer is not comfortable with AI | The guide is written for a cold read. A librarian tests it in week 4 |
 | A change breaks the site after the freeze | Tags and a rollback guide. Only bug fixes after Dec 4 |
 | Privacy mistake | Automated checks and the Network-tab test in T4 |
+| Budget questioned (large software line, $6.67 gap) | Tie each line to a deliverable, and settle the request amount (Q4) before submitting |
+| Renaming the repo breaks printed links | Do not print the web address until the name is final (D2) |
