@@ -8,7 +8,7 @@ This plan replaces the early build plan in [PLAN.md](PLAN.md). That plan covered
 
 | Date | What |
 | --- | --- |
-| **Today, Sat Oct 24, 2026** | **Proposal submission deadline.** The proposal tasks in section 6 (Phase 2) are a same-day sprint |
+| **Sun Oct 25, 2026** | **Your target to submit the grant application.** (Funding is rolling, so this is your own deadline, not GLOCAL's.) |
 | Mon Oct 26 to Sun Nov 8 | Tech infrastructure (Phase 1), after the proposal is in |
 | Fri Dec 4 | Content freeze: no new features or wording changes after this |
 | Mon Dec 7 to Wed Dec 9 | Dry run on a real library laptop, then fix only |
@@ -181,9 +181,9 @@ The twelve games. **How AI Sees is built.** The rest are specified so they can b
 | T5 | Release and rollback | Adds the tag and release steps and a one-page rollback guide | You practise a rollback once |
 | T6 | Offline fallback | Rebuilds the single-file version, adds a USB-stick instruction sheet | It opens and trains on a laptop with the Wi-Fi off |
 
-### Phase 2: Proposal submission package (TODAY, Sat Oct 24)
+### Phase 2: Proposal submission package (submit by Sun Oct 25)
 
-The deadline is today, so this phase runs as a single sprint. **First drafts of P1 to P4, P5 and P7 are in [PROPOSAL_DRAFT.md](PROPOSAL_DRAFT.md).** Suggested order: P1, P3, P2, P4, P5, P6, P7, then P8. The agent can draft everything below from this document. It cannot log in to the submission portal, sign, or make commitments for you.
+You are submitting tomorrow, so this is a short sprint. The full draft, mapped to every form field, is in [PROPOSAL_DRAFT.md](PROPOSAL_DRAFT.md). What's left is yours: fill the [brackets] and submit. Suggested order: P1, P3, P2, P4, P5, P6, P7, then P8. The agent can draft everything below from this document. It cannot log in to the submission portal, sign, or make commitments for you.
 
 | ID | Task | Agent does | You verify |
 | --- | --- | --- | --- |

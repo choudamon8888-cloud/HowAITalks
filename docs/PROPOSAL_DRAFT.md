@@ -1,6 +1,6 @@
 # Proposal draft — mapped to the GLOCAL application form
 
-DRAFT for Damon. Written Oct 24, 2026 (updated to the real application form). Each heading matches a field in the GLOCAL National Youth AI Literacy Challenge 2026–27 form, so you can copy-paste. Anything in [square brackets] is a fact I do not have — fill it in or delete it. I never submit or sign for you.
+DRAFT for Damon. Written Oct 24, 2026, for submission **Sun Oct 25, 2026**. Each heading matches a field in the GLOCAL National Youth AI Literacy Challenge 2026–27 form, so you can copy-paste. Anything in [square brackets] is a fact I do not have — fill it in or delete it. I never submit or sign for you.
 
 > Note from the form: funding is **rolling** (no fixed deadline), **up to $500**, and **not required** to win a national award. National award submission is **Jan 8, 2027**; final project completion is **March 31, 2027**.
 
