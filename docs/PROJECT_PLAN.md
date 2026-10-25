@@ -90,13 +90,13 @@ This plan replaces the early build plan in [PLAN.md](PLAN.md). That plan covered
 
 ### Phase 2: Proposal submission package (TODAY, Sat Oct 24)
 
-The deadline is today, so this phase runs as a single sprint. Suggested order: P1, P3, P2, P4, P5, P6, P7, then P8. The agent can draft everything below from this document. It cannot log in to the submission portal, sign, or make commitments for you.
+The deadline is today, so this phase runs as a single sprint. **First drafts of P1 to P4, P5 and P7 are in [PROPOSAL_DRAFT.md](PROPOSAL_DRAFT.md).** Suggested order: P1, P3, P2, P4, P5, P6, P7, then P8. The agent can draft everything below from this document. It cannot log in to the submission portal, sign, or make commitments for you.
 
 | ID | Task | Agent does | You verify |
 | --- | --- | --- | --- |
 | P1 | Project summary (150 words, grade 10) | Adapts the program paragraph already written | Every claim is true and matches what you will run |
 | P2 | Full proposal narrative | Problem, audience, program model, workshop format, units and timeline, how it spreads | Names, dates, partner details and the library's role are correct |
-| P3 | Budget and justification | Builds the table from section 9 (your real figures) and states no hosting cost because the site is on GitHub Pages | Every figure matches a receipt or quote. **Decide the request amount: $216.67 total vs $210 requested (Q4)** |
+| P3 | Budget and justification | Builds the table from section 9 (your real figures) and states no hosting cost because the site is on GitHub Pages | Every figure matches a receipt or quote. The request is the exact total, **$216.67** (decided Oct 24) |
 | P4 | Impact measurement plan | Turns the table in section 8 into proposal wording, with the GLOCAL idea that impact "is not measured only by the number of people reached" | It matches what you will really collect |
 | P5 | Inclusion and accessibility statement | Describes the access options (no-camera, large print, calm mode, quiet corner) | Each option really exists by Dec 17 |
 | P6 | Privacy and consent documents | Drafts the consent form, guardian note and data statement: no names, photos or personal details | A librarian or guardian reads them and finds nothing confusing |
@@ -196,8 +196,9 @@ Figures supplied by Damon on Oct 24, 2026. Totals below are calculated from thos
 
 **Hosting: $0.** The site runs on GitHub Pages (free static hosting), so there is no hosting line.
 
-**Things to settle before submitting:**
-- **The request is $210 but the total is $216.67.** The gap is $6.67. Either request $216.67, or say you will cover the difference. Per the brief, GLOCAL offers need-based support up to $500, and funding is not required to win an award.
+**Decided Oct 24:** the request is the exact total, **$216.67** (not the earlier $210). How the tax was split does not matter, so the calculated figure stands. Per the brief, GLOCAL offers need-based support up to $500, and funding is not required to win an award.
+
+**To keep in mind:**
 - **The Claude Pro subscription is the biggest line (about 39%).** A reviewer may ask why. The proposal should tie it to concrete deliverables: the website, the guides, the access modes and the retrospective analysis.
 - **Do not describe any cost as "website hosting".** If a reviewer asks about hosting, the answer is GitHub Pages at no cost.
 
@@ -211,6 +212,8 @@ Figures supplied by Damon on Oct 24, 2026. Totals below are calculated from thos
 | How the pilot and series fit together | One pilot, then two six-session series |
 | Date of the class charter and promise cards | Dec 17, 2026 (same day as the pilot) |
 | Budget lines | Supplied. See section 9 |
+| Request amount | Exact total, $216.67 |
+| Which items were taxed | Does not matter; the calculated figure stands |
 | Site name | Working title **How Does AI Work?**, may change |
 
 **Still open:**
@@ -220,9 +223,7 @@ Figures supplied by Damon on Oct 24, 2026. Totals below are calculated from thos
 | Q1 | What exactly runs in the one-hour pilot? | A preview of the program: How AI Sees as the 25 to 30 minute activity, one responsible AI question (Sure but Wrong or Who's Missing?), and the three before and after questions |
 | Q2 | Does Series A cover Units 1 and 2 (six workshops) and Series B cover Unit 3 (six workshops)? | Yes. It matches the 12 workshops already listed, and "six sessions" each |
 | Q3 | Which repo is canonical, and what is the final name? | Keep `theniceversion` as canonical until the name is final, then rename once, before anything with the web address is printed |
-| Q4 | The costs total $216.67 but the request is $210. Which amount do you submit? | Request the real total, $216.67 |
-| Q5 | Which items were taxed? | Confirm the tax base ($92.74) and the 3D tile breakdown ($10 + $4 + $2) |
-| Q6 | How many kids and pairs, and how many laptops, in the pilot? | Confirm with the library |
+| Q4 | How many kids and pairs, and how many laptops, in the pilot? | Confirm with the library |
 
 ## 11. Risks
 
@@ -235,5 +236,5 @@ Figures supplied by Damon on Oct 24, 2026. Totals below are calculated from thos
 | Volunteer is not comfortable with AI | The guide is written for a cold read. A librarian tests it in week 4 |
 | A change breaks the site after the freeze | Tags and a rollback guide. Only bug fixes after Dec 4 |
 | Privacy mistake | Automated checks and the Network-tab test in T4 |
-| Budget questioned (large software line, $6.67 gap) | Tie each line to a deliverable, and settle the request amount (Q4) before submitting |
+| Budget questioned (large software line) | Tie each line to a deliverable, as the draft does |
 | Renaming the repo breaks printed links | Do not print the web address until the name is final (D2) |
