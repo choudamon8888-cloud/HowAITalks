@@ -16,15 +16,20 @@ export function steps() {
     ...LEVELS.map((l) => ({
       key: l.id, href: `#/level/${l.id}`, label: l.short, icon: l.icon, isDone: () => isLevelDone(l.id),
     })),
-    { key: 'falseinfo', href: '#/falseinfo', label: 'False Info', icon: 'alert-triangle', isDone: lastLevelDone },
+    // `open: true` means this tab is reachable any time (not gated). It still
+    // reports isDone = lastLevelDone so the Reflect step after it keeps its
+    // original unlock condition (open only after the final level).
+    { key: 'falseinfo', href: '#/falseinfo', label: 'False Info', icon: 'alert-triangle', isDone: lastLevelDone, open: true },
     { key: 'reflect', href: '#/reflect', label: 'Reflect', icon: 'pencil', isDone: () => false },
   ];
 }
 
-// A step opens when the one before it is finished.
+// A step opens when the one before it is finished — unless it is marked `open`,
+// which makes it always reachable.
 export function isUnlocked(key) {
   const list = steps();
   const i = list.findIndex((s) => s.key === key);
+  if (i >= 0 && list[i].open) return true;
   return i <= 0 || list[i - 1].isDone();
 }
 

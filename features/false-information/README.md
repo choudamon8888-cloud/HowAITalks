@@ -36,12 +36,14 @@ to short, plain sentences (grade 3–5 level).
 ## 4. How it fits the flow / gating
 
 The site's top nav is a *progress* bar: each step unlocks when the one before it
-is finished. "False Info" is a reading tab with no task to "finish", so it
-**mirrors the last level's done-state** (`lastLevelDone` in `flow.js`). Effect:
+is finished. "False Info" is a reading tab with no task to "finish", so it is
+marked **`open: true`** in `flow.js` (honored by `isUnlocked`), which makes it
+**always reachable** — it is not gated behind the levels. Effect:
 
-- It **unlocks after "Never Seen"** (consistent with every other step).
-- **"Reflect" still unlocks exactly when it did before** (after the final level),
-  because the mirrored state is transparent to Reflect's unlock check.
+- It is **clickable from the start**, even before any level is done.
+- It still reports `isDone = lastLevelDone`, so **"Reflect" keeps its original
+  unlock condition** (open only after the final level) — the always-open tab does
+  not let learners skip ahead to Reflect.
 
 ## 5. Constraints respected
 
@@ -57,8 +59,8 @@ uses only bundled Tabler icons and existing CSS classes (`panel`, `hd`, `lead`,
 - **Examples are text-only.** We can't ship real deepfake images (and never store
   camera frames), so examples are described scenarios. A future version could add
   a small **prepared image set** of obvious AI tells (weird hands, etc.).
-- **Not gated interactively.** It currently unlocks with the last level. Could
-  instead be always-open if you want it reachable from the start.
+- **Always-open.** The tab is reachable from the start (`open: true`). If you ever
+  want it gated like the levels instead, remove that flag in `flow.js`.
 
 ## 7. Related files
 
