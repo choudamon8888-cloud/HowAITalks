@@ -35,7 +35,7 @@ export function render(root, { onStartOver }) {
   });
 
   root.append(h('div', { class: 'page fade', id: 'reflect-container' },
-    h('div', { class: 'eyebrow no-print' }, 'Step 6 of 6'),
+    h('div', { class: 'eyebrow no-print' }, 'Step 7 of 7'),
     h('h1', { tabindex: '-1' }, 'Reflect'),
     h('p', { class: 'print-only' }, 'Name: ', h('span', { class: 'name-line' })),
     h('p', { class: 'lead' }, 'Here is everything you found out. Read it. What do you notice?'),

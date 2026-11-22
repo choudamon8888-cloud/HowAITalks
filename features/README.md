@@ -14,6 +14,7 @@ workflow works, see [`../docs/CONTRIBUTING_FEATURES.md`](../docs/CONTRIBUTING_FE
 
 | Feature | Status | Brief |
 |---------|--------|-------|
+| False Information tab | ✅ Shipped | [`false-information/`](false-information/README.md) |
 | Ethics tab | 📋 Planned | [`ethics-tab/`](ethics-tab/README.md) |
 | Gamification — shared-engine modules | 📋 Planned | [`gamification-modules/`](gamification-modules/README.md) |
 

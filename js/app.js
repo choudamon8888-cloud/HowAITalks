@@ -14,6 +14,7 @@ import * as teach from './pages/teach.js';
 import * as level from './pages/level.js';
 import * as reflect from './pages/reflect.js';
 import * as educator from './pages/educator.js';
+import * as falseinfo from './pages/falseinfo.js';
 
 const main = document.getElementById('main');
 const nav = document.getElementById('progress');
@@ -45,6 +46,7 @@ function show() {
   let stepKey = null;
   if (page === 'teach') { stepKey = 'teach'; result = teach.render(main); }
   else if (page === 'level') { stepKey = arg; result = isUnlocked(arg) ? level.render(main, { levelId: arg }) : lockedPage(arg); }
+  else if (page === 'falseinfo') { stepKey = 'falseinfo'; result = isUnlocked('falseinfo') ? falseinfo.render(main) : lockedPage('falseinfo'); }
   else if (page === 'reflect') { stepKey = 'reflect'; result = isUnlocked('reflect') ? reflect.render(main, { onStartOver: startOver }) : lockedPage('reflect'); }
   else if (page === 'educator') result = educator.render(main);
   else result = home.render(main);
