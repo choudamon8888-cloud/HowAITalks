@@ -6,11 +6,11 @@ import { isTeachDone, isLevelDone } from './state.js';
 
 export function steps() {
   return [
-    { key: 'teach', href: '#/teach', label: 'Teach', icon: '🎓', isDone: isTeachDone },
+    { key: 'teach', href: '#/teach', label: 'Teach', icon: 'school', isDone: isTeachDone },
     ...LEVELS.map((l) => ({
       key: l.id, href: `#/level/${l.id}`, label: l.short, icon: l.icon, isDone: () => isLevelDone(l.id),
     })),
-    { key: 'reflect', href: '#/reflect', label: 'Reflect', icon: '📝', isDone: () => false },
+    { key: 'reflect', href: '#/reflect', label: 'Reflect', icon: 'pencil', isDone: () => false },
   ];
 }
 

@@ -1,14 +1,16 @@
-// Shows what the computer thinks.
+// Shows what the computer thinks, as a frosted-glass panel over the camera.
 // Beginner mode: a face and a friendly sentence.   Explorer mode: exact percentages.
 
 import { h, announce } from '../dom.js';
 import { SURE, THINK } from '../config.js';
+import { chip } from './icons.js';
 
 export function createConfidenceView() {
-  const face = h('div', { class: 'conf-face', 'aria-hidden': 'true' }, '🤖');
-  const sentence = h('p', { class: 'conf-sentence' }, 'Hold up a card to see what I think.');
-  const bars = h('div', { class: 'conf-bars', 'aria-hidden': 'true' });
-  const el = h('div', { class: 'conf' }, face, sentence, bars);
+  const face = h('div', { class: 'face', 'aria-hidden': 'true' }, chip('robot'));
+  const say = h('div', { class: 'say' }, 'Hold up a card to see what I think.');
+  const sub = h('div', { class: 'sub' });
+  const bars = h('div', { class: 'bars', 'aria-hidden': 'true' });
+  const el = h('div', { class: 'glass' }, face, say, sub, bars);
 
   let rows = [];
   let signature = '';
@@ -20,11 +22,11 @@ export function createConfidenceView() {
     if (sig === signature) return;
     signature = sig;
     rows = names.map((name) => {
-      const fill = h('div', { class: 'bar-fill' });
-      const pct = h('span', { class: 'bar-pct' });
-      const row = h('div', { class: `bar-row${showPct ? '' : ' no-pct'}` },
-        h('span', { class: 'bar-label' }, name),
-        h('div', { class: 'bar' }, fill),
+      const fill = h('div', { class: 'f' });
+      const pct = h('span', { class: 'pct' });
+      const row = h('div', { class: `bar${showPct ? '' : ' no-pct'}` },
+        h('span', { class: 'l' }, name),
+        h('div', { class: 't' }, fill),
         showPct ? pct : null,
       );
       return { row, fill, pct };
@@ -40,23 +42,24 @@ export function createConfidenceView() {
     rows.forEach((r, i) => {
       r.fill.style.width = `${Math.round(conf[i] * 100)}%`;
       if (explorer) r.pct.textContent = `${Math.round(conf[i] * 100)}%`;
-      r.row.classList.toggle('top', i === top);
+      r.row.classList.toggle('best', i === top);
     });
 
     const p = conf[top];
-    let emoji, text;
-    if (p >= SURE) { emoji = '😀'; text = `I’m sure! It’s ${names[top]}.`; }
-    else if (p >= THINK) { emoji = '🙂'; text = `I think it’s ${names[top]}.`; }
-    else { emoji = '🤔'; text = 'I’m not sure…'; }
-    face.textContent = emoji;
-    sentence.textContent = explorer ? `Best guess: ${names[top]} (${Math.round(p * 100)}% sure)` : text;
+    let mood, state, text;
+    if (p >= SURE) { mood = 'mood-happy'; state = 'sure'; text = `I’m sure! It’s ${names[top]}.`; }
+    else if (p >= THINK) { mood = 'mood-smile'; state = 'think'; text = `I think it’s ${names[top]}.`; }
+    else { mood = 'mood-puzzled'; state = 'unsure'; text = 'I’m not sure…'; }
+    face.replaceChildren(chip(mood));
+    el.className = `glass ${state}`; // green = sure, blue = thinks so, yellow = not sure
+    say.textContent = explorer ? `Best guess: ${names[top]}` : text;
+    sub.textContent = explorer ? `${Math.round(p * 100)}% sure` : '';
 
     // Tell screen readers about changes, but not too often.
-    const spoken = text;
     const now = Date.now();
-    if (spoken !== lastSpoken && now - lastSpokenAt > 2000) {
-      announce(spoken);
-      lastSpoken = spoken;
+    if (text !== lastSpoken && now - lastSpokenAt > 2000) {
+      announce(text);
+      lastSpoken = text;
       lastSpokenAt = now;
     }
   }

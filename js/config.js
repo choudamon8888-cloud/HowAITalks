@@ -15,3 +15,6 @@ export const PREDICT_EVERY_MS = 120; // how often the computer makes a guess
 // Beginner mode face thresholds
 export const SURE = 0.8;
 export const THINK = 0.6;
+
+// Reflect page "Model Card": warn when one class has this many times more pictures than another.
+export const BALANCE_RATIO = 2;

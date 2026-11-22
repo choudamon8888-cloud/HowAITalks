@@ -1,3 +1,4 @@
+import { hydrateIcons } from '../js/ui/icons.js';
 import { SHEETS, busyBackground } from './cards.js';
 const root = document.getElementById('sheets');
 for (const sheet of SHEETS) {
@@ -20,3 +21,4 @@ bg.className = 'sheet bg-sheet';
 bg.innerHTML = `<h2>Busy Background sheet (Level 3: Clutter)</h2><p class="note small">Hold this behind a card. It is full of colourful shapes.</p>${busyBackground()}`;
 root.append(bg);
 document.getElementById('print').addEventListener('click', () => window.print());
+hydrateIcons();

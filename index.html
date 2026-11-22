@@ -10,23 +10,25 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-mode="beginner">
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-header">
-    <a class="brand" href="#/home"><span aria-hidden="true">👁️</span> How AI Sees</a>
-    <button id="mode-toggle" class="btn btn-small btn-outline" type="button" aria-pressed="false"></button>
+  <header class="top">
+    <a class="logo" href="#/home"><i aria-hidden="true"><span data-icon="eye"></span></i> How AI Sees</a>
+    <nav id="progress" class="steps-nav" aria-label="Your progress"></nav>
+    <div class="seg" role="group" aria-label="Mode">
+      <button type="button" data-mode="beginner" aria-pressed="true"><span data-icon="plant"></span> Beginner</button>
+      <button type="button" data-mode="explorer" aria-pressed="false"><span data-icon="microscope"></span> Explorer</button>
+    </div>
   </header>
-
-  <nav id="progress" class="progress" aria-label="Your progress"></nav>
 
   <main id="main" tabindex="-1"></main>
 
   <footer class="site-footer">
-    <p>🔒 Your camera pictures never leave this computer. Nothing is uploaded or saved.</p>
+    <p><span data-icon="lock"></span> Your camera pictures never leave this computer. Nothing is uploaded or saved.</p>
     <p class="footer-links">
-      <a href="#/educator">🍎 For educators</a>
-      <button id="start-over" class="btn btn-small btn-outline" type="button">🔄 Start over</button>
+      <a href="#/educator"><span data-icon="school"></span> For educators</a>
+      <button id="start-over" class="btn btn-small btn-ghost" type="button"><span data-icon="refresh"></span> Start over</button>
     </p>
     <p class="small">Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Made for the Glocal Foundation of Canada AI Literacy Challenge.</p>
   </footer>

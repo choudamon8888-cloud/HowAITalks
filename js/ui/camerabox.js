@@ -1,22 +1,25 @@
-// A webcam picker + live video. Used on the Teach page and on every level page.
+// A webcam picker + live video on a dark "stage". Used on the Teach page and every level page.
+// Put things on top of the video (like the confidence panel) with box.stage.append(...).
 
 import { h } from '../dom.js';
+import { icon } from './icons.js';
 import { openCamera, listCameras, stopStream, friendlyCameraError } from '../camera.js';
 
 let uid = 0;
 
 export function createCameraBox() {
   const selectId = `camera-select-${++uid}`;
-  const video = h('video', { class: 'cam-video', autoplay: true, playsinline: true, 'aria-label': 'Live view from your webcam' });
+  const video = h('video', { autoplay: true, playsinline: true, 'aria-label': 'Live view from your webcam' });
   video.muted = true;
   const select = h('select', { id: selectId, onChange: () => start() });
+  const stage = h('div', { class: 'cam' }, video);
   const msg = h('p', { class: 'notice cam-msg', role: 'status', hidden: true });
-  const retry = h('button', { class: 'btn btn-small', type: 'button', hidden: true, onClick: () => start() }, '🔄 Try again');
+  const retry = h('button', { class: 'btn btn-small', type: 'button', hidden: true, onClick: () => start() }, [icon('refresh'), ' Try again']);
 
   const el = h('div', { class: 'cam-wrap' },
-    h('label', { for: selectId }, '📷 Webcam'),
+    h('label', { class: 'field-label', for: selectId }, [icon('camera'), ' Webcam']),
     select,
-    video,
+    stage,
     msg,
     retry,
   );
@@ -39,7 +42,7 @@ export function createCameraBox() {
   }
 
   async function start() {
-    say('📷 Starting the camera…', false);
+    say('Starting the camera…', false);
     try {
       const activeId = await openCamera(video, select.value || null);
       await fillList(activeId);
@@ -56,6 +59,7 @@ export function createCameraBox() {
   return {
     el,
     video,
+    stage,
     start,
     isLive: () => video.readyState >= 2 && !!video.srcObject,
     stop() {

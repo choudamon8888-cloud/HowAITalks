@@ -6,11 +6,12 @@
 //
 //   id        short lowercase word, used in the web address (#/level/<id>)
 //   short     label shown in the progress bar
-//   icon      one emoji
+//   icon      the name of an icon in js/ui/icons.js (for example 'bulb')
 //   title     big heading on the level page
 //   mission   one sentence challenge (grade 3–5 reading level)
 //   steps     what to try, in order
 //   think     a hint about what to look for
+//   idea      (optional) a "Big idea" box that explains the AI concept
 //   cards     which printable cards to use
 //   prompts   journal questions: { id, text }  (id must be unique in the level)
 // ──────────────────────────────────────────────────────────────────────
@@ -19,8 +20,8 @@ export const LEVELS = [
   {
     id: 'lighting',
     short: 'Lighting',
-    icon: '💡',
-    title: 'Level 1: Lighting',
+    icon: 'bulb',
+    title: 'Lighting',
     mission: 'Can you fool the computer by changing the light?',
     steps: [
       'Hold up a card the computer already knows. Check that it guesses right.',
@@ -39,8 +40,8 @@ export const LEVELS = [
   {
     id: 'angles',
     short: 'Angles',
-    icon: '🔄',
-    title: 'Level 2: Angles',
+    icon: 'rotate-2',
+    title: 'Angles',
     mission: 'Can you fool the computer by turning the card?',
     steps: [
       'Tilt the card sideways. Then turn it upside down.',
@@ -60,8 +61,8 @@ export const LEVELS = [
   {
     id: 'clutter',
     short: 'Clutter',
-    icon: '🧸',
-    title: 'Level 3: Clutter',
+    icon: 'blocks',
+    title: 'Clutter',
     mission: 'Can you fool the computer with a messy background?',
     steps: [
       'Put the Busy Background sheet behind your card. Or put toys, books and pencils around it.',
@@ -80,21 +81,22 @@ export const LEVELS = [
   {
     id: 'neverseen',
     short: 'Never Seen',
-    icon: '🚀',
-    title: 'Level 4: Never Seen It',
-    mission: 'What does the computer say about something it has never seen?',
+    icon: 'rocket',
+    title: 'Never Seen It',
+    mission: 'Show the camera a brand new object you never trained. What does the AI guess?',
     steps: [
-      'Hold up the Rocket card. Then the Moon card. The computer has never seen them!',
+      'Hold up the Rocket card or the Moon card. The computer has never seen them! Or use any new object you like.',
       'Now try the Yellow Fish card and the Blue Sun card.',
       'Watch the bars. Does the computer ever say “I don’t know”?',
     ],
     think: 'The computer can only choose from the cards it learned. What clues might it use?',
+    idea: 'An AI does not know what it does not know. It only has the “buckets” you gave it, like Sun and Fish. When it sees something new, it still has to pick a bucket, so it squeezes the new thing into the closest one. A person would say “Hmm, I have never seen that.” The AI just guesses, and it can sound very sure.',
     cards: 'Mystery cards (Rocket, Moon, Yellow Fish, Blue Sun)',
     prompts: [
-      { id: 'guess', text: 'What did the computer say about the Rocket and Moon cards?' },
+      { id: 'guess', text: 'What did the computer say about the new object or card?' },
       { id: 'colour', text: 'What happened with the Yellow Fish and Blue Sun cards?' },
       { id: 'why', text: 'Why do you think the computer made those guesses?' },
-      { id: 'bias', text: 'Imagine a real computer that only learned from some kinds of people or places. Who might it treat unfairly?' },
+      { id: 'bias', text: 'Why is it unfair or dangerous if an AI makes decisions about people using only narrow examples it was trained on?' },
     ],
   },
 ];

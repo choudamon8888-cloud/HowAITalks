@@ -2,8 +2,10 @@
 
 import { h, announce } from './dom.js';
 import { renderProgress } from './ui/progress.js';
+import { askConfirm } from './ui/confirm.js';
+import { icon, hydrateIcons } from './ui/icons.js';
 import { isUnlocked, currentStep, steps } from './flow.js';
-import { getMode, setMode, resetAll } from './state.js';
+import { getMode, setMode, resetAll, setClassCounts } from './state.js';
 import * as ai from './classifier.js';
 import { CLASSES_BEGINNER } from './config.js';
 
@@ -15,7 +17,7 @@ import * as educator from './pages/educator.js';
 
 const main = document.getElementById('main');
 const nav = document.getElementById('progress');
-const modeBtn = document.getElementById('mode-toggle');
+const modeButtons = document.querySelectorAll('.seg button');
 let cleanup = null;
 
 function parseRoute() {
@@ -26,11 +28,11 @@ function parseRoute() {
 function lockedPage(stepKey) {
   const want = steps().find((s) => s.key === stepKey);
   const go = currentStep();
-  main.append(
-    h('h1', { tabindex: '-1' }, '🔒 Not yet!'),
-    h('p', null, `${want?.label ?? 'This step'} opens after you finish the step before it.`),
-    h('p', null, h('a', { class: 'btn', href: go.href }, `${go.icon} Go to ${go.label}`)),
-  );
+  main.append(h('div', { class: 'page' },
+    h('h1', { tabindex: '-1' }, 'Not yet!'),
+    h('p', { class: 'lead' }, `${want?.label ?? 'This step'} opens after you finish the step before it.`),
+    h('p', null, h('a', { class: 'btn', href: go.href }, [icon(go.icon), ` Go to ${go.label}`])),
+  ));
   return { title: 'Locked', focus: 'h1' };
 }
 
@@ -55,34 +57,38 @@ function show() {
   window.scrollTo(0, 0);
 }
 
-function renderMode() {
-  const explorer = getMode() === 'explorer';
-  modeBtn.setAttribute('aria-pressed', String(explorer));
-  modeBtn.textContent = explorer ? '🔬 Explorer mode: on' : '🌱 Beginner mode';
-  modeBtn.title = explorer ? 'Switch to Beginner mode (emoji faces)' : 'Switch to Explorer mode (exact numbers, 3 cards)';
+function applyMode() {
+  const mode = getMode();
+  document.body.dataset.mode = mode;
+  modeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
 }
 
-modeBtn.addEventListener('click', () => {
-  const next = getMode() === 'explorer' ? 'beginner' : 'explorer';
-  setMode(next);
-  if (next === 'beginner') ai.clearClass(CLASSES_BEGINNER); // Explorer's 3rd card is dropped
-  renderMode();
+modeButtons.forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.mode === getMode()) return;
+  setMode(b.dataset.mode);
+  if (b.dataset.mode === 'beginner') {
+    ai.clearClass(CLASSES_BEGINNER); // Explorer's 3rd card is dropped
+    if (ai.isLoaded()) setClassCounts(ai.counts(3));
+  }
+  applyMode();
   show();
-  announce(next === 'explorer' ? 'Explorer mode on.' : 'Beginner mode on.');
-});
+  announce(b.dataset.mode === 'explorer' ? 'Explorer mode on.' : 'Beginner mode on.');
+}));
 
-function startOver() {
-  if (!confirm('Start over? This erases your journal and the computer’s training on this computer.')) return;
+async function startOver() {
+  const yes = await askConfirm('Start over? This erases your journal and the computer’s training on this computer.', [icon('refresh'), ' Yes, start over']);
+  if (!yes) return;
   if (cleanup) { cleanup(); cleanup = null; }
   resetAll();
   ai.reset();
+  applyMode();
   if (location.hash === '#/home') show(); else location.hash = '#/home';
-  renderMode();
   announce('Everything was erased. You can start fresh.');
 }
 document.getElementById('start-over').addEventListener('click', startOver);
 
 document.addEventListener('progress-changed', () => renderProgress(nav, parseRoute().arg || parseRoute().page));
 window.addEventListener('hashchange', show);
-renderMode();
+hydrateIcons();
+applyMode();
 show();

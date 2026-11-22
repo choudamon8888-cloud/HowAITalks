@@ -1,17 +1,19 @@
 // Everything saved on this computer lives here, in localStorage.
-// We only save: mode, card names, progress and journal words. NEVER pictures.
+// We only save: mode, card names, picture COUNTS (just numbers), progress and journal words.
+// NEVER pictures.
 
 import { DEFAULT_CLASS_NAMES } from './config.js';
 
-const KEY = 'howaisees.v1';
+const KEY = 'howaisees.restyle.v1'; // different from v1 so the two versions never mix
 
 const defaults = () => ({
   mode: 'beginner',
   classNames: [...DEFAULT_CLASS_NAMES],
+  classCounts: [0, 0, 0],         // how many pictures each class had when you last trained
   teachDone: false,
   levelsDone: {},                 // { lighting: true }
   journal: {},                    // { lighting: { changed: '...' } }
-  reflect: { learned: '', bias: '' },
+  reflect: { learned: '', bias: '', human: '' },
 });
 
 let data = load();
@@ -37,6 +39,9 @@ export function setMode(mode) { data.mode = mode; save(); }
 
 export const getClassNames = () => data.classNames;
 export function setClassName(i, name) { data.classNames[i] = name; save(); }
+
+export const getClassCounts = () => data.classCounts;
+export function setClassCounts(counts) { data.classCounts = [0, 1, 2].map((i) => counts[i] || 0); save(); }
 
 export const isTeachDone = () => data.teachDone;
 export function setTeachDone() { data.teachDone = true; save(); notifyProgress(); }
