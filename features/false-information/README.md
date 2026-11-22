@@ -21,13 +21,29 @@ to short, plain sentences (grade 3–5 level).
 ## 3. What was built
 
 - A new **reading + examples page** at `js/pages/falseinfo.js` with sections:
+  - A **hero** with an SVG illustration (a "real" photo vs. an AI "fake" under a
+    magnifier)
   - What is false information? (misinformation vs. disinformation)
   - AI makes fakes easy (generative AI)
-  - Deepfakes: fake people (impersonation + a safety "Careful" callout)
-  - How to spot a fake (5 checks)
-  - **Real or fake? You decide** — four click-to-reveal examples (uses native
-    `<details>`, so it is keyboard-accessible with no extra JS)
+  - Deepfakes: fake people — with an **"A vs. B, which is real?"** SVG figure and
+    a safety "Careful" callout
+  - How to spot a fake — with a **six-fingered-hand** SVG figure and 5 checks
+  - **Real or fake? You decide** — four click-to-reveal examples in a 2-col grid,
+    each with a colored icon and a Fake / Check it / Real verdict badge (uses
+    native `<details>`, so it is keyboard-accessible with no extra JS)
+  - A **"Spot the Space Station Fake" mini-game slot** (dark starfield card with a
+    space-station SVG and a "Coming soon" button) — reserved for the game below
   - The big idea (ties back to the "buckets" lesson)
+- All illustrations are **inline SVG** authored in the page (CSP-safe, themeable,
+  no external images). Supporting styles live in a "False Information page"
+  section of `css/style.css`.
+
+## 3a. Pending: the space-station mini-game
+
+The game the user has (from a claude.ai chat, not in any repo) still needs to be
+pasted in. The page already has a styled slot for it (`.mi-game`). To wire it up:
+drop the game's code into its own module/route and point the slot's button at it
+(replace the disabled "Coming soon" button).
 - A **top-nav tab** placed **after "Never Seen" and before "Reflect"**
   (`js/flow.js`).
 - **Router** wired for `#/falseinfo` (`js/app.js`).
