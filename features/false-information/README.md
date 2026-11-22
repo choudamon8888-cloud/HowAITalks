@@ -31,6 +31,9 @@ to short, plain sentences (grade 3–5 level).
   - **Real or fake? You decide** — four click-to-reveal examples in a 2-col grid,
     each with a colored icon and a Fake / Check it / Real verdict badge (uses
     native `<details>`, so it is keyboard-accessible with no extra JS)
+  - A **"Quick quiz: are you fake-proof?"** — four interactive multiple-choice
+    questions with instant correct/incorrect feedback, per-answer explanations, and
+    a running score, placed right before the game
   - An **"AI Explorers: Mission Control" mini-game card** (dark starfield card with
     a space-station SVG and a "Launch the game" button) that opens the game
   - The big idea (ties back to the "buckets" lesson)

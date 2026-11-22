@@ -22,6 +22,85 @@ const card = (id, name, title, ...body) =>
     h('h2', { id, class: 'hd' }, chip(name), title),
     body);
 
+// ── Quiz ────────────────────────────────────────────────────────────────
+const QUIZ = [
+  {
+    q: 'What is a deepfake?',
+    options: [
+      { t: 'A real photo of a famous person', ok: false },
+      { t: 'A fake video or voice of a real person, made by AI', ok: true },
+      { t: 'A kind of camera', ok: false },
+    ],
+    why: 'A deepfake copies a real person’s face or voice so it looks like they said or did something they never did.',
+  },
+  {
+    q: 'A video of a famous person says, “Send me your password and I’ll give you a prize!” What should you do?',
+    options: [
+      { t: 'Send it — it looks like really them', ok: false },
+      { t: 'Stop, and check with a trusted adult', ok: true },
+      { t: 'Share the video with friends', ok: false },
+    ],
+    why: 'Faces and voices can be faked. No real prize needs your password. Always check with a grown-up you trust.',
+  },
+  {
+    q: 'Which is a common giveaway that a picture was made by AI?',
+    options: [
+      { t: 'The sky is blue', ok: false },
+      { t: 'A hand with six fingers, or melty writing', ok: true },
+      { t: 'The picture is colourful', ok: false },
+    ],
+    why: 'AI often gets hands, teeth, ears, and background text wrong. Look closely at the little details.',
+  },
+  {
+    q: 'You see shocking news that makes you really angry. What is the best first step?',
+    options: [
+      { t: 'Share it fast so everyone knows', ok: false },
+      { t: 'Check if a trusted news site says the same thing', ok: true },
+      { t: 'Believe it — it feels true', ok: false },
+    ],
+    why: 'Fakes often try to make you angry or scared so you share without thinking. Strong feelings are a signal to slow down and check.',
+  },
+];
+
+function buildQuiz() {
+  let answered = 0, score = 0;
+  const scoreEl = h('p', { class: 'mi-quiz-score', role: 'status', 'aria-live': 'polite' });
+
+  const blocks = QUIZ.map((item, qi) => {
+    const why = h('p', { class: 'mi-why', hidden: true });
+    let done = false;
+    const opts = item.options.map((opt) => {
+      const btn = h('button', { type: 'button', class: 'mi-opt' },
+        h('span', { class: 'mi-opt-mark' }), h('span', null, opt.t));
+      btn.addEventListener('click', () => {
+        if (done) return;
+        done = true;
+        answered++;
+        if (opt.ok) score++;
+        opts.forEach((b, i) => { b.disabled = true; if (item.options[i].ok) b.classList.add('is-correct'); });
+        if (!opt.ok) btn.classList.add('is-wrong');
+        why.textContent = (opt.ok ? 'Correct! ' : 'Not quite. ') + item.why;
+        why.hidden = false;
+        if (answered === QUIZ.length) {
+          scoreEl.textContent = `You scored ${score} out of ${QUIZ.length}. `
+            + (score === QUIZ.length ? 'Fake-spotting champion! Now try the mission below.' : 'Good start — now try the mission below.');
+        }
+      });
+      return btn;
+    });
+    return h('div', { class: 'mi-q' },
+      h('p', { class: 'mi-q-text' }, `${qi + 1}. ${item.q}`),
+      h('div', { class: 'mi-opts' }, opts),
+      why);
+  });
+
+  return h('section', { class: 'panel mi-quiz', style: { 'margin-top': '20px' }, 'aria-labelledby': 'quiz-h' },
+    h('h2', { id: 'quiz-h', class: 'hd' }, chip('target-arrow'), 'Quick quiz: are you fake-proof?'),
+    h('p', null, 'Answer these four questions, then launch the mission.'),
+    blocks,
+    scoreEl);
+}
+
 // A "Real or fake?" example: question first, answer revealed on open.
 const example = (iconName, chipClass, question, verdictClass, verdictLabel, answer) => {
   const ic = icon(iconName);
@@ -185,6 +264,9 @@ export function render(root) {
           'You type in your school’s website yourself, and it lists the date of the next holiday.',
           'mi-v-real', 'Real',
           'You went straight to a source you trust, not a surprise message. Going to the real source is one of the best checks there is.'))),
+
+    // Quiz — a quick check before the game.
+    buildQuiz(),
 
     // Game slot — launches the AI Explorers: Mission Control space-station game.
     h('section', { class: 'mi-game', 'aria-labelledby': 'game-h' },

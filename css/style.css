@@ -280,6 +280,23 @@ select { border-radius: 999px; }
 .mi-pill { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #9fb4ff; background: rgba(159,180,255,.14); padding: 4px 11px; border-radius: 999px; margin-bottom: 12px; }
 @media (max-width: 560px) { .mi-game { grid-template-columns: 1fr; text-align: left; } .mi-game .mi-art { max-width: 160px; } }
 
+.mi-quiz .mi-q { margin-top: 18px; }
+.mi-q-text { font-weight: 600; margin: 0 0 10px; line-height: 1.35; }
+.mi-opts { display: grid; gap: 8px; }
+.mi-opt { text-align: left; display: flex; align-items: center; gap: 11px; width: 100%; background: #fff; border: 2px solid #e5e5ea; border-radius: 14px; padding: 12px 15px; font: inherit; font-weight: 500; color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s; }
+.mi-opt:hover:not(:disabled) { border-color: var(--blue); }
+.mi-opt:disabled { cursor: default; }
+.mi-opt-mark { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #c7c7cc; flex: 0 0 auto; position: relative; }
+.mi-opt.is-correct { border-color: #16a34a; background: #eafaf0; }
+.mi-opt.is-correct .mi-opt-mark { border-color: #16a34a; background: #16a34a; }
+.mi-opt.is-correct .mi-opt-mark::after { content: ""; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.mi-opt.is-wrong { border-color: #dc2626; background: #fdecec; }
+.mi-opt.is-wrong .mi-opt-mark { border-color: #dc2626; background: #dc2626; }
+.mi-opt.is-wrong .mi-opt-mark::after { content: ""; position: absolute; left: 9px; top: 4px; width: 2px; height: 12px; background: #fff; transform: rotate(45deg); box-shadow: 0 0 0 0 #fff; }
+.mi-opt.is-wrong .mi-opt-mark::before { content: ""; position: absolute; left: 9px; top: 4px; width: 2px; height: 12px; background: #fff; transform: rotate(-45deg); }
+.mi-why { margin: 10px 0 0; padding: 10px 14px; background: var(--tint); border-radius: 12px; font-size: .95rem; line-height: 1.45; }
+.mi-quiz-score { margin-top: 18px; font-weight: 700; color: var(--blue); font-size: 1.1rem; }
+
 /* ---------- Print: one clean Letter page with the model card + journal ---------- */
 @media print {
   @page { size: letter; margin: 10mm; }
