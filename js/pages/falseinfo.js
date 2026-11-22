@@ -186,15 +186,15 @@ export function render(root) {
           'mi-v-real', 'Real',
           'You went straight to a source you trust, not a surprise message. Going to the real source is one of the best checks there is.'))),
 
-    // Game slot — reserved for the space-station mini-game.
+    // Game slot — launches the AI Explorers: Mission Control space-station game.
     h('section', { class: 'mi-game', 'aria-labelledby': 'game-h' },
       art(STATION),
       h('div', null,
         h('span', { class: 'mi-pill' }, 'Mini-game'),
-        h('h2', { id: 'game-h' }, 'Spot the Space Station Fake'),
-        h('p', null, 'A quick game is coming here: real photos of a space station mixed with AI fakes. Can you catch the fakes before they fool you?'),
-        h('a', { class: 'btn', href: '#', 'aria-disabled': 'true', onClick: (e) => e.preventDefault() },
-          [icon('player-play'), ' Coming soon']))),
+        h('h2', { id: 'game-h' }, 'AI Explorers: Mission Control'),
+        h('p', null, 'Step aboard the space station and explore its rooms. One of them puts what you just learned to the test — can you tell what is real from what an AI made up?'),
+        h('a', { class: 'btn', href: 'games/mission-control.html', target: '_blank', rel: 'noopener' },
+          [icon('player-play'), ' Launch the game']))),
 
     card('idea-h', 'bulb', 'The big idea',
       h('p', null, 'Earlier you watched a computer squeeze brand-new things into the only buckets it knew. AI can also build brand-new fakes that look real.'),

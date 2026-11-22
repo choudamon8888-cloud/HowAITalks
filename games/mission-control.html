@@ -1,0 +1,1075 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AI Explorers Mission Control</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- Google Fonts removed to keep the game fully offline and private, matching the
+     rest of How AI Sees (no external sites). Falls back to the system fonts
+     already listed in each font stack below. -->
+<style>
+/* Layout: a playable top-down space station (canvas) with an RPG dialogue box and HUD; each module door opens a mini-game screen. One committed dark look plus a high-contrast mode. */
+:root {
+  --void: #050a08; --hull: #08140f; --panel: #0c1f18; --line: #24503f;
+  --ink: #eafff2; --muted: #9fc7b2; --amber: #ffc24a; --amber-ink: #241400;
+  --teal: #39ff88; --on-accent: #02130a; --good: #3ee8ff; --bad: #ff6b8a; --violet: #ff5ce1;
+  --glow: 0 0 22px rgba(57, 255, 136, .16);
+  --logo: "Orbitron", "Chakra Petch", "Trebuchet MS", sans-serif;
+  --display: "Chakra Petch", "Trebuchet MS", sans-serif;
+  --body: "Atkinson Hyperlegible", Verdana, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --scale: 1; color-scheme: dark;
+}
+:root[data-contrast="high"] { --void:#000; --hull:#000; --panel:#000; --line:#fff; --ink:#fff; --muted:#fff; --amber:#ffd84a; --teal:#7ff6ff; --good:#7ff6ff; --bad:#ffb0a8; --violet:#e0d4ff; --glow: none; }
+[hidden] { display: none !important; }
+html { font-size: calc(17px * var(--scale)); }
+body { background: radial-gradient(circle at 50% 0, var(--panel), var(--void) 70%) fixed var(--void); color: var(--ink); font-family: var(--body); line-height: 1.5; margin: 0; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0; max-width: 65ch; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 32px; }
+.eyebrow { font-family: var(--mono); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+button { font: inherit; font-weight: 700; cursor: pointer; border-radius: 10px; border: 2px solid var(--line); background: var(--hull); color: var(--ink); padding: .5rem .95rem; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; }
+button:hover { border-color: var(--teal); }
+button.primary { background: var(--teal); color: var(--on-accent); border-color: var(--teal); box-shadow: var(--glow); }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px); }
+body.calm::after, :root[data-contrast="high"] body::after { display: none; }
+button.big { font-family: var(--display); font-size: 1.2rem; padding: .7rem 1.4rem; }
+button[disabled] { opacity: .4; cursor: not-allowed; }
+button[aria-pressed="true"] { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 20%, var(--hull)); }
+kbd { font-family: var(--mono); font-size: .75em; border: 1px solid currentColor; border-radius: 4px; padding: 0 .3em; opacity: .8; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+:root[data-contrast="high"] #stars { display: none; }
+.screen { position: relative; z-index: 1; }
+
+/* title */
+.title-screen { min-height: 80vh; display: grid; place-content: center; gap: 1.4rem; text-align: center; justify-items: center; padding-block: 2rem; }
+.logo { font-family: var(--logo); font-weight: 900; text-shadow: 0 0 18px rgba(57, 255, 136, .55); font-size: clamp(2.4rem, 8vw, 4.6rem); line-height: .95; letter-spacing: .02em; }
+.logo span { display: block; color: var(--violet); text-shadow: 0 0 14px rgba(255, 92, 225, .5); font-size: .45em; letter-spacing: .3em; margin-top: .4rem; }
+.picker { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.suit-dot { width: 18px; height: 18px; border-radius: 50%; display: inline-block; border: 2px solid var(--ink); }
+
+/* game frame */
+.hud { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; padding-block: .5rem; }
+.stats { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-family: var(--mono); font-size: .88rem; }
+.stat { display: inline-flex; align-items: center; gap: .35rem; background: var(--hull); border: 1px solid color-mix(in srgb, var(--teal) 45%, var(--line)); box-shadow: var(--glow); border-radius: 999px; padding: .25rem .7rem; }
+.stat b { color: var(--teal); font-weight: 500; font-variant-numeric: tabular-nums; }
+.stat svg { width: 14px; height: 14px; }
+.hud-tools { display: flex; flex-wrap: wrap; gap: .4rem; }
+.hud-tools button { min-height: 40px; padding: .35rem .75rem; font-size: .9rem; }
+.objective { font-family: var(--display); font-weight: 600; font-size: 1.05rem; color: var(--teal); margin-bottom: .5rem; }
+.stage { position: relative; border: 1px solid var(--teal); border-radius: 18px; overflow: hidden; background: var(--void); box-shadow: 0 0 30px rgba(57, 255, 136, .22); }
+:root[data-contrast="high"] .stage { box-shadow: none; }
+#world { display: block; width: 100%; height: auto; touch-action: none; cursor: pointer; }
+.enter-btn { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+.controls-hint { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
+.dpad { display: none; gap: 6px; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(2, 52px); justify-content: center; margin-top: .6rem; }
+.dpad button { padding: 0; min-height: 52px; font-size: 1.2rem; }
+@media (pointer: coarse) { .dpad { display: grid; } }
+
+/* dialogue */
+.dialogue { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding-top: 0; pointer-events: none; }
+.dlg-box { pointer-events: auto; max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; background: color-mix(in srgb, var(--panel) 88%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--teal); border-radius: 16px; padding: 1rem 1.1rem; box-shadow: 0 10px 40px rgba(0,0,0,.55), var(--glow); }
+.dlg-box .who { font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; color: var(--teal); }
+.dlg-text { font-size: 1.12rem; min-height: 3.2em; }
+.dlg-foot { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; margin-top: .6rem; }
+.portrait { width: 64px; height: 64px; }
+@media (max-width: 520px) { .portrait { width: 44px; height: 44px; } .dlg-text { font-size: 1rem; } }
+
+/* missions */
+.mission-head { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.mission-head h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
+.panel { background: var(--hull); border: 1px solid color-mix(in srgb, var(--teal) 30%, var(--line)); box-shadow: var(--glow); border-radius: 14px; padding: 1.1rem; display: grid; gap: .8rem; align-content: start; min-width: 0; }
+.phase { font-family: var(--mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); }
+.scanner { display: grid; gap: .7rem; justify-items: center; text-align: center; padding: 1.2rem; border: 2px solid var(--teal); border-radius: 16px; background: var(--void); max-width: 560px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.scanner .wave { width: 100%; height: 80px; overflow: hidden; }
+.scanner .wave svg { width: 200%; height: 80px; display: block; animation: scroll 2.4s linear infinite; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+.chip { font-family: var(--mono); font-size: .8rem; padding: .2rem .6rem; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; display: inline-block; }
+.chip.good { color: var(--good); } .chip.bad { color: var(--bad); } .chip.info { color: var(--teal); } .chip.amber { color: var(--amber); }
+.dots { display: flex; gap: 6px; justify-content: center; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); }
+.dots i.on { background: var(--teal); border-color: var(--teal); }
+.dots i.now { border-color: var(--amber); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .7rem; }
+.tile { border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: .7rem; display: grid; gap: .35rem; align-content: start; color: var(--ink); text-align: left; font-weight: 400; }
+.tile .name { font-family: var(--display); font-weight: 600; }
+.tile .meta { font-family: var(--mono); font-size: .76rem; color: var(--muted); }
+.tile svg { width: 100%; height: 46px; display: block; }
+.tile.picked { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 15%, var(--panel)); }
+.tile.off { opacity: .5; border-style: dashed; }
+.bar-track { height: 16px; border-radius: 999px; border: 2px solid var(--line); overflow: hidden; }
+.bar-fill { height: 100%; width: 0; background: var(--teal); transition: width 1.4s ease; }
+.lane { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; align-items: center; gap: .6rem; padding: .4rem 0; border-bottom: 1px solid var(--line); }
+.lane .port { font-family: var(--mono); font-size: .75rem; color: var(--muted); border: 2px dashed var(--line); border-radius: 8px; padding: .3rem; text-align: center; }
+.lane .flight { position: relative; height: 46px; overflow: hidden; }
+.lane .ship { position: absolute; top: 0; width: 100px; height: 46px; right: 0; }
+.lane .ship.dock { animation: dock 1.3s ease-out forwards; }
+.lane .ship.miss { animation: miss 2s ease-in-out forwards; }
+@keyframes dock { from { right: 0; } to { right: calc(100% - 100px); } }
+@keyframes miss { 0% { right: 0; } 45% { right: 45%; transform: translateY(0); } 70% { right: 35%; transform: translateY(-14px) rotate(-15deg); } 100% { right: -40%; transform: translateY(-20px) rotate(-30deg); opacity: .4; } }
+.cheat { border: 2px dashed var(--amber); border-radius: 12px; padding: .8rem 1rem; display: grid; gap: .25rem; max-width: 560px; margin: 0 auto; width: 100%; box-sizing: border-box; background: var(--panel); }
+.holo { border: 2px solid var(--violet); border-radius: 14px; background: color-mix(in srgb, var(--violet) 10%, var(--void)); padding: 1rem; display: grid; gap: .6rem; animation: flicker 4s infinite; }
+@keyframes flicker { 0%, 92%, 100% { opacity: 1; } 94% { opacity: .6; } 96% { opacity: .9; } }
+.log { font-family: var(--mono); font-size: .85rem; background: var(--void); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; }
+.gauge { display: grid; gap: .25rem; }
+.gauge .bar-track { height: 12px; }
+.mono [fill]:not([fill="none"]) { fill: var(--muted); }
+.mono [stroke] { stroke: var(--muted); }
+.fog svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; border-radius: 10px; background: var(--void); border: 1px solid var(--line); }
+.answer { display: grid; gap: .5rem; }
+.answer button { justify-content: flex-start; text-align: left; font-weight: 400; }
+.feedback { border-left: 4px solid var(--teal); background: var(--panel); padding: .7rem .9rem; border-radius: 0 10px 10px 0; }
+.feedback.good { border-left-color: var(--good); } .feedback.bad { border-left-color: var(--bad); }
+textarea { font: inherit; width: 100%; box-sizing: border-box; background: var(--void); color: var(--ink); border: 2px solid var(--line); border-radius: 8px; padding: .6rem; }
+.promise { border: 3px double var(--amber); border-radius: 14px; padding: 1.2rem; display: grid; gap: .5rem; background: var(--panel); text-align: center; }
+.promise .text { font-family: var(--display); font-size: 1.25rem; }
+details.grownups { margin-top: 1.5rem; border: 1px dashed var(--line); border-radius: 12px; padding: .7rem 1rem; }
+details.grownups summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+
+/* overlays */
+.overlay { position: fixed; inset: 0; z-index: 40; background: rgba(5,8,20,.82); display: grid; place-items: center; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px; overflow-y: auto; }
+.overlay > .card { background: var(--hull); border: 1px solid var(--teal); box-shadow: var(--glow); border-radius: 18px; padding: 1.4rem; max-width: 620px; width: 100%; box-sizing: border-box; display: grid; gap: .9rem; }
+.overlay.wide > .card { max-width: 900px; }
+.repaired { text-align: center; justify-items: center; }
+.repaired .big-word { font-family: var(--display); font-size: clamp(2rem, 7vw, 3.2rem); color: var(--good); letter-spacing: .05em; animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.badges { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+.badge { display: grid; justify-items: center; gap: .3rem; width: 108px; font-size: .8rem; text-align: center; }
+.badge svg { width: 56px; height: 56px; }
+.breath { width: 140px; height: 140px; border-radius: 50%; margin: .5rem auto; border: 3px solid var(--teal); animation: breathe 8s ease-in-out infinite; }
+@keyframes breathe { 0%,100% { transform: scale(.7); } 50% { transform: scale(1); } }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+legend { font-family: var(--mono); font-size: .76rem; color: var(--teal); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .35rem; width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); font-weight: 500; }
+.tablewrap { overflow-x: auto; }
+.calm *, .calm *::before, .calm *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.spacer { height: 190px; }
+</style>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="wrap screen" id="app"></div>
+<div class="dialogue" id="dialogue" hidden>
+  <div class="dlg-box" role="dialog" aria-live="polite" aria-label="ARI says">
+    <svg class="portrait" viewBox="0 0 64 64" aria-hidden="true">
+      <ellipse cx="32" cy="35" rx="29" ry="8" fill="none" stroke="var(--teal)" stroke-opacity=".6" stroke-width="2"/>
+      <circle cx="32" cy="30" r="18" fill="var(--hull)" stroke="var(--teal)" stroke-width="3"/>
+      <rect x="21" y="26" width="22" height="7" rx="3.5" fill="var(--teal)"/>
+    </svg>
+    <div>
+      <div class="who">ARI · STATION HELPER ROBOT</div>
+      <p class="dlg-text" id="dlg-text"></p>
+      <div class="dlg-foot"><button id="dlg-say" hidden>Read aloud</button><button class="primary" id="dlg-next">Next <kbd>Enter</kbd></button></div>
+    </div>
+  </div>
+</div>
+<div class="sr" aria-live="polite" id="announce"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const app = $('#app'), root = document.documentElement;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const announce = t => { $('#announce').textContent = ''; setTimeout(() => $('#announce').textContent = t, 30); };
+
+/* ================= preferences + save game (this browser only) ================= */
+const prefs = { scale: '1', contrast: false, calm: false, read: false, sound: true };
+const blank = () => ({ crew: '', suit: '#ffb35c', done: {}, cells: 0 });
+let game = blank();
+try { Object.assign(prefs, JSON.parse(localStorage.getItem('aiexp-prefs') || '{}')); } catch (e) {}
+try { const g = JSON.parse(localStorage.getItem('aiexp-game') || 'null'); if (g && g.crew) game = Object.assign(blank(), g); } catch (e) {}
+const savePrefs = () => { try { localStorage.setItem('aiexp-prefs', JSON.stringify(prefs)); } catch (e) {} };
+const saveGame = () => { try { localStorage.setItem('aiexp-game', JSON.stringify(game)); } catch (e) {} };
+const still = () => prefs.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
+function applyPrefs() {
+  root.style.setProperty('--scale', prefs.scale);
+  if (prefs.contrast) root.dataset.contrast = 'high'; else delete root.dataset.contrast;
+  document.body.classList.toggle('calm', prefs.calm);
+  $('#dlg-say').hidden = !prefs.read;
+  readColors(); if (mode === 'world') buildBackground(); drawStars();
+}
+
+/* ================= sound (off in calm mode) ================= */
+let actx = null;
+function sfx(kind) {
+  if (!prefs.sound || prefs.calm) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const seq = { good: [[660, .08], [880, .12]], bad: [[220, .18]], click: [[520, .05]], win: [[523, .1], [659, .1], [784, .1], [1046, .25]], step: [[300, .03]] }[kind] || [];
+    let t = actx.currentTime;
+    for (const [f, d] of seq) {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = kind === 'bad' ? 'sawtooth' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + d + .02); t += d;
+    }
+  } catch (e) {}
+}
+function speak(text) {
+  if (!prefs.read || !('speechSynthesis' in window)) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = .92; speechSynthesis.speak(u); } catch (e) {}
+}
+
+/* ================= starfield ================= */
+const sc = $('#stars'), sx = sc.getContext('2d'); let stars = [], sraf = 0;
+function drawStars() {
+  cancelAnimationFrame(sraf);
+  const dpr = devicePixelRatio || 1; sc.width = innerWidth * dpr; sc.height = innerHeight * dpr;
+  if (!stars.length) for (let i = 0; i < 130; i++) stars.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.3 + .3, p: Math.random() * 6 });
+  const f = t => {
+    sx.clearRect(0, 0, sc.width, sc.height);
+    for (const s of stars) { sx.fillStyle = `rgba(220,228,255,${still() ? .5 : .3 + .35 * Math.sin(t / 1500 + s.p)})`; sx.beginPath(); sx.arc(s.x * sc.width, s.y * sc.height, s.r * dpr, 0, 7); sx.fill(); }
+    if (!still()) sraf = requestAnimationFrame(f);
+  };
+  f(0);
+}
+addEventListener('resize', drawStars);
+
+/* ================= dialogue (ARI) ================= */
+let dlgQueue = [], dlgDone = null, dlgFull = '', dlgTyping = 0, dlgOpen = false;
+function say(lines, then) {
+  dlgQueue = [].concat(lines); dlgDone = then || null; dlgOpen = true;
+  $('#dialogue').hidden = false; nextLine();
+}
+function nextLine() {
+  if (dlgTyping) { cancelAnimationFrame(dlgTyping); dlgTyping = 0; $('#dlg-text').textContent = dlgFull; return; }
+  if (!dlgQueue.length) { closeDlg(); return; }
+  dlgFull = dlgQueue.shift();
+  $('#dlg-next').innerHTML = dlgQueue.length ? 'Next <kbd>Enter</kbd>' : 'Got it <kbd>Enter</kbd>';
+  speak(dlgFull); sfx('click');
+  const el = $('#dlg-text');
+  if (still()) { el.textContent = dlgFull; }
+  else {
+    let i = 0;
+    const tick = () => { i += 2; el.textContent = dlgFull.slice(0, i); if (i < dlgFull.length) dlgTyping = requestAnimationFrame(tick); else dlgTyping = 0; };
+    tick();
+  }
+  $('#dlg-next').focus({ preventScroll: true });
+}
+function closeDlg() { $('#dialogue').hidden = true; dlgOpen = false; const d = dlgDone; dlgDone = null; if (d) d(); }
+$('#dlg-next').onclick = nextLine;
+$('#dlg-say').onclick = () => { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(dlgFull)); };
+
+/* ================= zones ================= */
+const ZONES = [
+  { id: 'sensor', name: 'Sensor Array', topic: 'Data', unit: 'Unit 1 · How AI learns', where: 'top left', room: [60, 50, 240, 120], door: [140, 170, 80, 46], badge: 'Data Cleaner',
+    learn: 'An AI learns from examples. Wrong or messy examples make wrong answers.', unplugged: 'Sorting Cards with printed signal cards (remove the static first). The camera version of How AI Sees runs on library laptops with guardian consent.' },
+  { id: 'gravity', name: 'Gravity Well', topic: 'Fairness', unit: 'Unit 2 · Who’s Missing?', where: 'top right', room: [660, 50, 240, 120], door: [740, 170, 80, 46], badge: 'Fair Trainer',
+    learn: 'If a group is left out of the training data, the AI ignores it.', unplugged: 'Fair Helper Robot with ship picture cards on tactile cardstock.' },
+  { id: 'holodeck', name: 'Holodeck', topic: 'Real or fake', unit: 'Unit 2 · Sure but Wrong', where: 'bottom left', room: [60, 430, 240, 120], door: [140, 384, 80, 46], badge: 'Truth Checker',
+    learn: 'AI can sound sure and still be wrong, out of date, or made up.', unplugged: 'Confidence Guessing Game with half-covered cards, and Stop, Check, Decide with printed statements.' },
+  { id: 'bridge', name: 'Command Bridge', topic: 'Who decides', unit: 'Unit 2 · My Data, My Choice', where: 'bottom right', room: [660, 430, 240, 120], door: [740, 384, 80, 46], badge: 'Wise Captain',
+    learn: 'People make the big decisions, and private data stays private.', unplugged: 'Floor Decision Tree in masking tape, plus Share or Keep boxes.' }
+];
+const Z = Object.fromEntries(ZONES.map(z => [z.id, z]));
+const repaired = () => ZONES.filter(z => game.done[z.id]).length;
+const unlocked = z => { const i = ZONES.indexOf(z); return i === 0 || !!game.done[ZONES[i - 1].id]; };
+const nextZone = () => ZONES.find(z => !game.done[z.id]);
+const bolt = `<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8 0 L2 8 H6 L5 14 L12 5 H8 Z" fill="var(--amber)"/></svg>`;
+
+/* ================= TITLE ================= */
+const CREWS = ['Nebula', 'Comet', 'Quasar', 'Aurora', 'Pulsar', 'Orbit'];
+const SUITS = [['#ffb35c', 'Orange'], ['#62d6c8', 'Teal'], ['#b49cff', 'Violet'], ['#7fdc93', 'Green']];
+let mode = 'title';
+function renderTitle() {
+  mode = 'title'; stopWorld();
+  const has = !!game.crew;
+  app.innerHTML = `<section class="title-screen">
+    <span class="eyebrow">AI Explorers presents</span>
+    <h1 class="logo">MISSION CONTROL<span>STATION BRIGHOUSE-1</span></h1>
+    <p>The AI is broken in 4 rooms of the space station. Fix each room to turn the power back on!</p>
+    ${has ? `<div class="row" style="justify-content:center"><button class="primary big" id="continue">Keep playing as Crew ${esc(game.crew)}</button><button id="newcrew">Start a new crew</button></div>
+      <p class="muted">${repaired()} of 4 rooms fixed · ${game.cells} power cells</p>`
+    : `<div class="panel" style="text-align:left;max-width:520px">
+        <fieldset><legend>1 · Pick a team name</legend>${CREWS.map((c, i) => `<button data-crew="${c}" aria-pressed="${i === 0}">${c}</button>`).join('')}</fieldset>
+        <fieldset><legend>2 · Pick your space suit colour</legend>${SUITS.map(([c, n], i) => `<button data-suit="${c}" aria-pressed="${i === 0}"><span class="suit-dot" style="background:${c}"></span>${n}</button>`).join('')}</fieldset>
+        <button class="primary big" id="launch">Start the game</button>
+      </div>`}
+    <div class="row" style="justify-content:center"><button id="t-settings">Settings</button><button id="t-guide">For grown-ups</button></div>
+    <p class="muted" style="font-size:.85rem">Play with a keyboard, mouse or touch screen. No camera. No sign-in.</p>
+  </section>`;
+  let crew = CREWS[0], suit = SUITS[0][0];
+  app.querySelectorAll('[data-crew]').forEach(b => b.onclick = () => { crew = b.dataset.crew; app.querySelectorAll('[data-crew]').forEach(x => x.setAttribute('aria-pressed', x === b)); sfx('click'); });
+  app.querySelectorAll('[data-suit]').forEach(b => b.onclick = () => { suit = b.dataset.suit; app.querySelectorAll('[data-suit]').forEach(x => x.setAttribute('aria-pressed', x === b)); sfx('click'); });
+  $('#launch') && ($('#launch').onclick = () => { game = blank(); game.crew = crew; game.suit = suit; saveGame(); startWorld(true); });
+  $('#continue') && ($('#continue').onclick = () => startWorld(false));
+  $('#newcrew') && ($('#newcrew').onclick = () => { game = blank(); saveGame(); renderTitle(); });
+  $('#t-settings').onclick = openSettings;
+  $('#t-guide').onclick = openGuide;
+}
+
+/* ================= WORLD (top-down station) ================= */
+const W = 960, H = 600, CORE = { x: 480, y: 290, r: 70 }, M = 40, CW = W + 2 * M, CH = H + 2 * M;
+const CRATES = [[420, 70, 44, 44], [500, 70, 44, 44], [880, 270, 40, 60], [40, 270, 40, 60]];
+const player = { x: 480, y: 470, face: 1, step: 0 };
+const ari = { x: 440, y: 470 };
+let keys = {}, target = null, autoEnter = null, near = null, wraf = 0, lastT = 0, C = {};
+function readColors() { const cs = getComputedStyle(root); for (const k of ['void', 'hull', 'panel', 'line', 'ink', 'muted', 'amber', 'teal', 'good', 'bad', 'violet']) C[k] = cs.getPropertyValue('--' + k).trim(); }
+
+function startWorld(intro) {
+  mode = 'world'; near = null; target = null; autoEnter = null;
+  const nz = nextZone();
+  app.innerHTML = `
+    <div class="hud">
+      <div class="stats">
+        <span class="stat">Crew <b>${esc(game.crew)}</b></span>
+        <span class="stat">${bolt} Power cells <b id="cells">${game.cells}</b></span>
+        <span class="stat">Rooms fixed <b>${repaired()}/4</b></span>
+      </div>
+      <div class="hud-tools"><button id="h-list">Go to a room</button><button id="h-help">Help</button><button id="h-set">Settings</button><button id="h-break">Take a break</button><button id="h-quit">Main menu</button></div>
+    </div>
+    <p class="objective" id="objective">${nz ? `Your goal: fix the ${nz.name} (${nz.where})` : 'Your goal: walk to the core in the middle and turn the power on!'}</p>
+    <div class="stage">
+      <canvas id="world" width="${CW}" height="${CH}" role="img" aria-label="Top-down map of the station. Use arrow keys or tap to walk. Use the Go to a room button to jump to a room."></canvas>
+      <button class="primary enter-btn" id="enter" hidden></button>
+    </div>
+    <div class="dpad" aria-label="Move">
+      <span></span><button data-dir="up" aria-label="Move up">▲</button><span></span>
+      <button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button>
+    </div>
+    <p class="controls-hint">Walk: <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, or tap the map. Open a door: <kbd>E</kbd> or <kbd>Enter</kbd>.</p>
+    <div class="spacer"></div>`;
+  const cv = $('#world');
+  cv.width = CW * (devicePixelRatio || 1); cv.height = CH * (devicePixelRatio || 1);
+  cv.onpointerdown = e => {
+    const r = cv.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * CW - M, y = (e.clientY - r.top) / r.height * CH - M;
+    if (dlgOpen) return;
+    const hitRoom = ZONES.find(z => inRect(x, y, z.room));
+    if (hitRoom) { const d = hitRoom.door; target = { x: d[0] + d[2] / 2, y: d[1] + d[3] / 2 }; autoEnter = hitRoom.id; }
+    else if (Math.hypot(x - CORE.x, y - CORE.y) < CORE.r) { target = { x: CORE.x, y: CORE.y + CORE.r + 30 }; autoEnter = 'core'; }
+    else { target = { x, y }; autoEnter = null; }
+  };
+  app.querySelectorAll('[data-dir]').forEach(b => {
+    const k = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' }[b.dataset.dir];
+    b.onpointerdown = e => { e.preventDefault(); keys[k] = true; };
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => keys[k] = false));
+  });
+  $('#enter').onclick = () => interact();
+  $('#h-list').onclick = openList; $('#h-help').onclick = help; $('#h-set').onclick = openSettings;
+  $('#h-break').onclick = openBreak; $('#h-quit').onclick = renderTitle;
+  readColors(); buildBackground(); lastT = performance.now(); cancelAnimationFrame(wraf); wraf = requestAnimationFrame(loop);
+  if (intro) say([
+    `Hi, Crew ${game.crew}! I’m ARI, the station’s helper robot.`,
+    'Uh oh. The AI in 4 rooms is broken, and the station is running out of power!',
+    'An AI only knows what people teach it. Let’s find out what went wrong and fix it.',
+    'First, walk to the Sensor Array at the top left. At the door, press E or tap Enter.'
+  ]);
+}
+function stopWorld() { cancelAnimationFrame(wraf); wraf = 0; keys = {}; }
+const inRect = (x, y, r) => x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3];
+function blocked(x, y) {
+  const r = 15;
+  if (x < 30 + r || x > W - 30 - r || y < 30 + r || y > H - 30 - r) return true;
+  if (Math.hypot(x - CORE.x, y - CORE.y) < CORE.r + r) return true;
+  for (const z of ZONES) { const q = z.room; if (x > q[0] - r && x < q[0] + q[2] + r && y > q[1] - r && y < q[1] + q[3] + r) return true; }
+  for (const q of CRATES) if (x > q[0] - r && x < q[0] + q[2] + r && y > q[1] - r && y < q[1] + q[3] + r) return true;
+  return false;
+}
+function loop(t) {
+  const dt = Math.min(40, t - lastT) / 16.67; lastT = t;
+  if (mode !== 'world') return;
+  let dx = 0, dy = 0;
+  if (!dlgOpen) {
+    if (keys.ArrowLeft || keys.a) dx -= 1; if (keys.ArrowRight || keys.d) dx += 1;
+    if (keys.ArrowUp || keys.w) dy -= 1; if (keys.ArrowDown || keys.s) dy += 1;
+    if (dx || dy) { target = null; autoEnter = null; }
+    else if (target) { const vx = target.x - player.x, vy = target.y - player.y, d = Math.hypot(vx, vy); if (d < 4) { target = null; } else { dx = vx / d; dy = vy / d; } }
+  }
+  player.moving = !!(dx || dy);
+  if (dx || dy) {
+    const n = Math.hypot(dx, dy), sp = 3.4 * dt; dx = dx / n * sp; dy = dy / n * sp;
+    const ox = player.x, oy = player.y;
+    if (!blocked(player.x + dx, player.y)) player.x += dx;
+    if (!blocked(player.x, player.y + dy)) player.y += dy;
+    if (player.x === ox && player.y === oy) target = null;
+    if (dx) player.face = dx > 0 ? 1 : -1;
+    player.step += .25 * dt;
+  }
+  ari.x += (player.x - 34 * player.face - ari.x) * .06 * dt; ari.y += (player.y - 18 - ari.y) * .06 * dt;
+  // proximity
+  let n = ZONES.find(z => inRect(player.x, player.y, [z.door[0] - 10, z.door[1] - 10, z.door[2] + 20, z.door[3] + 20]));
+  let nz = n ? n.id : (repaired() === 4 && Math.hypot(player.x - CORE.x, player.y - CORE.y) < CORE.r + 50 ? 'core' : null);
+  if (nz !== near) {
+    near = nz; const b = $('#enter');
+    if (!near) b.hidden = true;
+    else {
+      b.hidden = false;
+      if (near === 'core') b.textContent = 'Turn on the power (E)';
+      else b.textContent = unlocked(Z[near]) ? (game.done[near] ? `Play ${Z[near].name} again (E)` : `Enter ${Z[near].name} (E)`) : `${Z[near].name} is locked`;
+      announce(b.textContent);
+    }
+  }
+  if (autoEnter && near === autoEnter && !target) { autoEnter = null; interact(); }
+  draw(t);
+  wraf = requestAnimationFrame(loop);
+}
+function interact() {
+  if (dlgOpen || !near) return;
+  if (near === 'core') return ending();
+  const z = Z[near];
+  if (!unlocked(z)) { sfx('bad'); const prev = ZONES[ZONES.indexOf(z) - 1]; say(`This door is locked. Fix the ${prev.name} first.`); return; }
+  sfx('good'); openMission(z.id);
+}
+let bgCanvas = null;
+const rnd = seed => { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; };
+function alpha(hex, a) {
+  let h = String(hex).trim().replace('#', '');
+  if (h.length === 3) h = h.split('').map(x => x + x).join('');
+  if (h.length !== 6) return hex;
+  return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
+}
+function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
+function glow(c, col, b) { c.shadowColor = col; c.shadowBlur = prefs.contrast ? 0 : b; }
+function noGlow(c) { c.shadowBlur = 0; }
+function brackets(c, x, y, w, h, s, col) {
+  c.strokeStyle = col; c.lineWidth = 3; c.beginPath();
+  c.moveTo(x, y + s); c.lineTo(x, y); c.lineTo(x + s, y);
+  c.moveTo(x + w - s, y); c.lineTo(x + w, y); c.lineTo(x + w, y + s);
+  c.moveTo(x + w, y + h - s); c.lineTo(x + w, y + h); c.lineTo(x + w - s, y + h);
+  c.moveTo(x + s, y + h); c.lineTo(x, y + h); c.lineTo(x, y + h - s);
+  c.stroke();
+}
+function roomIcon(c, id, x, y, col, t, anim) {
+  c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 2.5;
+  if (id === 'sensor') { c.beginPath(); for (let i = 0; i <= 40; i++) { const px = x - 20 + i, py = y + Math.sin(i / 4 - (anim ? t / 200 : 0)) * 8; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); }
+  else if (id === 'gravity') { c.beginPath(); c.arc(x, y, 6, 0, 7); c.fill(); c.beginPath(); c.ellipse(x, y, 20, 8, anim ? t / 900 : -.4, 0, 7); c.stroke(); }
+  else if (id === 'holodeck') { c.globalAlpha = anim ? .55 + .45 * Math.sin(t / 150) : 1; c.beginPath(); c.moveTo(x, y - 14); c.lineTo(x + 14, y + 10); c.lineTo(x - 14, y + 10); c.closePath(); c.stroke(); c.globalAlpha = 1; }
+  else { c.beginPath(); c.arc(x, y, 13, 0, 7); c.stroke(); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + (anim ? t / 1200 : 0); c.beginPath(); c.moveTo(x + Math.cos(a) * 5, y + Math.sin(a) * 5); c.lineTo(x + Math.cos(a) * 13, y + Math.sin(a) * 13); c.stroke(); } }
+}
+
+/* The detailed background never changes while you walk, so it is drawn once into an
+   off-screen canvas and copied each frame. Rebuilt when settings or progress change. */
+function buildBackground() {
+  const dpr = devicePixelRatio || 1, hc = prefs.contrast;
+  bgCanvas = document.createElement('canvas'); bgCanvas.width = CW * dpr; bgCanvas.height = CH * dpr;
+  const c = bgCanvas.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const metal = hc ? C.line : alpha(C.muted, .45);
+  // outer space
+  c.fillStyle = C.void; c.fillRect(0, 0, CW, CH);
+  if (!hc) {
+    let g = c.createRadialGradient(90, 80, 0, 90, 80, 330); g.addColorStop(0, alpha(C.violet, .3)); g.addColorStop(1, alpha(C.violet, 0)); c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+    g = c.createRadialGradient(CW, CH, 0, CW, CH, 380); g.addColorStop(0, alpha(C.teal, .26)); g.addColorStop(1, alpha(C.teal, 0)); c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+    const r = rnd(7); for (let i = 0; i < 260; i++) { const big = r() > .92; c.fillStyle = `rgba(225,240,235,${.3 + .7 * r()})`; c.fillRect(r() * CW, r() * CH, big ? 2 : 1, big ? 2 : 1); }
+    const px = CW - 10, py = 18, pg = c.createRadialGradient(px - 20, py + 20, 4, px, py, 60);
+    pg.addColorStop(0, '#ffb27a'); pg.addColorStop(.6, '#c0507a'); pg.addColorStop(1, '#3a1640');
+    c.fillStyle = pg; c.beginPath(); c.arc(px, py, 58, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(255,200,160,.5)'; c.lineWidth = 2; c.beginPath(); c.ellipse(px, py, 92, 14, -.35, 0, 7); c.stroke();
+  }
+  c.translate(M, M);
+  // solar arrays and antenna
+  for (const side of [-1, 1]) {
+    const x0 = side < 0 ? 20 : W - 20;
+    c.strokeStyle = metal; c.lineWidth = 4; c.beginPath(); c.moveTo(x0, 300); c.lineTo(x0 + side * 34, 300); c.stroke();
+    for (const py of [150, 330]) {
+      const px = side < 0 ? x0 - 38 : x0 + 8;
+      c.fillStyle = hc ? C.void : alpha(C.teal, .12); c.fillRect(px, py, 30, 120);
+      c.strokeStyle = hc ? C.line : alpha(C.teal, .55); c.lineWidth = 1;
+      for (let k = 1; k < 6; k++) { c.beginPath(); c.moveTo(px, py + k * 20); c.lineTo(px + 30, py + k * 20); c.stroke(); }
+      c.beginPath(); c.moveTo(px + 15, py); c.lineTo(px + 15, py + 120); c.stroke();
+      c.strokeStyle = metal; c.lineWidth = 2; c.strokeRect(px, py, 30, 120);
+    }
+    c.strokeStyle = metal; c.lineWidth = 3; c.beginPath(); c.moveTo(x0 + side * 23, 270); c.lineTo(x0 + side * 23, 330); c.stroke();
+  }
+  c.strokeStyle = metal; c.lineWidth = 3; c.beginPath(); c.moveTo(W / 2, 20); c.lineTo(W / 2, -24); c.stroke();
+  c.lineWidth = 2; c.beginPath(); c.arc(W / 2, -6, 16, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
+  // hull floor
+  rr(c, 20, 20, W - 40, H - 40, 30); c.fillStyle = C.hull; c.fill();
+  c.save(); rr(c, 20, 20, W - 40, H - 40, 30); c.clip();
+  if (!hc) {
+    // riveted floor plates
+    for (let x = 20; x < W - 20; x += 64) for (let y = 20; y < H - 20; y += 64) {
+      if (((x + y) / 64) % 2) { c.fillStyle = alpha(C.teal, .025); c.fillRect(x, y, 64, 64); }
+      c.strokeStyle = 'rgba(255,255,255,.05)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + .5, y + 63); c.lineTo(x + .5, y + .5); c.lineTo(x + 64, y + .5); c.stroke();
+      c.strokeStyle = 'rgba(0,0,0,.55)'; c.beginPath(); c.moveTo(x + 63.5, y); c.lineTo(x + 63.5, y + 63.5); c.lineTo(x, y + 63.5); c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.09)'; for (const [dx, dy] of [[6, 6], [58, 6], [6, 58], [58, 58]]) { c.beginPath(); c.arc(x + dx, y + dy, 1.4, 0, 7); c.fill(); }
+    }
+    // walkways
+    c.lineCap = 'round';
+    for (const z of ZONES) {
+      const d = z.door, x1 = d[0] + d[2] / 2, y1 = d[1] + d[3] / 2;
+      c.strokeStyle = alpha(C.teal, .06); c.lineWidth = 34; c.beginPath(); c.moveTo(x1, y1); c.lineTo(CORE.x, CORE.y); c.stroke();
+      const ang = Math.atan2(y1 - CORE.y, x1 - CORE.x), nx = -Math.sin(ang) * 17, ny = Math.cos(ang) * 17;
+      c.strokeStyle = alpha(C.teal, .18); c.lineWidth = 1;
+      for (const s of [1, -1]) { c.beginPath(); c.moveTo(x1 + nx * s, y1 + ny * s); c.lineTo(CORE.x + nx * s, CORE.y + ny * s); c.stroke(); }
+    }
+    c.lineCap = 'butt';
+    // holographic hex field around the core
+    const R = 190, hs = 15;
+    for (let gx = -14; gx <= 14; gx++) for (let gy = -10; gy <= 10; gy++) {
+      const hx = CORE.x + gx * hs * 1.5, hy = CORE.y + gy * hs * 1.732 + (gx & 1 ? hs * .866 : 0), d = Math.hypot(hx - CORE.x, hy - CORE.y);
+      if (d > R || d < CORE.r + 6) continue;
+      c.strokeStyle = alpha(C.teal, .28 * (1 - d / R)); c.lineWidth = 1; c.beginPath();
+      for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3, X = hx + Math.cos(a) * hs * .92, Y = hy + Math.sin(a) * hs * .92; k ? c.lineTo(X, Y) : c.moveTo(X, Y); }
+      c.closePath(); c.stroke();
+    }
+    // glass floor looking down on a planet
+    const gx = 372, gy = 452, gw = 216, gh = 102;
+    c.save(); rr(c, gx, gy, gw, gh, 18); c.clip();
+    c.fillStyle = '#02040a'; c.fillRect(gx, gy, gw, gh);
+    const r = rnd(3); for (let i = 0; i < 50; i++) { c.fillStyle = `rgba(225,240,235,${.3 + .6 * r()})`; c.fillRect(gx + r() * gw, gy + r() * gh, 1, 1); }
+    const pg = c.createRadialGradient(470, 640, 40, 480, 660, 200); pg.addColorStop(0, '#3fa7ff'); pg.addColorStop(.7, '#1d4fa8'); pg.addColorStop(1, '#0b1f55');
+    c.fillStyle = pg; c.beginPath(); c.arc(480, 660, 170, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 5; for (const [oy, ow] of [[512, 120], [530, 160]]) { c.beginPath(); c.ellipse(470, oy, ow / 2, 4, 0, 0, 7); c.stroke(); }
+    glow(c, '#7fd0ff', 18); c.strokeStyle = 'rgba(127,208,255,.7)'; c.lineWidth = 3; c.beginPath(); c.arc(480, 660, 172, Math.PI * 1.12, Math.PI * 1.88); c.stroke(); noGlow(c);
+    const sh = c.createLinearGradient(gx, gy, gx + gw, gy + gh); sh.addColorStop(0, 'rgba(255,255,255,.10)'); sh.addColorStop(.4, 'rgba(255,255,255,0)'); c.fillStyle = sh; c.fillRect(gx, gy, gw, gh);
+    c.restore();
+    rr(c, gx, gy, gw, gh, 18); c.strokeStyle = C.line; c.lineWidth = 6; c.stroke(); c.strokeStyle = alpha(C.teal, .6); c.lineWidth = 1.5; c.stroke();
+    c.strokeStyle = C.line; c.lineWidth = 3; c.beginPath(); c.moveTo(gx + gw / 2, gy); c.lineTo(gx + gw / 2, gy + gh); c.stroke();
+    c.fillStyle = alpha(C.teal, .75); c.font = '500 10px "IBM Plex Mono", monospace'; c.fillText('OBSERVATION GLASS', gx + 10, gy + gh - 8);
+    // wall trim, lights, vents, pipes
+    rr(c, 34, 34, W - 68, H - 68, 22); c.strokeStyle = alpha(C.teal, .12); c.lineWidth = 2; c.stroke();
+    for (let x = 330; x <= 630; x += 20) for (const y of [28, H - 28]) { const lit = (x / 20) % 2; if (lit) glow(c, C.teal, 6); c.fillStyle = lit ? C.teal : C.line; c.fillRect(x, y - 1.5, 8, 3); noGlow(c); }
+    for (const [vx, vy] of [[26, 210], [26, 380], [W - 36, 210], [W - 36, 380]]) { c.fillStyle = C.void; rr(c, vx, vy, 10, 44, 3); c.fill(); c.strokeStyle = C.line; c.lineWidth = 1; for (let k = 0; k < 5; k++) { c.beginPath(); c.moveTo(vx + 2, vy + 6 + k * 8); c.lineTo(vx + 8, vy + 6 + k * 8); c.stroke(); } }
+    for (const py of [H - 36, H - 30]) { c.strokeStyle = py % 2 ? alpha(C.muted, .4) : alpha(C.muted, .25); c.lineWidth = 4; c.beginPath(); c.moveTo(310, py); c.lineTo(360, py); c.moveTo(600, py); c.lineTo(650, py); c.stroke(); }
+    // consoles with screens
+    for (const q of CRATES) { rr(c, q[0], q[1], q[2], q[3], 8); c.fillStyle = C.panel; c.fill(); c.strokeStyle = alpha(C.teal, .5); c.lineWidth = 1.5; c.stroke(); c.fillStyle = alpha(C.teal, .22); c.fillRect(q[0] + 6, q[1] + 6, q[2] - 12, q[3] - 24); }
+  } else {
+    for (const q of CRATES) { rr(c, q[0], q[1], q[2], q[3], 8); c.strokeStyle = C.line; c.lineWidth = 2; c.stroke(); }
+  }
+  // warning stripes in front of locked doors
+  for (const z of ZONES) {
+    if (unlocked(z)) continue;
+    const d = z.door; c.save(); c.beginPath(); c.rect(d[0], d[1], d[2], d[3]); c.clip();
+    for (let k = -56, n = 0; k < 120; k += 14, n++) { c.fillStyle = n % 2 ? alpha(C.amber, .45) : 'rgba(0,0,0,.5)'; c.beginPath(); c.moveTo(d[0] + k, d[1] + d[3]); c.lineTo(d[0] + k + 14, d[1] + d[3]); c.lineTo(d[0] + k + 14 + d[3], d[1]); c.lineTo(d[0] + k + d[3], d[1]); c.fill(); }
+    c.restore();
+  }
+  c.restore();
+  glow(c, C.teal, 16); rr(c, 20, 20, W - 40, H - 40, 30); c.strokeStyle = C.teal; c.lineWidth = 3; c.stroke(); noGlow(c);
+  rr(c, 14, 14, W - 28, H - 28, 34); c.strokeStyle = C.line; c.lineWidth = 4; c.stroke();
+}
+
+function draw(t) {
+  const cv = $('#world'); if (!cv) return; const c = cv.getContext('2d'); const dpr = cv.width / CW;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const anim = !still(), hc = prefs.contrast, on = repaired(), nz = nextZone();
+  if (bgCanvas) c.drawImage(bgCanvas, 0, 0, CW, CH); else { c.fillStyle = C.void; c.fillRect(0, 0, CW, CH); }
+  c.translate(M, M);
+  // antenna light blinks
+  if (!hc && (!anim || Math.sin(t / 400) > 0)) { glow(c, C.violet, 12); c.fillStyle = C.violet; c.beginPath(); c.arc(W / 2, -26, 4, 0, 7); c.fill(); noGlow(c); }
+  // console lights
+  CRATES.forEach((q, k) => { for (let j = 0; j < 3; j++) { const lit = anim ? Math.sin(t / 300 + k * 2 + j) > 0 : (j + k) % 3; c.fillStyle = lit ? [C.teal, C.violet, C.amber][j] : C.line; c.fillRect(q[0] + 8 + j * 10, q[1] + q[3] - 12, 6, 4); } });
+  // scanner sweep and floating dust
+  if (!hc && anim) {
+    c.save(); rr(c, 20, 20, W - 40, H - 40, 30); c.clip();
+    const sy = 20 + ((t / 14) % (H - 40)), g = c.createLinearGradient(0, sy - 70, 0, sy);
+    g.addColorStop(0, alpha(C.teal, 0)); g.addColorStop(1, alpha(C.teal, .10)); c.fillStyle = g; c.fillRect(20, sy - 70, W - 40, 70);
+    c.fillStyle = alpha(C.teal, .3); c.fillRect(20, sy, W - 40, 1.5);
+    const r = rnd(11);
+    for (let i = 0; i < 40; i++) {
+      const bx = r() * (W - 60), by = r() * (H - 60), sp = .3 + r(), sz = r() * 1.6 + .4, a = .15 + .3 * r();
+      const x = 30 + (bx + t * .006 * sp) % (W - 60), y = 30 + (((by - t * .01 * sp) % (H - 60)) + (H - 60)) % (H - 60);
+      c.fillStyle = alpha(C.teal, a); c.beginPath(); c.arc(x, y, sz, 0, 7); c.fill();
+    }
+    c.restore();
+  }
+  // energy lines: fixed rooms send power to the core
+  for (const z of ZONES) {
+    const d = z.door, x1 = d[0] + d[2] / 2, y1 = d[1] + d[3] / 2, fixed = !!game.done[z.id];
+    if (fixed) glow(c, C.good, 10);
+    c.strokeStyle = fixed ? alpha(C.good, .75) : C.line; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(x1, y1); c.lineTo(CORE.x, CORE.y); c.stroke(); noGlow(c);
+    if (fixed) for (let k = 0; k < 3; k++) { const p = ((anim ? t / 1400 : .1) + k / 3) % 1; glow(c, C.good, 8); c.fillStyle = C.good; c.beginPath(); c.arc(x1 + (CORE.x - x1) * p, y1 + (CORE.y - y1) * p, 3.5, 0, 7); c.fill(); noGlow(c); }
+  }
+  // arrows pointing to the next room to fix
+  if (nz) {
+    const d = nz.door, x1 = d[0] + d[2] / 2, y1 = d[1] + d[3] / 2, ang = Math.atan2(y1 - CORE.y, x1 - CORE.x);
+    for (let p = .3; p < .9; p += .12) {
+      const x = CORE.x + (x1 - CORE.x) * p, y = CORE.y + (y1 - CORE.y) * p;
+      c.save(); c.translate(x, y); c.rotate(ang); glow(c, C.amber, 8);
+      c.globalAlpha = anim ? .3 + .7 * (.5 + .5 * Math.sin(p * 14 - t / 180)) : .9;
+      c.strokeStyle = C.amber; c.lineWidth = 3; c.beginPath(); c.moveTo(-5, -7); c.lineTo(3, 0); c.lineTo(-5, 7); c.stroke();
+      c.restore(); noGlow(c);
+    }
+  }
+  // rooms
+  for (const z of ZONES) {
+    const q = z.room, d = z.door, open = unlocked(z), fixed = !!game.done[z.id];
+    const col = fixed ? C.good : open ? C.amber : C.muted;
+    rr(c, q[0], q[1], q[2], q[3], 14); c.fillStyle = C.panel; c.fill();
+    if (!hc) { c.fillStyle = alpha(col, .06); c.fill(); }
+    glow(c, col, open ? 14 : 0); c.strokeStyle = col; c.lineWidth = 2; c.stroke(); noGlow(c);
+    brackets(c, q[0] - 6, q[1] - 6, q[2] + 12, q[3] + 12, 14, col);
+    c.fillStyle = C.ink; c.font = '600 22px "Chakra Petch", sans-serif'; c.fillText(z.name, q[0] + 18, q[1] + 36);
+    c.fillStyle = C.muted; c.font = '500 13px "IBM Plex Mono", monospace'; c.fillText(z.topic.toUpperCase(), q[0] + 18, q[1] + 58);
+    c.fillStyle = col; c.fillText(fixed ? '● FIXED' : open ? (anim && Math.sin(t / 200) > 0 ? '▲ BROKEN' : '△ BROKEN') : '■ LOCKED', q[0] + 18, q[1] + 92);
+    roomIcon(c, z.id, q[0] + q[2] - 40, q[1] + 72, col, t, anim && open);
+    const doorY = d[1] > q[1] ? q[1] + q[3] - 4 : q[1] - 4;
+    glow(c, open ? col : C.bad, 12); c.fillStyle = open ? col : C.bad; rr(c, d[0] + 10, doorY, d[2] - 20, 8, 4); c.fill(); noGlow(c);
+    if (near === z.id) { c.strokeStyle = C.teal; c.lineWidth = 2; c.setLineDash([4, 4]); rr(c, d[0], d[1], d[2], d[3], 8); c.stroke(); c.setLineDash([]); }
+  }
+  // reactor core: glows brighter with every room fixed
+  const coreCol = on === 4 ? C.good : C.teal;
+  if (!hc) { const cg = c.createRadialGradient(CORE.x, CORE.y, 10, CORE.x, CORE.y, CORE.r + 46); cg.addColorStop(0, alpha(coreCol, .05 + on * .08)); cg.addColorStop(1, alpha(coreCol, 0)); c.fillStyle = cg; c.beginPath(); c.arc(CORE.x, CORE.y, CORE.r + 46, 0, 7); c.fill(); }
+  c.beginPath(); c.arc(CORE.x, CORE.y, CORE.r, 0, 7); c.fillStyle = C.panel; c.fill();
+  glow(c, coreCol, 16); c.lineWidth = 3; c.strokeStyle = on === 4 ? C.good : C.amber; c.stroke(); noGlow(c);
+  for (let i = 0; i < 4; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 2 + (anim ? t / 1500 : .6);
+    if (i < on) glow(c, C.teal, 12);
+    c.beginPath(); c.arc(CORE.x, CORE.y, 50, a + .12, a + Math.PI / 2 - .12); c.lineWidth = 8; c.strokeStyle = i < on ? C.teal : C.line; c.stroke(); noGlow(c);
+  }
+  c.save(); c.translate(CORE.x, CORE.y); c.rotate(anim ? -t / 2500 : 0); c.strokeStyle = alpha(C.teal, .5); c.lineWidth = 1.5; c.setLineDash([3, 7]); c.beginPath(); c.arc(0, 0, 34, 0, 7); c.stroke(); c.setLineDash([]); c.restore();
+  glow(c, coreCol, on ? 24 : 0); c.beginPath(); c.arc(CORE.x, CORE.y, 15 + (anim && on ? 2 * Math.sin(t / (on === 4 ? 180 : 400)) : 0), 0, 7); c.fillStyle = on ? coreCol : C.line; c.fill(); noGlow(c);
+  c.fillStyle = C.ink; c.font = '700 13px "IBM Plex Mono", monospace'; c.textAlign = 'center'; c.fillText(`POWER ${on}/4`, CORE.x, CORE.y + CORE.r + 22); c.textAlign = 'left';
+  // tap target
+  if (target) { const pulse = anim ? 1 + .15 * Math.sin(t / 150) : 1; glow(c, C.teal, 8); c.strokeStyle = C.teal; c.lineWidth = 2; c.beginPath(); c.ellipse(target.x, target.y, 12 * pulse, 6 * pulse, 0, 0, 7); c.stroke(); c.globalAlpha = .4; c.beginPath(); c.ellipse(target.x, target.y, 20, 10, 0, 0, 7); c.stroke(); c.globalAlpha = 1; noGlow(c); }
+  // ARI, a floating helper orb
+  { const bob = anim ? Math.sin(t / 300) * 3 : 0, ax = ari.x, ay = ari.y + bob;
+    c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(ax, ari.y + 22, 9, 3, 0, 0, 7); c.fill();
+    glow(c, C.teal, 14); c.beginPath(); c.arc(ax, ay, 11, 0, 7); c.fillStyle = C.hull; c.fill(); c.strokeStyle = C.teal; c.lineWidth = 2.5; c.stroke(); noGlow(c);
+    c.beginPath(); c.ellipse(ax, ay + 2, 18, 5, 0, 0, 7); c.strokeStyle = alpha(C.teal, .6); c.lineWidth = 1.5; c.stroke();
+    glow(c, C.teal, 8); c.fillStyle = C.teal; rr(c, ax - 6, ay - 3, 12, 5, 2.5); c.fill(); noGlow(c); }
+  // astronaut with jetpack
+  { const px = player.x, py = player.y, f = player.face, suit = game.suit, white = '#e8f2ee', leg = anim && player.moving ? Math.sin(player.step) * 4 : 0;
+    c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(px, py + 18, 13, 4.5, 0, 0, 7); c.fill();
+    c.fillStyle = alpha(C.muted, .8); rr(c, px - 8 - f * 10, py - 8, 10, 16, 3); c.fill();
+    if (player.moving && anim) { const jx = px - 3 - f * 10; glow(c, C.amber, 14); c.fillStyle = C.amber; c.beginPath(); c.moveTo(jx - 4, py + 8); c.lineTo(jx + 4, py + 8); c.lineTo(jx, py + 15 + Math.random() * 6); c.fill(); noGlow(c); }
+    c.fillStyle = white; rr(c, px - 9 + leg / 2, py + 4, 7, 12, 3); c.fill(); rr(c, px + 2 - leg / 2, py + 4, 7, 12, 3); c.fill();
+    c.fillStyle = suit; c.fillRect(px - 9 + leg / 2, py + 13, 7, 3); c.fillRect(px + 2 - leg / 2, py + 13, 7, 3);
+    c.fillStyle = white; rr(c, px - 12, py - 8, 24, 18, 8); c.fill(); c.fillStyle = suit; c.fillRect(px - 12, py - 1, 24, 3);
+    c.fillStyle = white; c.beginPath(); c.arc(px, py - 16, 12, 0, 7); c.fill();
+    glow(c, suit, 12); c.fillStyle = suit; rr(c, px - 7 + f * 2, py - 21, 14, 9, 4); c.fill(); noGlow(c);
+    c.fillStyle = 'rgba(255,255,255,.8)'; c.fillRect(px - 3 + f * 2, py - 19, 3, 2);
+    // prompt bubble above the astronaut
+    if (near && !dlgOpen) {
+      const txt = near === 'core' ? 'E · power up!' : unlocked(Z[near]) ? 'E · enter' : 'locked';
+      c.font = '700 13px "IBM Plex Mono", monospace'; const w = c.measureText(txt).width + 18;
+      rr(c, px - w / 2, py - 58, w, 24, 8); c.fillStyle = C.panel; c.fill(); glow(c, C.teal, 10); c.strokeStyle = C.teal; c.lineWidth = 1.5; c.stroke(); noGlow(c);
+      c.fillStyle = C.teal; c.textAlign = 'center'; c.fillText(txt, px, py - 41); c.textAlign = 'left';
+    }
+  }
+}
+addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'textarea' || tag === 'input') return;
+  if (dlgOpen && (e.key === 'Enter' || e.key === ' ')) { if (e.target.id !== 'dlg-next') { e.preventDefault(); nextLine(); } return; }
+  if (mode === 'world') {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd'].includes(k)) { if (tag !== 'button' || k.startsWith('Arrow')) { keys[k] = true; e.preventDefault(); } }
+    if (k === 'e' || (k === 'Enter' && tag !== 'button')) { e.preventDefault(); interact(); }
+  }
+  if (mode === 'mission' && missionKeys) missionKeys(e);
+});
+addEventListener('keyup', e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; keys[k] = false; });
+addEventListener('blur', () => keys = {});
+
+function help() {
+  const nz = nextZone();
+  say(nz ? [`Go to the ${nz.name}. It’s at the ${nz.where}.`, 'Walk to the glowing door. Or press “Go to a room” to jump there.'] : ['All 4 rooms are fixed! Walk to the core in the middle to turn the power on.']);
+}
+
+/* ================= overlays ================= */
+function overlay(html, wide) {
+  const o = document.createElement('div'); o.className = 'overlay' + (wide ? ' wide' : ''); o.innerHTML = `<div class="card" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(o); const prevKeys = keys; keys = {};
+  const close = () => { o.remove(); }; o.addEventListener('click', e => { if (e.target === o) close(); });
+  o.addEventListener('keydown', e => { if (e.key === 'Escape') close(); e.stopPropagation(); });
+  setTimeout(() => o.querySelector('button')?.focus(), 30);
+  return { el: o, close };
+}
+function openList() {
+  const o = overlay(`<h2>Go to a room</h2><p class="muted">Pick a room to jump there.</p>
+    <div style="display:grid;gap:.5rem">${ZONES.map(z => `<button data-go="${z.id}" ${unlocked(z) ? '' : 'disabled'} style="justify-content:space-between"><span>${z.name} · ${z.topic}</span><span class="chip ${game.done[z.id] ? 'good' : unlocked(z) ? 'amber' : 'info'}">${game.done[z.id] ? 'Fixed' : unlocked(z) ? 'Ready' : 'Locked'}</span></button>`).join('')}
+    ${repaired() === 4 ? '<button class="primary" data-go="core">Turn on the power</button>' : ''}</div>
+    <button id="ol-close">Close</button>`);
+  o.el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { o.close(); b.dataset.go === 'core' ? ending() : openMission(b.dataset.go); });
+  $('#ol-close', o.el).onclick = o.close;
+}
+function openSettings() {
+  const o = overlay(`<h2>Settings</h2>
+    <fieldset><legend>Text size</legend>${['1', '1.25', '1.5'].map(s => `<button data-scale="${s}" aria-pressed="${prefs.scale === s}">${Math.round(s * 100)}%</button>`).join('')}</fieldset>
+    <fieldset><legend>Screen and sound</legend>
+      <button data-p="contrast" aria-pressed="${prefs.contrast}">High contrast</button>
+      <button data-p="calm" aria-pressed="${prefs.calm}">Calm mode (no moving parts or sounds)</button>
+      <button data-p="sound" aria-pressed="${prefs.sound}">Sound effects</button>
+      <button data-p="read" aria-pressed="${prefs.read}">Read ARI out loud</button>
+    </fieldset>
+    <p class="muted">You can play with just a keyboard: Tab, Enter and the arrow keys. Points belong to the whole crew.</p>
+    <button class="primary" id="ol-close">Done</button>`);
+  o.el.querySelectorAll('[data-scale]').forEach(b => b.onclick = () => { prefs.scale = b.dataset.scale; savePrefs(); applyPrefs(); o.el.querySelectorAll('[data-scale]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  o.el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const k = b.dataset.p; prefs[k] = !prefs[k]; b.setAttribute('aria-pressed', prefs[k]); savePrefs(); applyPrefs(); });
+  $('#ol-close', o.el).onclick = o.close;
+}
+function openBreak() {
+  const o = overlay(`<h2>Break bay</h2><p>Rest as long as you want. Breathe in as the circle gets bigger. Breathe out as it gets smaller. Your game is saved.</p><div class="breath" aria-hidden="true"></div><button class="primary" id="ol-close">Back to the map</button>`);
+  $('#ol-close', o.el).onclick = o.close;
+}
+function openGuide() {
+  const o = overlay(`<span class="eyebrow">For librarians, volunteers and families</span><h2>How the game maps to the AI Explorers lesson plan</h2>
+    <p>Kids can play alone or in pairs with no adult leading: ARI explains each mission, gives hints after mistakes, and asks the responsible AI question at the end of each room. If you are running a 1-hour library workshop, use the same plan every time: welcome (5 min), one or two rooms (25 to 30 min), talk about ARI’s question together (5 to 10 min), wrap-up with promise cards and feedback cards (5 min).</p>
+    <div class="tablewrap"><table><thead><tr><th>Room</th><th>Workshop</th><th>Kids learn</th><th>Unplugged version</th></tr></thead><tbody>
+    ${ZONES.map(z => `<tr><td>${z.name} · ${z.topic}</td><td>${z.unit}</td><td>${z.learn}</td><td>${z.unplugged}</td></tr>`).join('')}
+    <tr><td>Coming spring 2027</td><td>Unit 3 · How machines learn</td><td colspan="2">Teach by Example, What Does It Notice?, The 20 Questions Machine, Learning or Memorising?, How Sure Is It?, Why Did It Pick That?</td></tr>
+    </tbody></table></div>
+    <p><b>Before and after questions (anonymous):</b> Can AI be wrong if it sounds sure? Why might AI work for some people and not others? What makes AI better?</p>
+    <p><b>Privacy:</b> no accounts, no tracking, no camera, no names. Progress is stored only in this browser; press “Start a new crew” on the title screen to clear it on a shared computer. This game was built with help from AI (Claude) and checked by a person.</p>
+    <button class="primary" id="ol-close">Close</button>`, true);
+  $('#ol-close', o.el).onclick = o.close;
+}
+
+/* ================= MISSION FRAME ================= */
+let missionKeys = null;
+function openMission(id) {
+  mode = 'mission'; stopWorld(); missionKeys = null; near = null;
+  const z = Z[id];
+  app.innerHTML = `<div class="mission-head">
+      <div><span class="eyebrow">${z.topic} · ${z.unit}</span><h1>${z.name}</h1></div>
+      <div class="row"><span class="stat">${bolt} <b id="cells">${game.cells}</b></span><button id="m-break">Take a break</button><button id="m-back">◂ Back to map</button></div>
+    </div>
+    <div id="mbody"></div>
+    <details class="grownups"><summary>For grown-ups: lesson plan</summary><p style="margin-top:.5rem"><b>Kids learn:</b> ${z.learn}</p><p><b>Unplugged version:</b> ${z.unplugged}</p></details>
+    <div class="spacer"></div>`;
+  $('#m-back').onclick = () => { if (dlgOpen) closeDlg(); startWorld(false); };
+  $('#m-break').onclick = openBreak;
+  scrollTo(0, 0);
+  ({ sensor: gameSensor, gravity: gameGravity, holodeck: gameHolo, bridge: gameBridge })[id]($('#mbody'), z);
+}
+function addCells(n) { game.cells += n; saveGame(); const c = $('#cells'); if (c) c.textContent = game.cells; }
+function crewLog(body, z, q, opts, why) {
+  body.innerHTML = `<div class="panel"><span class="phase">Last question</span><h2>${q}</h2>
+    <div class="answer">${opts.map((o, i) => `<button data-a="${i}">${String.fromCharCode(65 + i)}. ${o[0]}</button>`).join('')}</div>
+    <div id="fb" aria-live="polite"></div></div>`;
+  say(['One last question, then this room is fixed!', q]);
+  body.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    const o = opts[+b.dataset.a];
+    if (o[1]) { sfx('good'); $('#fb').innerHTML = `<p class="feedback good">${why}</p>`; setTimeout(() => complete(z), still() ? 200 : 900); body.querySelectorAll('[data-a]').forEach(x => x.disabled = true); }
+    else { sfx('bad'); $('#fb').innerHTML = `<p class="feedback bad">${o[2]}</p>`; }
+  });
+}
+function complete(z) {
+  const first = !game.done[z.id];
+  game.done[z.id] = true; if (first) addCells(5); saveGame(); sfx('win');
+  const o = overlay(`<div class="repaired" style="display:grid;gap:.8rem">
+      ${confettiCanvas()}
+      <div class="big-word">ROOM FIXED</div>
+      <p>${z.name} works again!${first ? ' You got 5 power cells.' : ''}</p>
+      ${badgeSvg(z, true)}
+      <p class="muted">New badge: <b>${z.badge}</b></p>
+      <button class="primary big" id="ol-close">Back to the map</button></div>`);
+  burst(o.el.querySelector('canvas'));
+  $('#ol-close', o.el).onclick = () => {
+    o.close(); startWorld(false);
+    const nz = nextZone();
+    if (first) say(nz ? [`Great job! The ${nz.name} door is open now.`, `It’s at the ${nz.where}.`] : ['All 4 rooms are fixed! Walk to the core in the middle to turn the power on!']);
+  };
+}
+function badgeSvg(z, on) {
+  const icon = { sensor: '<path d="M14 32 Q20 18 26 32 T38 32 T50 32" stroke="currentColor" stroke-width="3" fill="none"/>', gravity: '<circle cx="32" cy="32" r="8" fill="currentColor"/><ellipse cx="32" cy="32" rx="18" ry="7" stroke="currentColor" stroke-width="3" fill="none"/>', holodeck: '<path d="M20 34 L28 42 L44 22" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>', bridge: '<circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="3" fill="none"/><path d="M32 18 V26 M32 38 V46 M18 32 H26 M38 32 H46" stroke="currentColor" stroke-width="3"/>' }[z.id];
+  return `<svg viewBox="0 0 64 64" style="width:72px;height:72px;color:${on ? 'var(--amber)' : 'var(--line)'}" aria-hidden="true"><path d="M32 3 L57 17 V47 L32 61 L7 47 V17 Z" fill="var(--panel)" stroke="currentColor" stroke-width="3"/>${icon}</svg>`;
+}
+const confettiCanvas = () => `<canvas width="400" height="120" style="width:100%;max-width:400px;height:120px;margin:0 auto" aria-hidden="true"></canvas>`;
+function burst(cv) {
+  if (!cv || still()) { if (cv) cv.remove(); return; }
+  const c = cv.getContext('2d'); const cols = [C.amber, C.teal, C.good, C.violet];
+  const ps = Array.from({ length: 70 }, () => ({ x: 200, y: 110, vx: (Math.random() - .5) * 8, vy: -Math.random() * 7 - 3, c: cols[Math.random() * 4 | 0], s: Math.random() * 4 + 2 }));
+  let f = 0; const step = () => { c.clearRect(0, 0, 400, 120); for (const p of ps) { p.x += p.vx; p.y += p.vy; p.vy += .25; c.fillStyle = p.c; c.fillRect(p.x, p.y, p.s, p.s); } if (++f < 70 && cv.isConnected) requestAnimationFrame(step); };
+  step();
+}
+
+/* ================= 1. SENSOR ARRAY ================= */
+const SIGNALS = [
+  { name: 'Freighter engine', f: 8, p: 2, label: 'Ship' }, { name: 'Ice comet tail', f: 2, p: 8, label: 'Comet' },
+  { name: 'Patrol craft', f: 7, p: 3, label: 'Ship' }, { name: 'Scan #47', f: 3, p: 7, label: 'Ship', bad: 'Scan #47 has the name tag “Ship”, but it sounds like a comet. A wrong name tag teaches the AI the wrong thing.' },
+  { name: 'Dusty comet', f: 3, p: 9, label: 'Comet' }, { name: 'Tug boat thrusters', f: 9, p: 3, label: 'Ship' },
+  { name: 'Scan #52', f: 5, p: 5, label: 'Comet', noise: true, bad: 'Scan #52 is just crackly noise. It isn’t a ship or a comet, so it mixes up the AI.' },
+  { name: 'Long-tail comet', f: 4, p: 7, label: 'Comet' }
+];
+const TESTS = [{ f: 8, p: 3, label: 'Ship' }, { f: 2, p: 9, label: 'Comet' }, { f: 3, p: 6, label: 'Comet' }, { f: 6, p: 5, label: 'Ship' }, { f: 9, p: 2, label: 'Ship' }, { f: 4, p: 8, label: 'Comet' }];
+const describe = s => s.noise ? 'crackly noise' : `${s.f >= 6 ? 'high sound' : 'low sound'}, ${s.p >= 6 ? 'fast beeps' : 'slow beeps'}`;
+function wave(s, w = 400, h = 80) {
+  let d = '';
+  for (let x = 0; x <= w; x += 2) {
+    const t = x / (w / 2); let y;
+    if (s.noise) y = h / 2 + ((Math.sin(x * 12.9898) * 43758.5453) % 1) * (h / 2 - 6);
+    else { const amp = .3 + .7 * Math.abs(Math.sin(t * Math.PI * s.p * .55)); y = h / 2 + Math.sin(t * Math.PI * 2 * s.f * .7) * amp * (h / 2 - 6); }
+    d += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1);
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--teal)" stroke-width="2.5"/></svg>`;
+}
+function classify(t, train) {
+  let best = null, bd = 1e9, od = 1e9;
+  for (const s of train) { const d = Math.hypot(s.f - t.f, s.p - t.p); if (d < bd) { bd = d; best = s; } }
+  for (const s of train) if (s.label !== best.label) od = Math.min(od, Math.hypot(s.f - t.f, s.p - t.p));
+  return { label: best.label, conf: od === 1e9 ? 100 : Math.max(50, Math.round(od / (bd + od) * 20) * 5) };
+}
+function gameSensor(body, z) {
+  let i = 0; const keep = [];
+  const intro = ['This is the Sensor Array. Our AI is learning to tell ships from comets.', 'It learns from examples. But some examples are junk, or have the wrong name tag.', 'For each signal, ask: does the name tag match the sound? Use the cheat sheet!', 'If it matches, KEEP it. If the name tag is wrong, or it’s just noise, BIN it.'];
+  function card() {
+    const s = SIGNALS[i];
+    body.innerHTML = `<div class="panel"><span class="phase">Step 1 · Throw out the junk</span>
+      <div class="dots" aria-label="Signal ${i + 1} of ${SIGNALS.length}">${SIGNALS.map((_, j) => `<i class="${j < i ? 'on' : j === i ? 'now' : ''}"></i>`).join('')}</div>
+      <div class="cheat" aria-label="Cheat sheet"><span class="eyebrow">Cheat sheet</span>
+        <p><b>Ship</b> = high sound + slow beeps</p>
+        <p><b>Comet</b> = low sound + fast beeps</p>
+        <p><b>Junk</b> = the name tag is wrong, or it’s just noise</p>
+      </div>
+      <div class="scanner">
+        <span class="eyebrow">Signal ${i + 1} of ${SIGNALS.length}</span>
+        <h2>${s.name}</h2>
+        <div class="wave">${wave(s)}</div>
+        <p>Sounds like: <b>${describe(s)}</b></p>
+        <span class="chip amber">Name tag: ${s.label}</span>
+        <p style="font-size:1.15rem"><b>Does the name tag match the sound?</b></p>
+        <div class="row" style="justify-content:center"><button class="primary big" id="k">Yes, keep it <kbd>K</kbd></button><button class="big" id="b">No, bin it <kbd>B</kbd></button></div>
+        <div id="fb" aria-live="polite" style="display:grid;gap:.6rem;justify-items:center"></div>
+      </div></div>`;
+    $('#k').onclick = () => pick(true); $('#b').onclick = () => pick(false);
+    let answered = false;
+    missionKeys = e => { if (dlgOpen || answered) return; const k = e.key.toLowerCase(); if (k === 'k') pick(true); if (k === 'b') pick(false); };
+    function pick(k) {
+      answered = true; keep[i] = k;
+      const good = !s.bad, right = k === good;
+      sfx(right ? 'good' : 'bad');
+      $('#k').disabled = true; $('#b').disabled = true;
+      let msg;
+      if (good && k) msg = `Good call! It sounds like a ${s.label.toLowerCase()}, and the name tag says ${s.label}. That’s a good example.`;
+      else if (good) msg = `Hmm, this one was good! It sounds like a ${s.label.toLowerCase()}, and the name tag says ${s.label}. The AI needs good examples like this.`;
+      else if (!k) msg = 'Good call! ' + s.bad;
+      else msg = 'Uh oh, that one was junk. ' + s.bad;
+      $('#fb').innerHTML = `<p class="feedback ${right ? 'good' : 'bad'}" style="text-align:left">${msg}</p><button class="primary" id="nx">${i < SIGNALS.length - 1 ? 'Next signal' : 'Teach the AI'}</button>`;
+      announce(msg);
+      $('#nx').focus();
+      $('#nx').onclick = () => { i++; i < SIGNALS.length ? card() : train(); };
+    }
+  }
+  function train() {
+    missionKeys = null;
+    const set = SIGNALS.filter((_, j) => keep[j]);
+    if (!set.some(s => s.label === 'Ship') || !set.some(s => s.label === 'Comet')) {
+      sfx('bad'); body.innerHTML = `<div class="panel"><p class="feedback bad">The AI needs to see at least 1 ship and 1 comet. It can’t learn something it has never seen.</p><button class="primary" id="again">Try again</button></div>`;
+      $('#again').onclick = () => { i = 0; keep.length = 0; card(); }; return;
+    }
+    body.innerHTML = `<div class="panel"><span class="phase">Step 2 · Teach the AI</span><p>Teaching the AI with ${set.length} signals…</p><div class="bar-track"><div class="bar-fill" id="bf"></div></div><div id="tests" style="display:grid;gap:.4rem"></div></div>`;
+    requestAnimationFrame(() => $('#bf').style.width = '100%');
+    setTimeout(() => runTests(set), still() ? 50 : 1500);
+  }
+  function runTests(set) {
+    const box = $('#tests'); let right = 0, j = 0;
+    box.insertAdjacentHTML('beforebegin', '<span class="phase" style="margin-top:.6rem">Step 3 · Test: 6 things are flying toward us</span>');
+    const next = () => {
+      if (j >= TESTS.length) return result(set, right);
+      const t = TESTS[j], r = classify(t, set), ok = r.label === t.label; if (ok) right++;
+      sfx(ok ? 'good' : 'bad');
+      box.insertAdjacentHTML('beforeend', `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:.3rem 0"><span>Thing ${j + 1}: ${describe(t)}</span><span>AI says <b>${r.label}</b> (${r.conf}% sure) <span class="chip ${ok ? 'good' : 'bad'}">${ok ? 'Correct' : 'Wrong!'}</span></span></div>`);
+      j++; setTimeout(next, still() ? 0 : 550);
+    };
+    next();
+  }
+  function result(set, right) {
+    const left = SIGNALS.filter((s, j) => s.bad && keep[j]);
+    if (right === TESTS.length) {
+      addCells(right);
+      $('#tests').insertAdjacentHTML('afterend', `<p class="feedback good">6 out of 6! Good examples give good answers. +${right} power cells.</p><button class="primary" id="go">Continue</button>`);
+      say(['Perfect! You threw out the junk, and the AI got them all right.', 'Did you see? The AI never said “I don’t know.” It only knows what it was shown.'], () => $('#go')?.focus());
+      $('#go').onclick = () => crewLog(body, z, 'What makes an AI better?', [['Lots of examples, even junk ones', false, 'Junk made it worse, remember? Try again.'], ['Good examples with the right name tags', true], ['A faster computer', false, 'Speed doesn’t fix bad examples. Try again.']], 'Yes! Good examples matter more than lots of examples.');
+    } else {
+      $('#tests').insertAdjacentHTML('afterend', `<p class="feedback bad">${right} out of 6. Some junk got in.</p><button class="primary" id="again">Try again</button>`);
+      say(left.length ? ['Uh oh, the AI made mistakes.', ...left.map(s => s.bad), 'Let’s try again.'] : ['Hmm, the AI made mistakes. Did you throw out some good signals? Without enough good examples, the AI just guesses.', 'Let’s try again.'], () => $('#again')?.focus());
+      $('#again').onclick = () => { i = 0; keep.length = 0; card(); };
+    }
+  }
+  card(); say(intro);
+}
+
+/* ================= 2. GRAVITY WELL ================= */
+const SHIPS = {
+  shuttle: `<path d="M20 24 L70 14 L92 24 L70 34 Z" fill="var(--muted)"/><path d="M40 20 L52 8 L56 18 M40 28 L52 40 L56 30" stroke="var(--muted)" stroke-width="3" fill="none"/>`,
+  cargo: `<rect x="14" y="10" width="80" height="28" rx="4" fill="var(--amber)"/><rect x="22" y="16" width="16" height="16" fill="var(--void)"/><rect x="44" y="16" width="16" height="16" fill="var(--void)"/><rect x="66" y="16" width="16" height="16" fill="var(--void)"/>`,
+  medical: `<circle cx="54" cy="24" r="18" fill="var(--ink)"/><path d="M54 14 V34 M44 24 H64" stroke="var(--bad)" stroke-width="5"/>`,
+  sailer: `<line x1="10" y1="24" x2="100" y2="24" stroke="var(--teal)" stroke-width="3"/><path d="M40 24 L30 2 L70 2 L60 24 L70 46 L30 46 Z" fill="none" stroke="var(--teal)" stroke-width="2"/>`,
+  drone: `<rect x="46" y="18" width="16" height="12" rx="3" fill="var(--good)"/><circle cx="40" cy="12" r="6" fill="none" stroke="var(--good)" stroke-width="2"/><circle cx="68" cy="12" r="6" fill="none" stroke="var(--good)" stroke-width="2"/><circle cx="40" cy="36" r="6" fill="none" stroke="var(--good)" stroke-width="2"/><circle cx="68" cy="36" r="6" fill="none" stroke="var(--good)" stroke-width="2"/>`,
+  cruiser: `<rect x="8" y="14" width="96" height="20" rx="10" fill="var(--violet)"/><circle cx="30" cy="24" r="3" fill="var(--void)"/><circle cx="46" cy="24" r="3" fill="var(--void)"/><circle cx="62" cy="24" r="3" fill="var(--void)"/><circle cx="78" cy="24" r="3" fill="var(--void)"/>`
+};
+const KIND = { shuttle: 'shiny shuttle', cargo: 'big cargo ship', medical: 'round doctor pod', sailer: 'sail ship with big wings', drone: 'tiny drone', cruiser: 'long family ship' };
+const shipSvg = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 110 48" aria-hidden="true">${SHIPS[k]}</svg>`;
+function gameGravity(body, z) {
+  const FLEET = [['Silver Shuttle', 'shuttle'], ['Chrome Shuttle', 'shuttle'], ['Gleam Shuttle', 'shuttle'], ['Polished Shuttle', 'shuttle'], ['Ore Hauler', 'cargo'], ['Medic Pod', 'medical'], ['Solar Sailer', 'sailer'], ['Repair Drone', 'drone'], ['Family Cruiser', 'cruiser']];
+  const ARR = [['Shuttle Nova-3', 'shuttle'], ['Hauler Big Bertha', 'cargo'], ['Medic Pod 7', 'medical'], ['Sailer Dandelion', 'sailer'], ['Drone Pip', 'drone'], ['Cruiser Starling', 'cruiser']];
+  const picks = new Set();
+  function pickScreen() {
+    body.innerHTML = `<div class="panel"><span class="phase">Step 1 · Pick 6 pictures to teach the AI</span>
+      <div class="grid" id="fleet">${FLEET.map(([n, k], i) => `<button class="tile ${picks.has(i) ? 'picked' : ''}" data-i="${i}" aria-pressed="${picks.has(i)}"><span class="name">${n}</span>${shipSvg(k)}<span class="meta">${KIND[k]}</span></button>`).join('')}</div>
+      <div class="row"><button class="primary big" id="dock" ${picks.size === 6 ? '' : 'disabled'}>Start the test</button><span class="stat">Picked <b id="pc">${picks.size}</b>/6</span></div></div>`;
+    $('#fleet').onclick = e => {
+      const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i;
+      if (picks.has(i)) picks.delete(i); else if (picks.size < 6) picks.add(i); else { sfx('bad'); say('You already have 6 pictures. Tap one to take it out, then pick another.'); return; }
+      sfx('click'); b.classList.toggle('picked', picks.has(i)); b.setAttribute('aria-pressed', picks.has(i)); $('#pc').textContent = picks.size; $('#dock').disabled = picks.size !== 6;
+    };
+    $('#dock').onclick = run;
+  }
+  function run() {
+    const known = new Set([...picks].map(i => FLEET[i][1]));
+    const res = ARR.map(([n, k]) => ({ n, k, ok: known.has(k) }));
+    const ok = res.filter(r => r.ok).length;
+    body.innerHTML = `<div class="panel"><span class="phase">Step 2 · Ships are coming!</span><p>6 ships want to park at the station. Watch what happens.</p>
+      <div>${res.map((r, j) => `<div class="lane"><span class="port">DOCK ${j + 1}</span><div class="flight"><div class="ship" id="sh${j}">${shipSvg(r.k)}</div></div><span id="st${j}" class="chip info">Waiting</span></div>`).join('')}</div>
+      <div id="dres" aria-live="polite"></div></div>`;
+    let j = 0;
+    const next = () => {
+      if (j >= res.length) return done();
+      const r = res[j], el = $('#sh' + j);
+      el.classList.add(r.ok ? 'dock' : 'miss');
+      setTimeout(() => { sfx(r.ok ? 'good' : 'bad'); $('#st' + j).className = 'chip ' + (r.ok ? 'good' : 'bad'); $('#st' + j).textContent = r.ok ? 'Parked' : 'AI didn’t know it!'; if (still() && r.ok) el.style.right = 'calc(100% - 100px)'; j++; next(); }, still() ? 0 : (r.ok ? 1300 : 1700));
+    };
+    const done = () => {
+      const missed = [...new Set(res.filter(r => !r.ok).map(r => KIND[r.k]))];
+      if (ok === 6) {
+        addCells(6);
+        $('#dres').innerHTML = `<p class="feedback good">All 6 ships parked safely! +6 power cells.</p><button class="primary" id="go">Continue</button>`;
+        say(['Every ship made it home!', 'You picked every kind of ship. That teaches the AI more than 4 shuttles that all look the same.'], () => $('#go')?.focus());
+        $('#go').onclick = () => crewLog(body, z, 'Who might an AI forget?', [['Anyone it never saw in its examples', true], ['Only broken ships', false, 'The ships weren’t broken. The AI just never saw ships like them. Try again.'], ['Nobody. AI sees everything', false, 'You just saw ships get left behind! Try again.']], 'Yes! If an AI only learns about some people, it can leave other people out. Real apps can do this too.');
+      } else {
+        $('#dres').innerHTML = `<p class="feedback bad">${ok} of 6 parked. Some ships got left in space!</p><button class="primary" id="again">Pick new pictures</button>`;
+        say([`The AI never saw a ${missed.join(', or a ')}.`, 'An AI can only help things it was taught about. Try picking lots of different ships.'], () => $('#again')?.focus());
+        $('#again').onclick = pickScreen;
+      }
+    };
+    next();
+  }
+  pickScreen();
+  say(['This is the Gravity Well. An AI helps ships park at the station.', 'It learns what ships look like from just 6 pictures. Last week, some ships couldn’t park!', 'Pick 6 pictures to teach it. Then watch the ships come in.']);
+}
+
+/* ================= 3. HOLODECK ================= */
+function gameHolo(body, z) {
+  const BEACONS = [
+    { msg: 'Help! This is the ship Kestrel at Bay 3. We have a small air leak. Please send help.', log: 'Station log: Kestrel parked at Bay 3 today. 2 people on board.', a: 'Real', why: 'The log matches. Kestrel really is at Bay 3 right now. Send help!' },
+    { msg: 'The ship Orca is coming to Bay 1. Open the Bay 1 doors.', log: 'Station log: Orca came to Bay 1 last month. Bay 1 has been closed since then.', a: 'Old news', why: 'This was true once, but not anymore. Opening a closed bay is not safe.' },
+    { msg: 'This is Captain Vega. Open all the doors right now. This message is 100% true.', log: 'Crew list: there is no Captain Vega on this station.', a: 'Made up', why: 'Saying “100% true” doesn’t make it true. Captain Vega isn’t even real!' }
+  ];
+  let b = 0, checked = false;
+  function beacon() {
+    const x = BEACONS[b];
+    body.innerHTML = `<div class="panel"><span class="phase">Step 1 · Stop, Check, Decide · message ${b + 1} of 3</span>
+      <div class="holo"><span class="eyebrow" style="color:var(--violet)">Hologram message · AI says: 100% sure</span><p style="font-size:1.15rem">“${x.msg}”</p></div>
+      <div class="row"><button class="${checked ? '' : 'primary'}" id="chk" ${checked ? 'disabled' : ''}>Check the station log</button></div>
+      <p class="log" ${checked ? '' : 'hidden'}>${x.log}</p>
+      <div class="row" role="group" aria-label="Decide">${['Real', 'Old news', 'Made up'].map(o => `<button data-o="${o}" ${checked ? '' : 'disabled'}>${o}</button>`).join('')}</div>
+      <div id="fb" aria-live="polite"></div></div>`;
+    $('#chk').onclick = () => { checked = true; sfx('click'); beacon(); body.querySelector('[data-o]').focus(); };
+    body.querySelectorAll('[data-o]').forEach(btn => btn.onclick = () => {
+      if (btn.dataset.o === x.a) {
+        sfx('good'); addCells(1); body.querySelectorAll('[data-o]').forEach(q => q.disabled = true);
+        $('#fb').innerHTML = `<p class="feedback good">${x.why} +1 power cell.</p><button class="primary" id="nx">${b < 2 ? 'Next message' : 'Continue'}</button>`;
+        $('#nx').focus(); $('#nx').onclick = () => { b++; checked = false; b < 3 ? beacon() : fogIntro(); };
+      } else { sfx('bad'); $('#fb').innerHTML = `<p class="feedback bad">Read the log again. What is true right now?</p>`; }
+    });
+  }
+  // Phase 2: Scanner Fog confidence game
+  const ROUNDS = [['cruiser', ['cruiser', 'cargo', 'shuttle']], ['sailer', ['drone', 'sailer', 'medical']], ['cargo', ['cruiser', 'cargo', 'sailer']]];
+  let r = 0, reveal = 1, conf = null;
+  function fogIntro() {
+    say(['Nice work! Now fog is covering our scanner.', 'A ship is hiding in the fog. First, pick how sure you are: 50%, 80% or 100%. Then guess the ship.', 'Press “Scan more” to see more of it. Being too sure when you can’t see much is how AI gets things wrong!'], fog);
+  }
+  function fog() {
+    const [ans, opts] = ROUNDS[r]; const shown = reveal / 3 * 110;
+    body.innerHTML = `<div class="panel"><span class="phase">Step 2 · Foggy scanner · ship ${r + 1} of 3</span>
+      <div class="fog"><svg viewBox="0 0 110 48"><g class="mono">${SHIPS[ans]}</g>
+        <rect x="${shown}" y="0" width="${110 - shown}" height="48" fill="var(--panel)"/>${reveal < 3 ? `<line x1="${shown}" y1="0" x2="${shown}" y2="48" stroke="var(--teal)" stroke-width="1"/>` : ''}</svg></div>
+      <p class="muted" style="text-align:center">You can see ${Math.round(reveal / 3 * 100)}% of the ship</p>
+      <div class="row" style="justify-content:center"><button id="more" ${reveal >= 3 ? 'disabled' : ''}>Scan more</button></div>
+      <fieldset><legend>1 · How sure are you?</legend>${[50, 80, 100].map(c => `<button data-c="${c}" aria-pressed="${conf === c}">${c}% sure</button>`).join('')}</fieldset>
+      <fieldset><legend>2 · What ship is it?</legend>${opts.map(k => `<button data-g="${k}" ${conf ? '' : 'disabled'}>${KIND[k]}</button>`).join('')}</fieldset>
+      <div id="fb" aria-live="polite"></div></div>`;
+    $('#more').onclick = () => { reveal++; sfx('click'); fog(); };
+    body.querySelectorAll('[data-c]').forEach(x => x.onclick = () => { conf = +x.dataset.c; sfx('click'); fog(); body.querySelector('[data-g]').focus(); });
+    body.querySelectorAll('[data-g]').forEach(x => x.onclick = () => {
+      const right = x.dataset.g === ans; let msg, pts = 0;
+      if (right && reveal < 3 && conf === 100) { msg = 'You got it, but that was lucky! You couldn’t see much, so 100% sure was too sure.'; pts = 1; }
+      else if (right) { msg = 'Correct! And you weren’t too sure. Great job!'; pts = 2; }
+      else if (conf === 100) msg = `It was a ${KIND[ans]}. You were 100% sure, but wrong. Broken AI does that too!`;
+      else { msg = `It was a ${KIND[ans]}. Wrong guess, but good job not being too sure.`; pts = 1; }
+      sfx(right ? 'good' : 'bad'); if (pts) addCells(pts);
+      body.querySelectorAll('[data-g],[data-c],#more').forEach(q => q.disabled = true);
+      // reveal fully
+      body.querySelector('.fog svg rect').setAttribute('width', 0);
+      $('#fb').innerHTML = `<p class="feedback ${right ? 'good' : 'bad'}">${msg}${pts ? ` +${pts} power cell${pts > 1 ? 's' : ''}.` : ''}</p><button class="primary" id="nx">${r < 2 ? 'Next ship' : 'Continue'}</button>`;
+      $('#nx').focus(); $('#nx').onclick = () => { r++; reveal = 1; conf = null; r < 3 ? fog() : crewLog(body, z, 'Can an AI be wrong, even when it sounds sure?', [['No. If it says 100%, it’s true', false, 'Remember Captain Vega? That message said “100% true” and it was made up. Try again.'], ['Yes, so we check somewhere we trust', true], ['Only on Tuesdays', false, 'Ha! AI can be wrong on any day. Try again.']], 'Yes! Chatbots can sound smart even when they’re guessing. Check with a book, a good website, or a grown-up.'); };
+    });
+  }
+  beacon();
+  say(['This is the Holodeck. Something strange is sending fake messages to the station!', 'The AI says it’s 100% sure about every message. But is it right?', 'Use 3 steps. STOP: don’t do anything yet. CHECK: read the station log. DECIDE: is it real, old news, or made up?']);
+}
+
+/* ================= 4. COMMAND BRIDGE ================= */
+let promiseText = '', promiseRule = '';
+function gameBridge(body, z) {
+  const SCEN = [
+    { s: 'The autopilot wants to warm up the sleeping rooms by 1 degree. It does this every night.', c: 98, best: 'auto', why: 'It’s small, normal and easy to change back. The autopilot can do this one.' },
+    { s: 'The autopilot wants to close the Bay 2 doors. A person can see kids playing near the doors. The autopilot can’t see them.', c: 95, best: 'human', why: 'A person knows something the AI doesn’t. If someone could get hurt, a person decides.' },
+    { s: 'The autopilot thinks a rock might be in the way. It wants to turn the big engines on full blast.', c: 51, best: 'human', why: '51% is like flipping a coin. And full blast is a big move that’s hard to undo. A person should check first.' }
+  ];
+  const ITEMS = [['Your favourite animal', 'share'], ['Your home address', 'keep'], ['A story idea', 'share'], ['Your phone number', 'keep'], ['A homework question', 'share'], ['Your school’s name', 'keep'], ['A real photo of your face', 'keep']];
+  let s = 0, it = 0;
+  function scen() {
+    const x = SCEN[s];
+    body.innerHTML = `<div class="panel"><span class="phase">Step 1 · Robot or person? · ${s + 1} of 3</span>
+      <p style="font-size:1.15rem">${x.s}</p>
+      <div class="gauge"><span class="muted">How sure the autopilot is: <b>${x.c}%</b></span><div class="bar-track"><div class="bar-fill" style="width:${x.c}%;background:${x.c < 70 ? 'var(--bad)' : 'var(--teal)'}"></div></div></div>
+      <div class="row"><button class="big" data-o="auto">Let the autopilot do it</button><button class="big primary" data-o="human">A person takes over</button></div>
+      <div id="fb" aria-live="polite"></div></div>`;
+    body.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+      if (b.dataset.o === x.best) {
+        sfx('good'); addCells(1); body.querySelectorAll('[data-o]').forEach(q => q.disabled = true);
+        $('#fb').innerHTML = `<p class="feedback good">${x.why} +1 power cell.</p><button class="primary" id="nx">Next</button>`;
+        $('#nx').focus(); $('#nx').onclick = () => { s++; s < 3 ? scen() : (say(['Nice flying! Next is the secret vault.', 'AI apps remember what you type. For each thing, decide: tell the AI, or lock it in the vault?']), airlock()); };
+      } else { sfx('bad'); $('#fb').innerHTML = `<p class="feedback bad">Ask: Could someone get hurt? Is the AI really sure? Can we undo it?</p>`; }
+    });
+  }
+  function airlock() {
+    const [name, k] = ITEMS[it];
+    body.innerHTML = `<div class="panel"><span class="phase">Step 2 · The secret vault · ${it + 1} of ${ITEMS.length}</span>
+      <div class="scanner" style="border-color:var(--amber)"><span class="eyebrow">An AI chatbot asks you for:</span><h2>${name}</h2>
+      <div class="row" style="justify-content:center"><button class="big" id="sh">Tell the AI <kbd>S</kbd></button><button class="big primary" id="kp">Lock in vault <kbd>V</kbd></button></div></div>
+      <div id="fb" aria-live="polite"></div></div>`;
+    const go = choice => {
+      if (choice === k) { sfx('good'); it++; if (it < ITEMS.length) airlock(); else { addCells(3); missionKeys = null; say(['Vault locked! Private things stay private. +3 power cells.', 'Last job: make a promise about how you’ll use AI.'], promise); } }
+      else { sfx('bad'); $('#fb').innerHTML = `<p class="feedback bad">${k === 'keep' ? 'Would you tell that to a stranger? Keep it in the vault.' : 'That one is safe! It doesn’t tell anyone who you are or where you live.'}</p>`; }
+    };
+    $('#sh').onclick = () => go('share'); $('#kp').onclick = () => go('keep');
+    missionKeys = e => { if (dlgOpen) return; const q = e.key.toLowerCase(); if (q === 's') go('share'); if (q === 'v') go('keep'); };
+  }
+  function promise() {
+    const rules = ['Fair: AI should help everyone', 'Safe: keep private things private', 'Honest: say when AI helped you'];
+    body.innerHTML = `<div class="panel"><span class="phase">Step 3 · My AI Promise</span>
+      <fieldset><legend>1 · Pick a rule for the station</legend>${rules.map(r => `<button data-r="${esc(r)}" aria-pressed="${promiseRule === r}">${r.split(':')[0]}</button>`).join('')}</fieldset>
+      <label for="pin"><b>2 · Write your promise</b> (no names needed)</label>
+      <textarea id="pin" rows="2" placeholder="I promise to check what an AI tells me before I use it.">${esc(promiseText)}</textarea>
+      <div class="promise"><span class="eyebrow">Crew ${esc(game.crew)} · My AI Promise</span><span class="text" id="pout">${esc(promiseText || 'I promise to check what an AI tells me before I use it.')}</span><span class="muted" id="rout">${esc(promiseRule || 'Pick a rule above')}</span></div>
+      <button class="primary big" id="sign" ${promiseRule ? '' : 'disabled'}>Sign the promise</button></div>`;
+    body.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { promiseRule = b.dataset.r; sfx('click'); body.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#rout').textContent = promiseRule; $('#sign').disabled = false; });
+    $('#pin').oninput = e => { promiseText = e.target.value; $('#pout').textContent = promiseText || 'I promise to check what an AI tells me before I use it.'; };
+    $('#sign').onclick = () => { if (!promiseText.trim()) promiseText = 'I promise to check what an AI tells me before I use it.'; sfx('good'); crewLog(body, z, 'If AI helped you make something, should you say so?', [['No, nobody needs to know', false, 'If people don’t know AI helped, they can’t check it for mistakes. Try again.'], ['Yes, so people know and can check it', true], ['Only if the AI made a mistake', false, 'You might not know it made a mistake! Telling people lets them check. Try again.']], 'Yes! This game says AI helped build it, and a person checked it. That’s being honest.'); };
+  }
+  scen();
+  say(['Welcome to the Command Bridge, Captain! Here, people decide what the AI is allowed to do.', 'The autopilot is a robot pilot. It’s helpful, but it doesn’t know everything.', 'For each problem, decide: let the autopilot do it, or have a person take over?']);
+}
+
+/* ================= ENDING ================= */
+function ending() {
+  stopWorld(); sfx('win');
+  const o = overlay(`<div class="repaired" style="display:grid;gap:1rem">
+    ${confettiCanvas()}
+    <span class="eyebrow">Station Brighouse-1 · You did it!</span>
+    <div class="big-word">CORE ONLINE</div>
+    <p>Crew <b>${esc(game.crew)}</b> fixed all 4 rooms and got <b>${game.cells}</b> power cells.</p>
+    <div class="badges">${ZONES.map(z => `<div class="badge">${badgeSvg(z, true)}<span>${z.badge}</span></div>`).join('')}</div>
+    <div class="panel" style="text-align:left"><h3>What you learned</h3>
+      <p>1. AI learns from examples. Good examples matter.</p><p>2. If AI never sees some people, it can leave them out.</p><p>3. AI can sound sure and still be wrong. Stop, check, decide.</p><p>4. People make the big choices. Private things stay private.</p></div>
+    ${promiseRule ? `<div class="promise"><span class="eyebrow">My AI Promise</span><span class="text">${esc(promiseText)}</span><span class="muted">${esc(promiseRule)}</span></div>` : ''}
+    <div class="row" style="justify-content:center"><button class="primary big" id="keep">Keep exploring</button><button id="fresh">Start a new crew</button></div></div>`, false);
+  burst(o.el.querySelector('canvas'));
+  $('#keep', o.el).onclick = () => { o.close(); startWorld(false); say('You can play any room again. Thanks for saving the station!'); };
+  $('#fresh', o.el).onclick = () => { o.close(); game = blank(); promiseText = ''; promiseRule = ''; saveGame(); renderTitle(); };
+}
+
+applyPrefs();
+renderTitle();
+})();
+</script>
+
+</body></html>

@@ -31,19 +31,27 @@ to short, plain sentences (grade 3–5 level).
   - **Real or fake? You decide** — four click-to-reveal examples in a 2-col grid,
     each with a colored icon and a Fake / Check it / Real verdict badge (uses
     native `<details>`, so it is keyboard-accessible with no extra JS)
-  - A **"Spot the Space Station Fake" mini-game slot** (dark starfield card with a
-    space-station SVG and a "Coming soon" button) — reserved for the game below
+  - An **"AI Explorers: Mission Control" mini-game card** (dark starfield card with
+    a space-station SVG and a "Launch the game" button) that opens the game
   - The big idea (ties back to the "buckets" lesson)
 - All illustrations are **inline SVG** authored in the page (CSP-safe, themeable,
   no external images). Supporting styles live in a "False Information page"
   section of `css/style.css`.
 
-## 3a. Pending: the space-station mini-game
+## 3a. The space-station mini-game
 
-The game the user has (from a claude.ai chat, not in any repo) still needs to be
-pasted in. The page already has a styled slot for it (`.mi-game`). To wire it up:
-drop the game's code into its own module/route and point the slot's button at it
-(replace the disabled "Coming soon" button).
+**AI Explorers: Mission Control** (a top-down space-station game with per-room
+mini-games, one of which is a "real or fake?" challenge) is bundled at
+`games/mission-control.html` and launched from the card on the False Info page
+(opens in a new tab, like the printables).
+
+- It is a standalone HTML document, so the main app's strict CSP does not apply to
+  it (it has its own inline script/styles). The app's CSP sets `frame-src 'none'`,
+  so it is **linked**, not iframed.
+- The original referenced **Google Fonts**; that `<link>` was removed so the game
+  stays fully offline/private like the rest of the site (it falls back to the
+  system fonts already in each font stack).
+- Source: a claude.ai chat, provided by the user as a downloaded `.html`.
 - A **top-nav tab** placed **after "Never Seen" and before "Reflect"**
   (`js/flow.js`).
 - **Router** wired for `#/falseinfo` (`js/app.js`).
