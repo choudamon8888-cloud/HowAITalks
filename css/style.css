@@ -142,6 +142,9 @@ section.block { padding: clamp(56px, 9vw, 112px) clamp(16px, 4vw, 40px); }
 @media (max-width: 520px) { .grid4 { grid-template-columns: 1fr; } }
 .tile { border-radius: var(--r); padding: 34px 30px; background: #fff; min-height: 280px; display: flex; flex-direction: column; }
 .grid4 .tile { min-height: 240px; background: var(--alt); }
+.grid2 { display: grid; gap: 20px; grid-template-columns: repeat(2, 1fr); margin-top: 44px; text-align: left; }
+@media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+.grid2 .tile { min-height: 240px; background: var(--alt); }
 .tile .num { margin-bottom: auto; }
 .tile h3 { font-size: 1.6rem; margin: 22px 0 8px; }
 .tile p { margin: 0; color: var(--mute); }

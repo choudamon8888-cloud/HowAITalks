@@ -1,4 +1,4 @@
-// The progress steps in the top bar: Teach → Lighting → Angles → Clutter → Never Seen → Reflect
+// The progress steps in the top bar: Teach → Clutter → Never Seen → False Info → Reflect
 
 import { h } from '../dom.js';
 import { icon } from './icons.js';

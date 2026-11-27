@@ -11,8 +11,8 @@ const defaults = () => ({
   classNames: [...DEFAULT_CLASS_NAMES],
   classCounts: [0, 0, 0],         // how many pictures each class had when you last trained
   teachDone: false,
-  levelsDone: {},                 // { lighting: true }
-  journal: {},                    // { lighting: { changed: '...' } }
+  levelsDone: {},                 // { clutter: true }
+  journal: {},                    // { clutter: { changed: '...' } }
   reflect: { learned: '', bias: '', human: '' },
 });
 

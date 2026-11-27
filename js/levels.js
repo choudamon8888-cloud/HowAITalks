@@ -18,47 +18,6 @@
 
 export const LEVELS = [
   {
-    id: 'lighting',
-    short: 'Lighting',
-    icon: 'bulb',
-    title: 'Lighting',
-    mission: 'Can you fool the computer by changing the light?',
-    steps: [
-      'Hold up a card the computer already knows. Check that it guesses right.',
-      'Now change the light. Turn the room lights down, make a shadow with your hand, or shine a phone flashlight on the card.',
-      'Watch the bars. Does the computer still pick the right card?',
-    ],
-    think: 'Remember the light in the room when you took your training pictures.',
-    cards: 'Sun and Fish cards',
-    prompts: [
-      { id: 'changed', text: 'What did you change about the light?' },
-      { id: 'result', text: 'What did the computer guess?' },
-      { id: 'why', text: 'Why do you think it got confused?' },
-      { id: 'fix', text: 'How could you help the computer? (Hint: go back to Teach and add more pictures.)' },
-    ],
-  },
-  {
-    id: 'angles',
-    short: 'Angles',
-    icon: 'rotate-2',
-    title: 'Angles',
-    mission: 'Can you fool the computer by turning the card?',
-    steps: [
-      'Tilt the card sideways. Then turn it upside down.',
-      'Hold the card very close to the camera. Then hold it far away.',
-      'Cover half of the card with your hand.',
-      'Which one confuses the computer the most?',
-    ],
-    think: 'Did you ever show the computer the card tilted, far away, or half hidden?',
-    cards: 'Sun and Fish cards',
-    prompts: [
-      { id: 'changed', text: 'Which angle or distance did you try?' },
-      { id: 'result', text: 'What did the computer guess?' },
-      { id: 'why', text: 'Why do you think it got confused?' },
-      { id: 'fix', text: 'What pictures could you add to help it?' },
-    ],
-  },
-  {
     id: 'clutter',
     short: 'Clutter',
     icon: 'blocks',
