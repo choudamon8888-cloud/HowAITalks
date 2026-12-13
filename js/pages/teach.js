@@ -139,7 +139,7 @@ export function render(root) {
   }
 
   root.append(h('div', { class: 'page fade' },
-    h('div', { class: 'eyebrow' }, 'Step 1 of 5'),
+    h('div', { class: 'eyebrow' }, 'Step 1 of 6'),
     h('h1', { tabindex: '-1' }, 'Teach the computer.'),
     h('p', { class: 'lead' }, 'Hold a card straight in front of the camera, in normal room light, with a plain background. Press and hold the button while you take pictures.'),
     h('div', { style: { 'margin-top': '24px' } }, status),

@@ -19,6 +19,7 @@ export function steps() {
     // `open: true` means this tab is reachable any time (not gated). It still
     // reports isDone = lastLevelDone so the Reflect step after it keeps its
     // original unlock condition (open only after the final level).
+    { key: 'aitalks', href: '#/aitalks', label: 'AI Talks', icon: 'robot', isDone: lastLevelDone, open: true },
     { key: 'falseinfo', href: '#/falseinfo', label: 'False Info', icon: 'alert-triangle', isDone: lastLevelDone, open: true },
     { key: 'reflect', href: '#/reflect', label: 'Reflect', icon: 'pencil', isDone: () => false },
   ];

@@ -200,7 +200,7 @@ const STATION = `
 
 export function render(root) {
   root.append(h('div', { class: 'page fade' },
-    h('div', { class: 'eyebrow' }, 'Step 4 of 5'),
+    h('div', { class: 'eyebrow' }, 'Step 5 of 6'),
     h('h1', { tabindex: '-1' }, 'Fakes and false information'),
 
     // Hero
