@@ -107,5 +107,5 @@ export function render(root) {
     ),
   );
 
-  return { title: 'How AI Sees', focus: 'h1', cleanup() { clearInterval(timer); } };
+  return { title: 'How AI Talks', focus: 'h1', cleanup() { clearInterval(timer); } };
 }

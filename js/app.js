@@ -63,7 +63,7 @@ function show() {
 
   cleanup = result.cleanup || null;
   renderProgress(nav, stepKey);
-  document.title = result.title === 'How AI Sees' ? result.title : `${result.title} — How AI Sees`;
+  document.title = result.title === 'How AI Talks' ? result.title : `${result.title} — How AI Talks`;
   const target = main.querySelector(result.focus || 'h1');
   (target || main).focus({ preventScroll: true });
   window.scrollTo(0, 0);
