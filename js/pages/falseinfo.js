@@ -5,6 +5,7 @@
 
 import { h } from '../dom.js';
 import { icon, chip } from '../ui/icons.js';
+import { stepLabel } from '../flow.js';
 
 // Wrap an SVG string in a decorative span (screen readers skip it; the words
 // around it carry the meaning). Same trick icons.js uses.
@@ -200,7 +201,7 @@ const STATION = `
 
 export function render(root) {
   root.append(h('div', { class: 'page fade' },
-    h('div', { class: 'eyebrow' }, 'Step 3 of 4'),
+    h('div', { class: 'eyebrow' }, stepLabel('falseinfo')),
     h('h1', { tabindex: '-1' }, 'Fakes and false information'),
 
     // Hero

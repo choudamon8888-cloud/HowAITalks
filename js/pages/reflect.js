@@ -4,6 +4,7 @@
 import { h } from '../dom.js';
 import { icon, chip } from '../ui/icons.js';
 import { getReflect, setReflect } from '../state.js';
+import { stepLabel } from '../flow.js';
 
 export function render(root, { onStartOver }) {
   // ── Star rating ──
@@ -36,7 +37,7 @@ export function render(root, { onStartOver }) {
   });
 
   root.append(h('div', { class: 'page fade' },
-    h('div', { class: 'eyebrow' }, 'Step 4 of 4'),
+    h('div', { class: 'eyebrow' }, stepLabel('reflect')),
     h('h1', { tabindex: '-1' }, 'Tell us what you think'),
     h('p', { class: 'lead' }, 'You made it to the end — nice work! Just a few quick questions before you go.'),
 

@@ -15,6 +15,10 @@ import * as level from './pages/level.js';
 import * as reflect from './pages/reflect.js';
 import * as educator from './pages/educator.js';
 import * as aitalks from './pages/aitalks.js';
+import * as personality from './pages/personality.js';
+import * as mood from './pages/mood.js';
+import * as chatbot from './pages/chatbot.js';
+import * as patterns from './pages/patterns.js';
 import * as falseinfo from './pages/falseinfo.js';
 
 const main = document.getElementById('main');
@@ -48,6 +52,10 @@ function show() {
   if (page === 'teach') { stepKey = 'teach'; result = teach.render(main); }
   else if (page === 'level') { stepKey = arg; result = isUnlocked(arg) ? level.render(main, { levelId: arg }) : lockedPage(arg); }
   else if (page === 'aitalks') { stepKey = 'aitalks'; result = isUnlocked('aitalks') ? aitalks.render(main) : lockedPage('aitalks'); }
+  else if (page === 'personality') { stepKey = 'personality'; result = isUnlocked('personality') ? personality.render(main) : lockedPage('personality'); }
+  else if (page === 'mood') { stepKey = 'mood'; result = isUnlocked('mood') ? mood.render(main) : lockedPage('mood'); }
+  else if (page === 'chatbot') { stepKey = 'chatbot'; result = isUnlocked('chatbot') ? chatbot.render(main) : lockedPage('chatbot'); }
+  else if (page === 'patterns') { stepKey = 'patterns'; result = isUnlocked('patterns') ? patterns.render(main) : lockedPage('patterns'); }
   else if (page === 'falseinfo') { stepKey = 'falseinfo'; result = isUnlocked('falseinfo') ? falseinfo.render(main) : lockedPage('falseinfo'); }
   else if (page === 'reflect') { stepKey = 'reflect'; result = isUnlocked('reflect') ? reflect.render(main, { onStartOver: startOver }) : lockedPage('reflect'); }
   else if (page === 'educator') result = educator.render(main);

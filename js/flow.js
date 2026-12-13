@@ -1,14 +1,9 @@
-// The order of the whole challenge: Teach → each level → Reflect.
-// Built from LEVELS, so adding a level adds a step automatically.
+// The order of the whole course: Teach → the AI games → False Info → Feedback.
+// The webcam "fool it" challenges were retired, so LEVELS is usually empty; it is
+// still spread in here so a level can be added back without touching this file.
 
 import { LEVELS } from './levels.js';
 import { isTeachDone, isLevelDone } from './state.js';
-
-// The "False Info" reading tab sits after the last level. It has no task to
-// finish, so it mirrors the last level's done-state. That keeps the Reflect
-// step unlocking exactly when it did before (right after the final level).
-const lastLevelDone = () =>
-  LEVELS.length === 0 || isLevelDone(LEVELS[LEVELS.length - 1].id);
 
 export function steps() {
   return [
@@ -16,12 +11,14 @@ export function steps() {
     ...LEVELS.map((l) => ({
       key: l.id, href: `#/level/${l.id}`, label: l.short, icon: l.icon, isDone: () => isLevelDone(l.id),
     })),
-    // `open: true` means this tab is reachable any time (not gated). It still
-    // reports isDone = lastLevelDone so the Reflect step after it keeps its
-    // original unlock condition (open only after the final level).
-    { key: 'aitalks', href: '#/aitalks', label: 'AI Talks', icon: 'robot', isDone: lastLevelDone, open: true },
-    { key: 'falseinfo', href: '#/falseinfo', label: 'False Info', icon: 'alert-triangle', isDone: lastLevelDone, open: true },
-    { key: 'reflect', href: '#/reflect', label: 'Feedback', icon: 'pencil', isDone: () => false },
+    // The AI games. Each is always reachable (open: true) so kids can roam.
+    { key: 'aitalks', href: '#/aitalks', label: 'Word Bot', icon: 'robot', isDone: () => false, open: true },
+    { key: 'personality', href: '#/personality', label: 'Persona', icon: 'mood-happy', isDone: () => false, open: true },
+    { key: 'mood', href: '#/mood', label: 'Mood', icon: 'mood-smile', isDone: () => false, open: true },
+    { key: 'chatbot', href: '#/chatbot', label: 'Chatbot', icon: 'keyboard', isDone: () => false, open: true },
+    { key: 'patterns', href: '#/patterns', label: 'Patterns', icon: 'blocks', isDone: () => false, open: true },
+    { key: 'falseinfo', href: '#/falseinfo', label: 'False Info', icon: 'alert-triangle', isDone: () => false, open: true },
+    { key: 'reflect', href: '#/reflect', label: 'Feedback', icon: 'pencil', isDone: () => false, open: true },
   ];
 }
 
@@ -43,4 +40,11 @@ export function nextStep(key) {
 export function currentStep() {
   const list = steps();
   return list.find((s) => isUnlocked(s.key) && !s.isDone()) || list[list.length - 1];
+}
+
+// "Step N of M" for a page's eyebrow — computed, so reordering never breaks it.
+export function stepLabel(key) {
+  const list = steps();
+  const i = list.findIndex((s) => s.key === key);
+  return `Step ${i + 1} of ${list.length}`;
 }

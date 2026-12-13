@@ -8,6 +8,7 @@ import { createConfidenceView } from '../ui/confidence.js';
 import { installRecordKeys } from '../keyboard.js';
 import { getMode, getClassNames, setClassName, setTeachDone, setClassCounts } from '../state.js';
 import { CLASSES_BEGINNER, CLASSES_EXPLORER, MIN_EXAMPLES, GOAL_EXAMPLES, RECORD_EVERY_MS } from '../config.js';
+import { stepLabel } from '../flow.js';
 
 export function render(root) {
   const mode = getMode();
@@ -138,7 +139,7 @@ export function render(root) {
   }
 
   root.append(h('div', { class: 'page fade' },
-    h('div', { class: 'eyebrow' }, 'Step 1 of 4'),
+    h('div', { class: 'eyebrow' }, stepLabel('teach')),
     h('h1', { tabindex: '-1' }, 'Teach the computer.'),
     h('p', { class: 'lead' }, 'Hold a card straight in front of the camera, in normal room light, with a plain background. Press and hold the button while you take pictures.'),
     h('div', { style: { 'margin-top': '24px' } }, status),
