@@ -197,7 +197,7 @@ const HERO = `
 
 export function render(root) {
   root.append(h('div', { class: 'page fade' },
-    h('div', { class: 'eyebrow' }, 'Step 4 of 6'),
+    h('div', { class: 'eyebrow' }, 'Step 2 of 4'),
     h('h1', { tabindex: '-1' }, 'How AI talks'),
 
     h('section', { class: 'mi-hero', 'aria-labelledby': 'at-hero-h' },

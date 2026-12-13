@@ -21,7 +21,7 @@ export function steps() {
     // original unlock condition (open only after the final level).
     { key: 'aitalks', href: '#/aitalks', label: 'AI Talks', icon: 'robot', isDone: lastLevelDone, open: true },
     { key: 'falseinfo', href: '#/falseinfo', label: 'False Info', icon: 'alert-triangle', isDone: lastLevelDone, open: true },
-    { key: 'reflect', href: '#/reflect', label: 'Reflect', icon: 'pencil', isDone: () => false },
+    { key: 'reflect', href: '#/reflect', label: 'Feedback', icon: 'pencil', isDone: () => false },
   ];
 }
 

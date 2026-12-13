@@ -1,54 +1,58 @@
-// Reflect: Model Card + every journal answer + the big questions. Prints on one Letter page.
+// Feedback: a short "how was it?" form at the end of the course. Stars + a few
+// quick questions, saved on this device (no network — nothing is uploaded).
 
 import { h } from '../dom.js';
 import { icon, chip } from '../ui/icons.js';
-import { LEVELS } from '../levels.js';
-import { getAnswer, getReflect, setReflect } from '../state.js';
-import { buildModelCard } from '../ui/balance.js';
-
-const BIG_QUESTIONS = [
-  { key: 'learned', text: 'What did you learn about how a computer learns?' },
-  { key: 'bias', text: 'Where could bias cause problems for real people?' },
-  { key: 'human', text: 'If this AI was used in a real school, self-driving car, or hospital, why must a human expert always double-check its guesses before taking action?' },
-];
+import { getReflect, setReflect } from '../state.js';
 
 export function render(root, { onStartOver }) {
-  const levelCards = LEVELS.map((level) =>
-    h('section', { class: 'panel white', 'aria-labelledby': `r-${level.id}` },
-      h('h2', { id: `r-${level.id}`, class: 'hd' }, chip(level.icon), level.title),
-      level.prompts.map((p) => {
-        const text = getAnswer(level.id, p.id).trim();
-        return h('div', { class: 'answer' },
-          h('p', { class: 'q' }, p.text),
-          h('p', { class: text ? 'a' : 'a empty' }, text || '(no answer yet)'));
-      }),
-    ));
+  // ── Star rating ──
+  let rating = Number(getReflect('fb_rating')) || 0;
+  const starBtns = [];
+  const stars = h('div', { class: 'fb-stars', role: 'group', 'aria-label': 'Rate it from 1 to 5 stars' });
+  const paint = () => starBtns.forEach((b, i) => b.classList.toggle('on', i < rating));
+  for (let i = 1; i <= 5; i++) {
+    const b = h('button', { type: 'button', class: 'fb-star', 'aria-label': i + (i > 1 ? ' stars' : ' star') }, '★');
+    b.addEventListener('click', () => { rating = i; setReflect('fb_rating', String(i)); paint(); });
+    starBtns.push(b);
+    stars.append(b);
+  }
+  paint();
 
-  const questions = BIG_QUESTIONS.map(({ key, text }) => {
-    const id = `reflect-${key}`;
-    const area = h('textarea', { id, rows: '4' });
+  // ── Short text questions (saved as you type) ──
+  const textQ = (key, label) => {
+    const id = 'fb-' + key;
+    const area = h('textarea', { id, rows: '3' });
     area.value = getReflect(key);
-    // On paper, a text box can't show long answers, so we mirror it into plain text.
-    const printCopy = h('p', { class: 'print-answer' }, area.value);
-    area.addEventListener('input', () => { setReflect(key, area.value); printCopy.textContent = area.value; });
-    return h('div', { class: 'prompt' }, h('label', { for: id }, text), area, printCopy);
+    area.addEventListener('input', () => setReflect(key, area.value));
+    return h('div', { class: 'prompt' }, h('label', { for: id }, label), area);
+  };
+
+  const thanks = h('p', { class: 'fb-thanks', role: 'status', hidden: true }, '🎉 Thanks for your feedback!');
+  const send = h('button', { class: 'btn btn-big', type: 'button' }, [icon('check'), ' Send feedback']);
+  send.addEventListener('click', () => {
+    thanks.hidden = false;
+    thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
-  root.append(h('div', { class: 'page fade', id: 'reflect-container' },
-    h('div', { class: 'eyebrow no-print' }, 'Step 6 of 6'),
-    h('h1', { tabindex: '-1' }, 'Reflect'),
-    h('p', { class: 'print-only' }, 'Name: ', h('span', { class: 'name-line' })),
-    h('p', { class: 'lead' }, 'Here is everything you found out. Read it. What do you notice?'),
-    h('div', { class: 'cta-row no-print' },
-      h('button', { class: 'btn btn-big', type: 'button', onClick: () => window.print() }, [icon('printer'), ' Print']),
-      h('button', { class: 'btn btn-ghost', type: 'button', onClick: onStartOver }, [icon('refresh'), ' Start over']),
+  root.append(h('div', { class: 'page fade' },
+    h('div', { class: 'eyebrow' }, 'Step 4 of 4'),
+    h('h1', { tabindex: '-1' }, 'Tell us what you think'),
+    h('p', { class: 'lead' }, 'You made it to the end — nice work! Just a few quick questions before you go.'),
+
+    h('section', { class: 'panel', 'aria-labelledby': 'fb-h' },
+      h('h2', { id: 'fb-h', class: 'hd' }, chip('mood-happy'), 'How was it?'),
+      h('p', { class: 'fb-q' }, 'How much did you enjoy it?'),
+      stars,
+      textQ('fb_best', 'What did you like best?'),
+      textQ('fb_learned', 'What is one thing you learned about AI?'),
+      textQ('fb_hard', 'Was anything confusing or too hard? (You can leave this blank.)'),
+      send,
+      thanks,
     ),
-    buildModelCard(),
-    h('div', { class: 'journal-grid' }, levelCards),
-    h('section', { class: 'panel', style: { 'margin-top': '20px' }, 'aria-labelledby': 'big-h' },
-      h('h2', { id: 'big-h', class: 'hd' }, chip('bulb'), 'The big ideas'),
-      questions,
-    ),
+
+    h('div', { class: 'cta-row no-print', style: { 'margin-top': '16px' } },
+      h('button', { class: 'btn btn-ghost', type: 'button', onClick: onStartOver }, [icon('refresh'), ' Start over'])),
   ));
-  return { title: 'Reflect', focus: 'h1' };
+  return { title: 'Feedback', focus: 'h1' };
 }

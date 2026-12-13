@@ -1,4 +1,4 @@
-// The progress steps in the top bar: Teach → Clutter → Never Seen → AI Talks → False Info → Reflect
+// The progress steps in the top bar: Teach → AI Talks → False Info → Feedback
 
 import { h } from '../dom.js';
 import { icon } from './icons.js';

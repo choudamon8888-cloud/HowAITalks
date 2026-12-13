@@ -8,7 +8,6 @@ import { createConfidenceView } from '../ui/confidence.js';
 import { installRecordKeys } from '../keyboard.js';
 import { getMode, getClassNames, setClassName, setTeachDone, setClassCounts } from '../state.js';
 import { CLASSES_BEGINNER, CLASSES_EXPLORER, MIN_EXAMPLES, GOAL_EXAMPLES, RECORD_EVERY_MS } from '../config.js';
-import { LEVELS } from '../levels.js';
 
 export function render(root) {
   const mode = getMode();
@@ -22,7 +21,7 @@ export function render(root) {
   const status = h('p', { class: 'notice', role: 'status' }, [icon('brain'), ' Loading the computer’s brain… (only the first time)']);
   const trainHint = h('p', { class: 'small center', id: 'train-hint', style: { 'margin-top': '10px' } }, `Take at least ${MIN_EXAMPLES} pictures of every card first.`);
   const trainBtn = h('button', { class: 'btn btn-big', type: 'button', style: { width: '100%' }, 'aria-describedby': 'train-hint', onClick: train }, [icon('brain'), ' Train']);
-  const nextLink = h('a', { class: 'btn', href: `#/level/${LEVELS[0].id}`, hidden: !ai.isTrained() }, [`Go to ${LEVELS[0].short} `, icon('arrow-right')]);
+  const nextLink = h('a', { class: 'btn', href: '#/aitalks', hidden: !ai.isTrained() }, ['Next: How AI Talks ', icon('arrow-right')]);
 
   const classes = Array.from({ length: n }, (_, i) => buildClass(i));
 
@@ -139,7 +138,7 @@ export function render(root) {
   }
 
   root.append(h('div', { class: 'page fade' },
-    h('div', { class: 'eyebrow' }, 'Step 1 of 6'),
+    h('div', { class: 'eyebrow' }, 'Step 1 of 4'),
     h('h1', { tabindex: '-1' }, 'Teach the computer.'),
     h('p', { class: 'lead' }, 'Hold a card straight in front of the camera, in normal room light, with a plain background. Press and hold the button while you take pictures.'),
     h('div', { style: { 'margin-top': '24px' } }, status),
